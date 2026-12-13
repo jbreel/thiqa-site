@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ثقة: تدريب القدرات</title>
+<meta name="claude:search" content="صفحة عربية لتدريب طلاب الثانوية على اختبار القدرات العامة بقسميه الكمي واللفظي. فيها اختبار تشخيصي تفاعلي بمؤقّت وتصحيح تلقائي وتوصية، وقائمة أسعار للورش والجلسات والباقة المباشرة، ونموذج تسجيل يرسل الطلب عبر واتساب. صفحة هبوط بألوان تركوازية داكنة وذهبية.">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="تدريب القدرات العامة (الكمي واللفظي) عن بُعد مع معلم خبرته 24 عاماً: اختبار تشخيصي مجاني، ورش وجلسات، وباقة حصص مباشرة.">
+<meta property="og:title" content="ثقة: تدريب القدرات">
+<meta property="og:description" content="اختبار تشخيصي مجاني، ثم خطة وحصص مباشرة في الكمي واللفظي.">
+<meta name="theme-color" content="#0B4553">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* التخطيط: واجهة داكنة فيها تقرير التقدّم، ثم الاختبار التشخيصي في قلب الصفحة، ثم الأسعار ورحلة الطالب والمعلم والأسئلة والتسجيل */
+:root{
+  color-scheme:light;
+  --teal:#0F5C6E;--teal-2:#1F7F93;--mist:#CFE3E8;
+  --gold:#D9A441;--gold-2:#C08E2E;--gold-soft:#F3E4C0;
+  --bg:#F6F3EC;--card:#FFFFFF;--ink:#14303A;--ink-2:#4A6570;--line:#E3DED2;
+  --tint:#E9F2F4;--accent-text:#0F5C6E;--wa:#1E8E5A;--good:#2E8B57;--warn:#B26A00;--bad:#B8433B;
+  --hero:#0B4553;--hero-ink:#FFFFFF;--hero-ink-2:#CFE3E8;--hero-card:#FFFFFF;--hero-card-ink:#14303A;--hero-card-ink-2:#4A6570;--hero-track:#E9F2F4;
+  --display:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --body:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E2229;--card:#16313A;--ink:#EEF4F5;--ink-2:#A9C0C7;--line:#27444E;
+  --tint:#1B3A44;--accent-text:#8CCBD8;--mist:#24505C;--gold-soft:#4A3C1C;--good:#5CC48A;--warn:#E0A24A;--bad:#E57368;
+  --hero:#0A3A46;--hero-card:#16313A;--hero-card-ink:#EEF4F5;--hero-card-ink-2:#A9C0C7;--hero-track:#27444E;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E2229;--card:#16313A;--ink:#EEF4F5;--ink-2:#A9C0C7;--line:#27444E;
+  --tint:#1B3A44;--accent-text:#8CCBD8;--mist:#24505C;--gold-soft:#4A3C1C;--good:#5CC48A;--warn:#E0A24A;--bad:#E57368;
+  --hero:#0A3A46;--hero-card:#16313A;--hero-card-ink:#EEF4F5;--hero-card-ink-2:#A9C0C7;--hero-track:#27444E;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--body)}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 24px;border-radius:12px;border:1.5px solid transparent;font:600 16px/1.3 var(--body);text-decoration:none;cursor:pointer;background:none;color:inherit}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-gold{background:var(--gold);color:#14303A}.btn-gold:hover{background:var(--gold-2)}
+.btn-line{border-color:rgba(255,255,255,.5);color:var(--hero-ink)}.btn-line:hover{background:rgba(255,255,255,.1)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{border-color:var(--line);background:var(--card);color:var(--ink)}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+/* الواجهة */
+.top{background:var(--hero);color:var(--hero-ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 var(--display)}
+.logo svg{width:38px;height:38px}
+.logo small{display:block;font:500 12px/1.4 var(--body);color:var(--hero-ink-2)}
+.nav .back{font-size:14px;color:var(--hero-ink-2);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:36px 64px}
+.hero>*{min-width:0}
+.tag{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(217,164,65,.18);color:var(--gold);font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(32px,5.2vw,54px);font-weight:800;margin-top:16px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{color:var(--hero-ink-2);font-size:17px;max-width:34em;margin-top:14px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:26px;list-style:none}
+.facts li{font-size:13.5px;padding:6px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:var(--hero-ink-2)}
+.report{background:var(--hero-card);color:var(--hero-card-ink);border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.28);position:relative}
+.report::before{content:"";position:absolute;inset-inline:22px;top:0;height:4px;background:var(--gold);border-radius:0 0 4px 4px}
+.report header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}
+.report h2{font-size:19px;font-weight:800}
+.report .sub{font-size:13px;color:var(--hero-card-ink-2)}
+.report .ex{flex:none;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--gold-soft);color:var(--hero-card-ink)}
+.rows{display:grid;gap:14px}
+.row .nm{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.row .nm span{font-weight:500;color:var(--hero-card-ink-2);font-size:12.5px}
+.bar{height:9px;border-radius:9px;background:var(--hero-track);position:relative;overflow:hidden}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:9px;display:block}
+.bar .b1{background:var(--teal-2);opacity:.38}
+.bar .b2{background:var(--teal-2)}
+.bar+.bar{margin-top:5px}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--hero-card-ink-2);margin-top:16px;padding-top:14px;border-top:1px solid var(--hero-track);flex-wrap:wrap}
+.legend b{display:inline-block;width:18px;height:8px;border-radius:8px;background:var(--teal-2);margin-inline-end:6px;vertical-align:middle}
+.legend b.l1{opacity:.38}
+
+/* الأقسام */
+.sec{padding-block:64px}
+.sec.alt{background:var(--card);border-block:1px solid var(--line)}
+.head{max-width:640px;margin-bottom:34px}
+.head .k{color:var(--accent-text);font-weight:600;font-size:14px}
+.head h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin-top:6px}
+.head p{color:var(--ink-2);margin-top:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+
+/* الاختبار التشخيصي */
+.test{max-width:760px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.tfacts{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.tfacts div{padding:12px 6px;text-align:center}
+.tfacts div+div{border-inline-start:1px solid var(--line)}
+.tfacts b{display:block;font:800 28px/1.2 var(--display);color:var(--accent-text)}
+.tfacts span{font-size:13px;color:var(--ink-2)}
+.rules{list-style:none;display:grid;gap:4px;color:var(--ink-2);font-size:15px}
+.rules li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:9px;vertical-align:middle}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fld{display:grid;gap:6px;min-width:0;border:0;padding:0;margin:0}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld>legend{font-weight:600;font-size:14.5px;padding:0}
+.fld input[type=text],.fld input[type=tel],.fld select{height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:400 16px var(--body);width:100%}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink)}
+.check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--teal)}
+.err{color:var(--bad);font-size:14px;font-weight:600}
+.fine{font-size:13px;color:var(--ink-2)}
+.strip{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.clock{font:800 24px/1 var(--display);direction:ltr}
+.clock.low{color:var(--warn)}
+.prog{height:6px;border-radius:6px;background:var(--tint);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal-2);transition:width .2s}
+.qtag{font-size:13px;font-weight:600;color:var(--accent-text)}
+.hint{font-size:14.5px;color:var(--ink-2)}
+.passage{background:var(--tint);border-inline-start:3px solid var(--gold);border-radius:8px;padding:10px 14px}
+.stem{font-size:18px;font-weight:500;line-height:1.9}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:700}
+.opt[aria-checked="true"]{border-color:var(--teal-2);background:var(--tint)}
+.opt[aria-checked="true"] .k{background:var(--teal);color:#fff}
+.navq{display:flex;flex-direction:column;gap:12px}
+.navq h3{font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 13px var(--body);padding:0;cursor:pointer;font-variant-numeric:tabular-nums}
+.cell.done{background:var(--tint);border-color:var(--teal-2);color:var(--accent-text);font-weight:700}
+.cell.cur{outline:2px solid var(--gold);outline-offset:1px}
+.confirm{border:1.5px solid var(--gold);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font:800 52px/1 var(--display);color:var(--accent-text)}
+.sline{display:flex;flex-direction:column;gap:6px;padding-block:12px;border-top:1px solid var(--line)}
+.pill{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 12px;border:1.5px solid currentColor}
+.pill.good{color:var(--good)}.pill.mid{color:var(--warn)}.pill.low{color:var(--bad)}
+.rec{background:var(--gold-soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.rec b{font-family:var(--display);font-size:19px}
+.rev{border-top:1px solid var(--line);padding-block:12px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.rev .ok{color:var(--good);font-weight:600}.rev .no{color:var(--bad);font-weight:600}
+.rev .exp{color:var(--ink-2);font-size:14px}
+details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6px}
+
+/* الأسعار */
+.price{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.price .lvl{font-size:13px;font-weight:600;color:var(--gold-2)}
+.price h3{font-size:20px;font-weight:800}
+.price p{font-size:14.5px;color:var(--ink-2);flex-grow:1}
+.amt{display:flex;align-items:baseline;gap:6px;padding-top:12px;border-top:1px dashed var(--line)}
+.amt b{font:800 34px/1 var(--display);color:var(--accent-text)}
+.amt span{font-size:14px;color:var(--ink-2)}
+.amt s{font-size:15px;color:var(--ink-2)}
+.main-pack{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;margin-top:18px;border:2px solid var(--gold);border-radius:20px;padding:26px;background:var(--bg)}
+.main-pack>*{min-width:0}
+.main-pack h3{font-size:26px;font-weight:800;margin-top:6px}
+.main-pack ul{list-style:none;display:grid;gap:6px;margin-top:12px;color:var(--ink-2)}
+.main-pack li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:9px;vertical-align:middle}
+.pop{align-self:flex-start;display:inline-block;font-size:12.5px;font-weight:600;background:var(--gold-soft);color:var(--ink);padding:3px 12px;border-radius:999px}
+.offer{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.offer .amt{border:0;padding:0}
+.offer .amt b{font-size:46px}
+.offer small{font-size:13.5px;color:var(--ink-2)}
+.credit{margin-top:18px;font-size:15px;color:var(--ink-2);border-inline-start:3px solid var(--gold);padding-inline-start:12px}
+
+/* الرحلة */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:54px}
+.steps li::before{content:counter(s,arabic-indic);position:absolute;top:0;inset-inline-start:0;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font:800 19px/40px var(--display);text-align:center;z-index:1}
+.steps li::after{content:"";position:absolute;top:19px;inset-inline-start:40px;inset-inline-end:-14px;height:2px;background:var(--mist)}
+.steps li:last-child::after{display:none}
+.steps li:last-child::before{background:var(--gold);color:#14303A}
+.steps h3{font-size:17px;font-weight:800}
+.steps p{font-size:14px;color:var(--ink-2);margin-top:4px;line-height:1.7}
+
+.teacher{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start}
+.teacher>*{min-width:0}
+.creds{list-style:none;display:grid;gap:12px}
+.creds li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.creds svg{flex:none;width:22px;height:22px;margin-top:3px;color:var(--gold-2)}
+.creds b{display:block;font-family:var(--display);font-size:16.5px}
+.creds span{font-size:14px;color:var(--ink-2)}
+.note{margin-top:16px;font-size:14px;color:var(--ink-2);border-inline-start:3px solid var(--gold);padding-inline-start:12px}
+
+.faq{display:grid;gap:10px;max-width:780px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 18px}
+.faq summary{cursor:pointer;font:700 17px/1.6 var(--display);padding:14px 0}
+.faq p{color:var(--ink-2);padding-bottom:16px;font-size:15px}
+
+.order{background:var(--hero);color:var(--hero-ink)}
+.order .head .k{color:var(--gold)}.order .head p{color:var(--hero-ink-2)}
+.form{background:var(--hero-card);color:var(--hero-card-ink);border-radius:20px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.send small{color:var(--hero-card-ink-2);font-size:13px}
+.foot{padding-block:26px;font-size:14px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.foot a{color:var(--accent-text)}
+
+@media (max-width:900px){
+  .hero,.teacher,.main-pack{grid-template-columns:1fr}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps li{padding:0 54px 22px 0;min-height:56px}
+  .steps li::after{top:40px;bottom:0;inset-inline-start:19px;inset-inline-end:auto;width:2px;height:auto}
+}
+@media (max-width:600px){
+  .g3,.g2,.form,.fgrid{grid-template-columns:1fr}
+  .sec{padding-block:48px}
+  .hero{padding-block:20px 48px}
+  .hero .cta .btn{flex:1 1 100%}
+  .logo small{display:none}
+  .panel{padding:18px}
+  .cells{gap:4px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="./" aria-label="ثقة - الصفحة الرئيسية">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6 L54 14 V32 C54 45 44 54 32 59 C20 54 10 45 10 32 V14 Z" fill="#1F7F93"/><path d="M21 33 L29 41 L44 24" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="20" r="3" fill="#D9A441"/><circle cx="32" cy="16" r="3.4" fill="#D9A441"/><circle cx="42" cy="12" r="3.8" fill="#D9A441"/></svg>
+        <span>ثقة<small>للخدمات التعليمية والتقنية</small></span>
+      </a>
+      <a class="back" href="./">كل خدمات ثقة</a>
+    </nav>
+    <section class="hero">
+      <div>
+        <span class="tag">لطلاب الثاني والثالث الثانوي</span>
+        <h1>استعدّ لاختبار القدرات <em>بخطة واضحة</em></h1>
+        <p class="lead">ابدأ باختبار تشخيصي مجاني يحدد مستواك في الكمي واللفظي، ثم نبني لك خطة على الوقت المتبقي لاختبارك. حصص مباشرة عن بُعد، ونماذج محاكية، وتقرير تقدّم لولي الأمر.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#test">ابدأ الاختبار التشخيصي مجاناً</a>
+          <a class="btn btn-line" href="#prices">الأسعار</a>
+        </div>
+        <ul class="facts">
+          <li>القسم الكمي</li><li>القسم اللفظي</li><li>حصص مباشرة عن بُعد</li><li>فردي أو مجموعة صغيرة</li>
+        </ul>
+      </div>
+      <aside class="report" aria-label="نموذج توضيحي لتقرير تقدّم الطالب">
+        <header>
+          <div><h2>تقرير تقدّم الطالب</h2><p class="sub">القدرات: القسم الكمي</p></div>
+          <span class="ex">نموذج توضيحي</span>
+        </header>
+        <div class="rows">
+          <div class="row"><div class="nm">الحساب <span>تحسّن واضح</span></div><div class="bar"><i class="b1" style="width:52%"></i></div><div class="bar"><i class="b2" style="width:81%"></i></div></div>
+          <div class="row"><div class="nm">الهندسة <span>تحسّن واضح</span></div><div class="bar"><i class="b1" style="width:40%"></i></div><div class="bar"><i class="b2" style="width:72%"></i></div></div>
+          <div class="row"><div class="nm">الجبر <span>يحتاج مراجعة</span></div><div class="bar"><i class="b1" style="width:46%"></i></div><div class="bar"><i class="b2" style="width:60%"></i></div></div>
+          <div class="row"><div class="nm">التحليل والإحصاء <span>تحسّن واضح</span></div><div class="bar"><i class="b1" style="width:58%"></i></div><div class="bar"><i class="b2" style="width:86%"></i></div></div>
+        </div>
+        <div class="legend"><span><b class="l1"></b>الاختبار التشخيصي</span><span><b></b>آخر اختبار محاكٍ</span></div>
+      </aside>
+    </section>
+  </div>
+</div>
+
+<section class="sec" id="test">
+  <div class="wrap">
+    <div class="head"><span class="k">مجاني</span><h2>الاختبار التشخيصي</h2><p>عشرون سؤالاً في الكمي واللفظي، تعرف بعدها مستواك في كل قسم وما الذي تحتاجه قبل الاختبار.</p></div>
+    <div class="test">
+
+      <div class="panel" id="vStart">
+        <div class="tfacts">
+          <div><b class="num" id="fQ">20</b><span>سؤالاً</span></div>
+          <div><b class="num" id="fM">25</b><span>دقيقة</span></div>
+          <div><b class="num" id="fS">2</b><span>قسمان</span></div>
+        </div>
+        <ul class="rules">
+          <li>لكل سؤال أربعة خيارات، والصحيح واحد فقط.</li>
+          <li>لا تستخدم الآلة الحاسبة.</li>
+          <li>تستطيع التنقل بين الأسئلة وتغيير إجابتك قبل الإنهاء.</li>
+          <li>ينتهي الاختبار تلقائياً عند انتهاء الوقت.</li>
+        </ul>
+        <div class="fgrid">
+          <div class="fld"><label for="tName">اسم الطالب</label><input type="text" id="tName" autocomplete="name"></div>
+          <div class="fld"><label for="tPhone">رقم الجوال (واتساب)</label><input type="tel" id="tPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></div>
+          <div class="fld full"><label for="tGrade">الصف</label><select id="tGrade"><option>الثالث الثانوي</option><option>الثاني الثانوي</option><option>خريج يعيد الاختبار</option><option>غير ذلك</option></select></div>
+        </div>
+        <label class="check" for="tPhys"><input type="checkbox" id="tPhys"><span>أضف قسم فيزياء التحصيلي (10 أسئلة و10 دقائق إضافية)</span></label>
+        <p class="err" id="tErr" hidden>اكتب اسم الطالب ورقم جوال صحيحاً لنرسل لك النتيجة.</p>
+        <div><button class="btn btn-gold" type="button" id="tStart">ابدأ الاختبار</button></div>
+        <p class="fine">الأسئلة من تأليف ثقة على نمط اختبارات قياس، وليست من أسئلة قياس. نحفظ اسمك ورقمك ونتيجتك لنتواصل معك بشأنها فقط.</p>
+      </div>
+
+      <div id="vQuiz" hidden style="display:flex;flex-direction:column;gap:18px">
+        <div class="strip">
+          <div class="spread"><span class="fine num" id="tCount"></span><span class="clock num" id="tClock" aria-label="الوقت المتبقي">25:00</span></div>
+          <div class="prog"><i id="tProg"></i></div>
+        </div>
+        <div class="panel" id="tBox"></div>
+        <div class="spread">
+          <button class="btn btn-ghost" type="button" id="tPrev">السابق</button>
+          <button class="btn btn-teal" type="button" id="tNext">التالي</button>
+        </div>
+        <div class="navq" id="tNav"></div>
+        <div><button class="btn btn-ghost" type="button" id="tFinish">إنهاء الاختبار</button></div>
+        <div class="confirm" id="tConfirm" hidden>
+          <p id="tConfirmText"></p>
+          <div class="spread" style="justify-content:flex-start">
+            <button class="btn btn-gold" type="button" id="tYes">نعم، أنهِ الاختبار</button>
+            <button class="btn btn-ghost" type="button" id="tNo">أكمل الحل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="vResult" hidden>
+        <h3 style="font-size:24px" id="rHello">نتيجتك</h3>
+        <div class="score"><b class="num" id="rTotal"></b><span class="fine" id="rOf"></span></div>
+        <div id="rSecs"></div>
+        <div class="rec"><b id="rRecT"></b><span id="rRecP"></span></div>
+        <div class="spread" style="justify-content:flex-start">
+          <a class="btn btn-wa" id="rWa" target="_blank" rel="noopener" href="https://wa.me/966531531267">أرسل نتيجتي واطلب خطتي</a>
+          <a class="btn btn-ghost" href="#prices">شاهد الأسعار</a>
+        </div>
+        <details class="revw"><summary>مراجعة إجاباتك مع الحلول</summary><div id="rRev"></div></details>
+        <div><button class="btn btn-ghost" type="button" id="rAgain">أعد الاختبار</button></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="prices">
+  <div class="wrap">
+    <div class="head"><span class="k">الأسعار</span><h2>ابدأ صغيراً، ثم اختر الباقة</h2><p>جرّب ورشة أو جلسة أولاً. وإن سجّلت بعدها في الباقة خلال 14 يوماً، نخصم ما دفعته من سعرها.</p></div>
+    <div class="g3">
+      <div class="price"><span class="lvl">للتدرّب الذاتي</span><h3>ملف مهارة</h3><p>50 سؤالاً محلولاً في مهارة واحدة، مثل النسب والتناسب أو التناظر اللفظي.</p><div class="amt"><b class="num">29</b><span>ريالاً</span></div></div>
+      <div class="price"><span class="lvl">مباشر في المساء</span><h3>ورشة مهارة</h3><p>ساعتان مباشرتان عن بُعد في مهارة واحدة، ومعها اختبار محاكٍ هدية.</p><div class="amt"><b class="num">49</b><span>ريالاً</span></div></div>
+      <div class="price"><span class="lvl">فردي</span><h3>جلسة تشخيص</h3><p>45 دقيقة مع المعلم: تحليل مستواك من الاختبار التشخيصي، وخطة مذاكرة مكتوبة لك.</p><div class="amt"><b class="num">79</b><span>ريالاً</span></div></div>
+    </div>
+
+    <div class="main-pack">
+      <div>
+        <span class="pop">الباقة الأساسية</span>
+        <h3>باقة القدرات المباشرة</h3>
+        <ul>
+          <li>20 ساعة تدريس مباشر على 6 أسابيع</li>
+          <li>القسمان الكمي واللفظي: تأسيس وتدريب</li>
+          <li>تسجيلات الحصص والملفات في فصل Google Classroom</li>
+          <li>اختبارات محاكية وتقرير تقدّم لولي الأمر</li>
+        </ul>
+      </div>
+      <div class="offer">
+        <div class="amt"><b class="num">479</b><span>ريالاً</span><s class="num">599</s></div>
+        <small>سعر الإطلاق لأول 15 طالباً، ثم 599 ريالاً.</small>
+        <a class="btn btn-gold" href="#order" data-svc="باقة القدرات المباشرة">احجز مقعدك</a>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-top:18px">
+      <div class="price"><span class="lvl">فردي</span><h3>حصة خاصة</h3><p>ساعة كاملة لك وحدك في الموضوع الذي تحتاجه.</p><div class="amt"><b class="num">150</b><span>ريالاً للساعة</span></div></div>
+      <div class="price"><span class="lvl">فردي</span><h3>باقة 5 حصص خاصة</h3><p>خمس ساعات فردية بمواعيد تناسبك، بدلاً من 750 ريالاً.</p><div class="amt"><b class="num">600</b><span>ريال</span></div></div>
+    </div>
+    <p class="credit">الدفع بالتحويل البنكي، وتصلك بيانات الحساب على واتساب بعد تأكيد التسجيل.</p>
+  </div>
+</section>
+
+<section class="sec" id="journey">
+  <div class="wrap">
+    <div class="head"><span class="k">رحلة الطالب</span><h2>من أول اختبار إلى يوم الاختبار</h2></div>
+    <ol class="steps">
+      <li><h3>اختبار تشخيصي</h3><p>يحدد مستواك ونقاط الضعف قبل أن نبدأ.</p></li>
+      <li><h3>خطة مراجعة</h3><p>مكتوبة، ومبنية على الوقت المتبقي لاختبارك.</p></li>
+      <li><h3>الحصص</h3><p>شرح وحلّ بنمط أسئلة الاختبار، مع التسجيلات.</p></li>
+      <li><h3>اختبارات محاكية</h3><p>بالتوقيت الحقيقي، وبعدها تحليل للأخطاء.</p></li>
+      <li><h3>تقرير التقدّم</h3><p>يصل لولي الأمر، ويقارن بين أول اختبار وآخر اختبار.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt" id="teacher">
+  <div class="wrap teacher">
+    <div class="head" style="margin-bottom:0"><span class="k">من يدرّسك</span><h2>د. جبريل العبدلي</h2><p>خبرة تتجاوز 24 عاماً في التعليم: معلم فيزياء، ثم مشرف تربوي للتربية العلمية، ثم قيادة الأداء والتميز المدرسي. يدرّسك بنفسه، من التشخيص حتى آخر اختبار محاكٍ.</p>
+      <p class="note">لا نعد بدرجة محددة. نعد بخطة واضحة ومتابعة وتقرير يبيّن تقدّمك.</p></div>
+    <ul class="creds">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><div><b>دكتوراه في المناهج وطرق التدريس العامة</b><span>جامعة الإمام محمد بن سعود الإسلامية، 2026.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><div><b>ماجستير في المناهج وطرق تدريس العلوم</b><span>جامعة الملك خالد، بتقدير ممتاز مع مرتبة الشرف.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><div><b>مدرب مركزي في مشروع تطوير العلوم والرياضيات</b><span>ومدرب خبير في المعهد الوطني للتطوير المهني التعليمي.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><div><b>أخصائي تقويم مدرسي معتمد</b><span>من هيئة تقويم التعليم والتدريب.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head"><span class="k">أسئلة شائعة</span><h2>قبل أن تسجّل</h2></div>
+    <div class="faq">
+      <details><summary>هل الأسئلة من اختبارات قياس؟</summary><p>لا. الأسئلة من تأليفنا على نمط اختبار القدرات، لتتدرب على نوع السؤال وطريقة حله.</p></details>
+      <details><summary>متى أبدأ الاستعداد؟</summary><p>كلما بدأت أبكر كانت الخطة أهدأ. وإن كان اختبارك قريباً، نبني خطة مكثفة على الوقت المتبقي ونركّز على الأهم.</p></details>
+      <details><summary>كيف تكون الحصص؟</summary><p>عن بُعد، في حصص مباشرة بالصوت والصورة. وتجد التسجيلات والملفات في فصل Google Classroom بعد كل حصة.</p></details>
+      <details><summary>هل يصل تقرير لولي الأمر؟</summary><p>نعم. يقارن التقرير نتيجة الاختبار التشخيصي بنتائج الاختبارات المحاكية، ويوضح ما تحسّن وما يحتاج مراجعة.</p></details>
+      <details><summary>هل أستطيع التسجيل مع زملائي؟</summary><p>نعم. أخبرنا عند التسجيل، ونحاول جمعكم في مجموعة واحدة بمواعيد تناسبكم.</p></details>
+      <details><summary>وماذا عن التحصيلي؟</summary><p>تدريب فيزياء التحصيلي قريباً. يمكنك أن تجرّب قسم الفيزياء في الاختبار التشخيصي الآن، ونبلغك عند فتح التسجيل.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec order" id="order">
+  <div class="wrap">
+    <div class="head"><span class="k">التسجيل</span><h2>احجز مقعدك</h2><p>املأ البيانات ثم أرسلها عبر واتساب. نرد عليك بالموعد وبيانات التحويل.</p></div>
+    <form class="form" id="oForm" novalidate>
+      <div class="fld"><label for="oName">اسم الطالب</label><input type="text" id="oName" autocomplete="name"></div>
+      <div class="fld"><label for="oPhone">رقم الجوال</label><input type="tel" id="oPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></div>
+      <div class="fld full"><label for="oSvc">الخدمة</label><select id="oSvc">
+        <option>باقة القدرات المباشرة</option>
+        <option>ورشة مهارة</option>
+        <option>جلسة تشخيص</option>
+        <option>ملف مهارة</option>
+        <option>حصة خاصة</option>
+        <option>باقة 5 حصص خاصة</option>
+      </select></div>
+      <div class="fld"><label for="oGrade">الصف</label><select id="oGrade"><option>الثالث الثانوي</option><option>الثاني الثانوي</option><option>خريج يعيد الاختبار</option><option>غير ذلك</option></select></div>
+      <div class="fld"><label for="oWhen">موعد اختبار القدرات</label><select id="oWhen"><option>خلال شهر</option><option>بعد شهر إلى ثلاثة أشهر</option><option>بعد أكثر من ثلاثة أشهر</option><option>لم أحجز بعد</option></select></div>
+      <p class="err" id="oErr" hidden style="grid-column:1/-1">اكتب اسم الطالب ورقم الجوال.</p>
+      <div class="send">
+        <a class="btn btn-wa" id="oSend" target="_blank" rel="noopener" href="https://wa.me/966531531267">إرسال الطلب عبر واتساب</a>
+        <small>أو راسلنا مباشرة على <span class="num">0531531267</span></small>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="wrap foot"><span>ثقة للخدمات التعليمية والتقنية</span><a href="./">العودة إلى الموقع الرئيسي</a></div>
+
+<script>
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbzN-ls75nkyTJyAJpfqkNJ9twKtJhPPCWc4qgU7UXvIxx-SK9y1pcRUCUpyW91idFPy/exec';
+  var WA='966531531267';
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function save(name,phone,service,msg){
+    if(!API)return;
+    var fd=new FormData();fd.append('kind','booking');fd.append('name',name);fd.append('phone',phone);fd.append('service',service);fd.append('msg',msg);
+    try{fetch(API,{method:'POST',body:fd}).catch(function(){fetch(API,{method:'POST',body:fd,mode:'no-cors'}).catch(function(){});});}catch(e){}
+  }
+  function okPhone(p){return p.replace(/[^\d]/g,'').length>=9;}
+
+  /* ===== بنك أسئلة الاختبار التشخيصي ===== */
+  var L=['أ','ب','ج','د'];
+  var CMP=['القيمة الأولى أكبر','القيمة الثانية أكبر','القيمتان متساويتان','المعطيات غير كافية'];
+  var SECS={q:'الكمي',v:'اللفظي',p:'الفيزياء'};
+  var H={an:'اختر الزوج الذي تربط بين كلمتيه علاقة مشابهة للعلاقة في الزوج المعطى.',co:'اختر الكلمتين المناسبتين للفراغين.',er:'اختر الكلمة التي لا يتفق معناها مع سياق الجملة.',od:'اختر الكلمة التي لا تنتمي إلى المجموعة.'};
+  var BANK=[
+  {s:'q',t:'إذا كان 30% من عدد يساوي 45، فما العدد؟',o:['120','135','150','165'],a:2,e:'0.3 × العدد = 45، فالعدد = 45 ÷ 0.3 = 150'},
+  {s:'q',t:'إذا كان 3س + 7 = 25، فما قيمة 2س − 1؟',o:['9','11','12','13'],a:1,e:'3س = 18، إذن س = 6، و2س − 1 = 11'},
+  {s:'q',t:'سيارة تقطع 240 كم في 3 ساعات. كم كيلومتراً تقطع في 5 ساعات بالسرعة نفسها؟',o:['400','380','360','420'],a:0,e:'السرعة = 240 ÷ 3 = 80 كم/س، والمسافة = 80 × 5 = 400 كم'},
+  {s:'q',t:'متوسط خمسة أعداد يساوي 12. إذا أضيف إليها عدد سادس صار المتوسط 13، فما العدد السادس؟',o:['13','16','20','18'],a:3,e:'مجموع الخمسة = 60، ومجموع الستة = 78، فالعدد السادس = 18'},
+  {s:'q',t:'مستطيل محيطه 36 سم وطوله ضعف عرضه. ما مساحته بالسنتيمتر المربع؟',o:['72','64','81','96'],a:0,e:'الطول + العرض = 18، فالعرض 6 والطول 12، والمساحة = 72'},
+  {s:'q',t:'ما قيمة 2⁵ × 2³ ÷ 2⁶؟',o:['2','4','8','16'],a:1,e:'نجمع الأسس ونطرح: 5 + 3 − 6 = 2، والناتج 2² = 4'},
+  {s:'q',t:'قارن بين القيمتين. القيمة الأولى: 0.25 × 80. القيمة الثانية: خُمس العدد 110.',o:CMP,a:1,e:'الأولى = 20، والثانية = 110 ÷ 5 = 22، فالثانية أكبر'},
+  {s:'q',t:'قميص سعره 200 ريال، خُفّض سعره 25%، ثم خُفّض السعر الجديد 10%. ما سعره النهائي بالريال؟',o:['125','130','135','140'],a:2,e:'بعد خصم 25% يصبح 150، وبعد خصم 10% من 150 يصبح 135'},
+  {s:'q',t:'ينجز عامل عملاً في 6 أيام، وينجزه عامل آخر في 3 أيام. في كم يوماً ينجزانه معاً؟',o:['يوم واحد','يوم ونصف','يومان','3 أيام'],a:2,e:'ينجزان في اليوم 1/6 + 1/3 = 1/2 العمل، فيحتاجان يومين'},
+  {s:'q',t:'مثلث قياسات زواياه بنسبة 2 : 3 : 4. ما قياس أكبر زواياه بالدرجات؟',o:['80','60','90','100'],a:0,e:'مجموع الأجزاء 9، وكل جزء = 180 ÷ 9 = 20، والكبرى = 4 × 20 = 80'},
+  {s:'v',h:H.an,t:'قلم : كتابة',o:['سكين : قطع','كتاب : مكتبة','ورقة : شجرة','حبر : لون'],a:0,e:'العلاقة أداة ووظيفتها: القلم للكتابة والسكين للقطع'},
+  {s:'v',h:H.an,t:'جوع : طعام',o:['تعب : عمل','عطش : ماء','نوم : سرير','مرض : ألم'],a:1,e:'العلاقة حاجة وما يسدّها: الجوع يسدّه الطعام والعطش يسدّه الماء'},
+  {s:'v',h:H.an,t:'فصل : مدرسة',o:['شجرة : ثمرة','طبيب : مستشفى','غرفة : منزل','كتاب : قارئ'],a:2,e:'العلاقة جزء من كل: الفصل جزء من المدرسة والغرفة جزء من المنزل'},
+  {s:'v',h:H.co,t:'من ...... في طلب العلم صغيراً، ...... به كبيراً.',o:['تهاون – افتخر','اجتهد – انتفع','اجتهد – ندم','تأخر – تقدّم'],a:1,e:'الاجتهاد في الصغر نتيجته الانتفاع في الكبر'},
+  {s:'v',h:H.co,t:'القراءة ...... العقل كما ...... الرياضةُ الجسم.',o:['تُتعب – تُريح','تُهمل – تبني','تقوّي – تُضعف','تغذّي – تقوّي'],a:3,e:'تشبيه بين أثرين نافعين: القراءة تغذّي العقل والرياضة تقوّي الجسم'},
+  {s:'v',h:H.co,t:'لا يكفي أن تملك ......؛ المهم أن ...... استخدامها.',o:['المعرفة – تُحسن','الفرصة – تؤجّل','الثروة – تتجنّب','الموهبة – تُهمل'],a:0,e:'امتلاك المعرفة لا يكفي دون إحسان استخدامها'},
+  {s:'v',h:H.er,t:'الصدق من أرذل الأخلاق التي ترفع قدر صاحبها بين الناس.',o:['الصدق','أرذل','ترفع','الناس'],a:1,e:'الجملة تمدح الصدق، فكلمة «أرذل» تناقض السياق، والصواب «أفضل»'},
+  {s:'v',h:H.er,t:'كلما زاد اطّلاع الإنسان ضاقت مداركه وتحسّن حكمه على الأمور.',o:['زاد','اطّلاع','ضاقت','تحسّن'],a:2,e:'زيادة الاطّلاع توسّع المدارك، فالصواب «اتسعت»'},
+  {s:'v',h:H.od,t:'أي الكلمات لا تنتمي إلى المجموعة؟',o:['نحاس','حديد','خشب','ذهب'],a:2,e:'الخشب ليس معدناً، والبقية معادن'},
+  {s:'v',h:'اقرأ النص ثم أجب.',p:'يظن كثير من الطلاب أن طول ساعات المذاكرة هو مفتاح التفوق، غير أن توزيع المذاكرة على فترات قصيرة متباعدة، مع اختبار النفس بعد كل فترة، أنفع من جلسة واحدة طويلة.',t:'ما الفكرة الرئيسة للنص؟',o:['كثرة ساعات المذاكرة تضمن التفوق','المذاكرة الموزّعة مع اختبار النفس أجدى من الجلسة الطويلة','الاختبارات سبب قلق الطلاب','الطلاب لا يحبون المذاكرة'],a:1,e:'النص يقارن بين طريقتين ويرجّح المذاكرة الموزّعة مع اختبار النفس'},
+  {s:'p',h:'اعتبر تسارع الجاذبية 10 م/ث² عند الحاجة.',t:'سيارة تبدأ حركتها من السكون وتتسارع بمعدل 4 م/ث² مدة 5 ثوانٍ. ما سرعتها النهائية بوحدة م/ث؟',o:['1.25','9','20','100'],a:2,e:'السرعة النهائية = 0 + 4 × 5 = 20 م/ث'},
+  {s:'p',t:'قوة محصلة مقدارها 30 نيوتن تؤثر في جسم كتلته 6 كجم. ما تسارعه بوحدة م/ث²؟',o:['0.2','5','24','180'],a:1,e:'التسارع = القوة ÷ الكتلة = 30 ÷ 6 = 5 م/ث²'},
+  {s:'p',t:'قوة مقدارها 50 نيوتن تحرّك جسماً مسافة 4 م في اتجاهها. ما الشغل المبذول بالجول؟',o:['200','54','46','12.5'],a:0,e:'الشغل = القوة × الإزاحة = 50 × 4 = 200 جول'},
+  {s:'p',t:'إذا تضاعفت سرعة جسم مع ثبات كتلته، فإن طاقته الحركية:',o:['تبقى ثابتة','تتضاعف','تصبح أربعة أمثالها','تقل إلى النصف'],a:2,e:'الطاقة الحركية تتناسب مع مربع السرعة'},
+  {s:'p',t:'موجة ترددها 50 هرتز وطولها الموجي 4 م. ما سرعتها بوحدة م/ث؟',o:['12.5','54','100','200'],a:3,e:'السرعة = التردد × الطول الموجي = 50 × 4 = 200 م/ث'},
+  {s:'p',t:'مقاومة مقدارها 6 أوم موصولة ببطارية جهدها 12 فولت. ما شدة التيار المار فيها بالأمبير؟',o:['0.5','2','18','72'],a:1,e:'التيار = الجهد ÷ المقاومة = 12 ÷ 6 = 2 أمبير'},
+  {s:'p',t:'مقاومتان 3 أوم و6 أوم موصولتان على التوازي. ما المقاومة المكافئة بالأوم؟',o:['2','4.5','9','18'],a:0,e:'المكافئة = (3 × 6) ÷ (3 + 6) = 2 أوم'},
+  {s:'p',t:'عند انتقال الضوء من الهواء إلى الزجاج:',o:['تزداد سرعته','يقل تردده','يزداد طوله الموجي','تقل سرعته ويبقى تردده ثابتاً'],a:3,e:'تقل السرعة والطول الموجي في الزجاج، والتردد لا يتغير'},
+  {s:'p',t:'أي الكميات الآتية كمية متجهة؟',o:['الإزاحة','الكتلة','الزمن','درجة الحرارة'],a:0,e:'الإزاحة لها مقدار واتجاه، والبقية كميات قياسية'},
+  {s:'p',t:'في التأثير الكهروضوئي، زيادة شدة الضوء الساقط مع ثبات تردده (وهو أعلى من تردد العتبة) تؤدي إلى:',o:['زيادة الطاقة الحركية العظمى للإلكترونات','زيادة عدد الإلكترونات المتحررة','زيادة تردد العتبة','نقص دالة الشغل'],a:1,e:'الشدة تحدد عدد الإلكترونات، أما طاقتها الحركية فيحددها التردد'}
+  ];
+
+  var st=null,tick=null;
+  function show(v){['vStart','vQuiz','vResult'].forEach(function(x){$(x).hidden=(x!==v);});}
+  function fmt(s){return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);}
+  function secList(){return st.phys?['q','v','p']:['q','v'];}
+
+  $('tPhys').addEventListener('change',function(){var p=this.checked;$('fQ').textContent=p?30:20;$('fM').textContent=p?35:25;$('fS').textContent=p?3:2;});
+
+  $('tStart').addEventListener('click',function(){
+    var n=$('tName').value.trim(),ph=$('tPhone').value.trim();
+    if(!n||!okPhone(ph)){$('tErr').hidden=false;return;}
+    $('tErr').hidden=true;
+    var phys=$('tPhys').checked;
+    var qs=BANK.filter(function(q){return phys||q.s!=='p';});
+    st={name:n,phone:ph,grade:$('tGrade').value,phys:phys,qs:qs,ans:qs.map(function(){return null;}),cur:0,left:(phys?35:25)*60,done:false};
+    $('tConfirm').hidden=true;show('vQuiz');draw();
+    clearInterval(tick);drawClock();
+    tick=setInterval(function(){st.left--;drawClock();if(st.left<=0)finish();},1000);
+    $('test').scrollIntoView({block:'start'});
+  });
+  function drawClock(){var c=$('tClock');c.textContent=fmt(Math.max(0,st.left));c.classList.toggle('low',st.left<=300);}
+  function draw(){
+    var q=st.qs[st.cur],h='<div class="qtag">'+SECS[q.s]+' · السؤال <span class="num">'+(st.cur+1)+'</span> من <span class="num">'+st.qs.length+'</span></div>';
+    if(q.h)h+='<div class="hint">'+esc(q.h)+'</div>';
+    if(q.p)h+='<div class="passage">'+esc(q.p)+'</div>';
+    h+='<div class="stem" id="tStem">'+esc(q.t)+'</div><div class="opts" role="radiogroup" aria-labelledby="tStem">';
+    q.o.forEach(function(o,i){h+='<button type="button" class="opt" role="radio" data-i="'+i+'" aria-checked="'+(st.ans[st.cur]===i)+'"><span class="k">'+L[i]+'</span><span>'+esc(o)+'</span></button>';});
+    $('tBox').innerHTML=h+'</div>';
+    var d=st.ans.filter(function(a){return a!==null;}).length;
+    $('tCount').textContent='أجبت عن '+d+' من '+st.qs.length;
+    $('tProg').style.width=(d/st.qs.length*100)+'%';
+    $('tPrev').disabled=st.cur===0;$('tNext').disabled=st.cur===st.qs.length-1;
+    var nv='';
+    secList().forEach(function(s){
+      nv+='<div><h3>'+SECS[s]+'</h3><div class="cells">';
+      st.qs.forEach(function(q,i){if(q.s===s)nv+='<button type="button" class="cell'+(st.ans[i]!==null?' done':'')+(i===st.cur?' cur':'')+'" data-go="'+i+'" aria-label="السؤال '+(i+1)+'">'+(i+1)+'</button>';});
+      nv+='</div></div>';
+    });
+    $('tNav').innerHTML=nv;
+  }
+  $('tBox').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;st.ans[st.cur]=+b.getAttribute('data-i');draw();});
+  $('tNav').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;st.cur=+b.getAttribute('data-go');draw();$('tBox').scrollIntoView({block:'center'});});
+  $('tPrev').addEventListener('click',function(){if(st.cur>0){st.cur--;draw();}});
+  $('tNext').addEventListener('click',function(){if(st.cur<st.qs.length-1){st.cur++;draw();}});
+  $('tFinish').addEventListener('click',function(){
+    var m=st.ans.filter(function(a){return a===null;}).length;
+    $('tConfirmText').textContent=m?'بقي '+m+' سؤالاً بلا إجابة. هل تريد إنهاء الاختبار؟':'أجبت عن كل الأسئلة. هل تريد إنهاء الاختبار؟';
+    $('tConfirm').hidden=false;$('tConfirm').scrollIntoView({block:'center'});
+  });
+  $('tNo').addEventListener('click',function(){$('tConfirm').hidden=true;});
+  $('tYes').addEventListener('click',finish);
+
+  function level(n){return n>=8?{k:'good',t:'متمكن'}:n>=5?{k:'mid',t:'متوسط'}:{k:'low',t:'يحتاج تأسيساً'};}
+  function finish(){
+    if(st.done)return;st.done=true;clearInterval(tick);
+    var sc={q:0,v:0,p:0};
+    st.qs.forEach(function(q,i){if(st.ans[i]===q.a)sc[q.s]++;});
+    var qd=sc.q+sc.v;
+    $('rHello').textContent='نتيجتك يا '+st.name.split(' ')[0];
+    $('rTotal').textContent=qd;$('rOf').textContent='من 20 في القدرات';
+    var h='';
+    secList().forEach(function(s){
+      var n=sc[s],lv=level(n);
+      h+='<div class="sline"><div class="spread"><b style="font-family:var(--display);font-size:18px">'+SECS[s]+(s==='p'?' (تحصيلي)':'')+'</b><span style="display:flex;gap:10px;align-items:center"><span class="pill '+lv.k+'">'+lv.t+'</span><b class="num">'+n+' / 10</b></span></div><div class="prog"><i style="width:'+n*10+'%"></i></div></div>';
+    });
+    $('rSecs').innerHTML=h;
+    var weak=sc.q<=sc.v?'الكمي':'اللفظي',rt,rp,svc;
+    if(qd>=16){rt='مستواك قوي: ركّز على السرعة';rp='ورشة مهارة (49 ريالاً) في أضعف مهارة عندك، ومعها اختبار محاكٍ كامل بالتوقيت الحقيقي.';svc='ورشة مهارة';}
+    else if(qd>=10){rt='مستواك متوسط: ابدأ بجلسة تشخيص';rp='جلسة تشخيص (79 ريالاً) نحلل فيها أخطاءك في القسم '+weak+' ونكتب لك خطة مذاكرة. وإن سجّلت في الباقة خلال 14 يوماً نخصم ما دفعته.';svc='جلسة تشخيص';}
+    else{rt='تحتاج تأسيساً منظّماً';rp='باقة القدرات المباشرة: 20 ساعة على 6 أسابيع تبدأ من الأساسيات في الكمي واللفظي، بسعر الإطلاق 479 ريالاً لأول 15 طالباً.';svc='باقة القدرات المباشرة';}
+    $('rRecT').textContent=rt;$('rRecP').textContent=rp;
+    var line='الكمي '+sc.q+'/10، اللفظي '+sc.v+'/10'+(st.phys?'، الفيزياء '+sc.p+'/10':'');
+    var txt='السلام عليكم، أنهيت الاختبار التشخيصي للقدرات في ثقة.\nالاسم: '+st.name+'\nالصف: '+st.grade+'\nالنتيجة: '+line+'\nالتوصية: '+svc+'\nأرغب بمعرفة الخطة المناسبة.';
+    $('rWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+    save(st.name,st.phone,'الاختبار التشخيصي - القدرات','الصف: '+st.grade+' | '+line+' | التوصية: '+svc);
+    var r='';
+    st.qs.forEach(function(q,i){
+      var u=st.ans[i],ok=u===q.a;
+      r+='<div class="rev"><div><b class="num">'+(i+1)+'.</b> '+esc(q.t)+'</div><div class="'+(ok?'ok':'no')+'">'+(u===null?'لم تُجب':'إجابتك: '+L[u]+') '+esc(q.o[u])+(ok?' · صحيحة':' · خاطئة'))+'</div>'+(ok?'':'<div>الصحيح: '+L[q.a]+') '+esc(q.o[q.a])+'</div>')+'<div class="exp">'+esc(q.e)+'</div></div>';
+    });
+    $('rRev').innerHTML=r;
+    show('vResult');$('test').scrollIntoView({block:'start'});
+    var sel=$('oSvc');sel.value=svc;$('oName').value=st.name;$('oPhone').value=st.phone;$('oGrade').value=st.grade;updOrder();
+  }
+  $('rAgain').addEventListener('click',function(){show('vStart');});
+
+  /* ===== نموذج التسجيل ===== */
+  function updOrder(){
+    var t=['السلام عليكم، أرغب بالتسجيل في تدريب القدرات.'];
+    var n=$('oName').value.trim(),p=$('oPhone').value.trim();
+    if(n)t.push('الاسم: '+n);
+    if(p)t.push('الجوال: '+p);
+    t.push('الخدمة: '+$('oSvc').value);
+    t.push('الصف: '+$('oGrade').value);
+    t.push('موعد اختبار القدرات: '+$('oWhen').value);
+    $('oSend').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.join('\n'));
+  }
+  var of=$('oForm');
+  of.addEventListener('input',updOrder);of.addEventListener('change',updOrder);of.addEventListener('submit',function(e){e.preventDefault();});
+  $('oSend').addEventListener('click',function(e){
+    var n=$('oName').value.trim(),p=$('oPhone').value.trim();
+    if(!n||!okPhone(p)){e.preventDefault();$('oErr').hidden=false;return;}
+    $('oErr').hidden=true;
+    save(n,p,'القدرات - '+$('oSvc').value,'الصف: '+$('oGrade').value+' | موعد الاختبار: '+$('oWhen').value);
+  });
+  document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){$('oSvc').value=a.getAttribute('data-svc');updOrder();});});
+  updOrder();
+})();
+</script>
+</body>
+</html>

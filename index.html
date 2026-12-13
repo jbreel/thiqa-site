@@ -272,6 +272,12 @@ section{padding-block:80px}
 .svc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1000px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.svc-grid{grid-template-columns:1fr}}
+.qd-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px;padding:28px 32px;border-radius:20px;background:var(--surface-900);color:#F1EFE9;text-decoration:none}
+.qd-banner>div{min-width:0;flex:1 1 420px}
+.qd-banner .eyebrow{background:rgba(217,164,65,.18);color:var(--accent-500)}
+.qd-banner h3{font-size:clamp(22px,3vw,28px);margin-top:10px;color:#fff}
+.qd-banner p{font-size:15px;color:#CFE3E8;margin-top:8px;max-width:560px}
+.qd-banner:hover .btn-primary{background:var(--accent-600)}
 .prep{padding:32px;border-radius:20px;background:var(--accent-100);border:1px solid var(--border-200)}
 .prep-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .prep-head h3{font-size:28px;color:var(--ink-900);margin-top:10px}
@@ -426,6 +432,7 @@ footer .copy-line{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);pa
     </a>
     <nav class="links" id="links" aria-label="الرئيسية">
       <a href="#services">خدماتنا</a>
+      <a href="qudurat.html">تدريب القدرات</a>
       <a href="#consult">خدمات متخصصة</a>
       <a href="#works">أعمالنا</a>
       <a href="#why">لماذا ثقة</a>
@@ -653,6 +660,14 @@ footer .copy-line{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);pa
 
 <section id="services">
   <div class="wrap">
+    <a class="qd-banner" href="qudurat.html#test">
+      <div>
+        <span class="eyebrow">جديد · تدريب القدرات</span>
+        <h3>استعدّ لاختبار القدرات: الكمي واللفظي</h3>
+        <p>اختبار تشخيصي مجاني يحدد مستواك، ثم ورش وجلسات وباقة حصص مباشرة عن بُعد مع معلم خبرته 24 عاماً.</p>
+      </div>
+      <span class="btn btn-primary">ابدأ الاختبار التشخيصي</span>
+    </a>
     <div class="prep" id="quick">
       <div class="prep-head">
         <div>
@@ -1020,6 +1035,12 @@ footer .copy-line{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);pa
               <option>الخدمات المدرسية</option>
               <option>الخدمات البحثية</option>
             </optgroup>
+            <optgroup label="تدريب القدرات">
+              <option>القدرات - باقة القدرات المباشرة</option>
+              <option>القدرات - ورشة مهارة</option>
+              <option>القدرات - جلسة تشخيص</option>
+              <option>القدرات - حصة خاصة</option>
+            </optgroup>
             <optgroup label="الإعداد والتصميم">
               <option>ملف الإنجاز المهني للمعلم</option>
               <option>ملفك المهني للتوظيف</option>
@@ -1054,7 +1075,7 @@ footer .copy-line{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);pa
     </div>
     <div>
       <h4>الأقسام</h4>
-      <a href="#services">خدماتنا</a><a href="#consult">خدمات متخصصة</a><a href="#why">لماذا ثقة</a><a href="#about">عن ثقة</a><a href="#features">مميزاتنا</a><a href="#reviews">آراء العملاء</a><a href="#contact">تواصل معنا</a>
+      <a href="#services">خدماتنا</a><a href="qudurat.html">تدريب القدرات</a><a href="#consult">خدمات متخصصة</a><a href="#why">لماذا ثقة</a><a href="#about">عن ثقة</a><a href="#features">مميزاتنا</a><a href="#reviews">آراء العملاء</a><a href="#contact">تواصل معنا</a>
     </div>
     <div>
       <h4>الخدمات</h4>
