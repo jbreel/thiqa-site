@@ -283,7 +283,6 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
           <div class="fld"><label for="tPhone">رقم الجوال (واتساب)</label><input type="tel" id="tPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></div>
           <div class="fld full"><label for="tGrade">الصف</label><select id="tGrade"><option>الثالث الثانوي</option><option>الثاني الثانوي</option><option>خريج يعيد الاختبار</option><option>غير ذلك</option></select></div>
         </div>
-        <label class="check" for="tPhys"><input type="checkbox" id="tPhys"><span>أضف قسم فيزياء التحصيلي (10 أسئلة و10 دقائق إضافية)</span></label>
         <p class="err" id="tErr" hidden>اكتب اسم الطالب ورقم جوال صحيحاً لنرسل لك النتيجة.</p>
         <div><button class="btn btn-gold" type="button" id="tStart">ابدأ الاختبار</button></div>
         <p class="fine">الأسئلة من تأليف ثقة على نمط اختبارات قياس، وليست من أسئلة قياس. نحفظ اسمك ورقمك ونتيجتك لنتواصل معك بشأنها فقط.</p>
@@ -397,7 +396,7 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
       <details><summary>كيف تكون الحصص؟</summary><p>عن بُعد، في حصص مباشرة بالصوت والصورة. وتجد التسجيلات والملفات في فصل Google Classroom بعد كل حصة.</p></details>
       <details><summary>هل يصل تقرير لولي الأمر؟</summary><p>نعم. يقارن التقرير نتيجة الاختبار التشخيصي بنتائج الاختبارات المحاكية، ويوضح ما تحسّن وما يحتاج مراجعة.</p></details>
       <details><summary>هل أستطيع التسجيل مع زملائي؟</summary><p>نعم. أخبرنا عند التسجيل، ونحاول جمعكم في مجموعة واحدة بمواعيد تناسبكم.</p></details>
-      <details><summary>وماذا عن التحصيلي؟</summary><p>تدريب فيزياء التحصيلي قريباً. يمكنك أن تجرّب قسم الفيزياء في الاختبار التشخيصي الآن، ونبلغك عند فتح التسجيل.</p></details>
+      <details><summary>وماذا عن التحصيلي؟</summary><p>تدريب فيزياء التحصيلي قريباً. أخبرنا عبر واتساب إن كنت مهتماً، ونبلغك عند فتح التسجيل.</p></details>
     </div>
   </div>
 </section>
@@ -485,13 +484,12 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
   function fmt(s){return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);}
   function secList(){return st.phys?['q','v','p']:['q','v'];}
 
-  $('tPhys').addEventListener('change',function(){var p=this.checked;$('fQ').textContent=p?30:20;$('fM').textContent=p?35:25;$('fS').textContent=p?3:2;});
 
   $('tStart').addEventListener('click',function(){
     var n=$('tName').value.trim(),ph=$('tPhone').value.trim();
     if(!n||!okPhone(ph)){$('tErr').hidden=false;return;}
     $('tErr').hidden=true;
-    var phys=$('tPhys').checked;
+    var phys=false;
     var qs=BANK.filter(function(q){return phys||q.s!=='p';});
     st={name:n,phone:ph,grade:$('tGrade').value,phys:phys,qs:qs,ans:qs.map(function(){return null;}),cur:0,left:(phys?35:25)*60,done:false};
     $('tConfirm').hidden=true;show('vQuiz');draw();
