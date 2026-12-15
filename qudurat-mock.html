@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المحاكي الإلكتروني · بوصلة القدرات</title>
+<meta name="description" content="اختبار قدرات محاكٍ كامل: 120 سؤالاً بخمسة أقسام ومؤقت لكل قسم، وتشخيص فوري لكل مهارة أساسية. من ثقة للخدمات التعليمية والتقنية.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* التخطيط: شريط ثقة، ثم شاشة واحدة ظاهرة في كل وقت: البداية، الاختبار، الانتقال بين الأقسام، النتيجة */
+:root{
+  color-scheme:light;
+  --teal:#0F5C6E;--teal-2:#1F7F93;--gold:#D9A441;--gold-2:#C08E2E;--gold-soft:#F7EAD0;
+  --bg:#F6F3EC;--card:#FFFFFF;--ink:#14303A;--ink-2:#4A6570;--line:#E3DED2;--tint:#E9F2F4;--paper:#FBFAF6;
+  --good:#2E8B57;--good-soft:#E3F4EA;--warn:#B26A00;--warn-soft:#FFF3D6;--bad:#B8433B;--bad-soft:#FBE6E4;
+  --coral:#E0613F;--ind:#4F6BED;--flag:#C2457A;--hero:#0B4553;--hero-ink:#FFFFFF;--hero-ink-2:#CFE3E8;
+  --display:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --body:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E2229;--card:#16313A;--ink:#EEF4F5;--ink-2:#A9C0C7;--line:#27444E;--tint:#1B3A44;--paper:#132C34;
+  --good:#5CC48A;--good-soft:#173A2A;--warn:#E0A24A;--warn-soft:#3A2E14;--bad:#E57368;--bad-soft:#3E1F1C;
+  --coral:#F08A6C;--ind:#8EA2FF;--flag:#E87BA9;--gold-soft:#4A3C1C;--hero:#0A3A46;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E2229;--card:#16313A;--ink:#EEF4F5;--ink-2:#A9C0C7;--line:#27444E;--tint:#1B3A44;--paper:#132C34;
+  --good:#5CC48A;--good-soft:#173A2A;--warn:#E0A24A;--warn-soft:#3A2E14;--bad:#E57368;--bad-soft:#3E1F1C;
+  --coral:#F08A6C;--ind:#8EA2FF;--flag:#E87BA9;--gold-soft:#4A3C1C;--hero:#0A3A46;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 var(--body)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.35;text-wrap:balance}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:12px;border:1.5px solid transparent;font:600 16px/1.3 var(--body);cursor:pointer;background:none;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-gold{background:var(--gold);color:#14303A}.btn-gold:hover:not(:disabled){background:var(--gold-2)}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover:not(:disabled){background:var(--teal-2)}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn-wa{background:#1E8E5A;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+
+/* الشريط العلوي */
+.bar{background:var(--hero);color:var(--hero-ink)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.brand b{font:800 19px/1.2 var(--display)}
+.brand small{display:block;font-size:13px;color:var(--hero-ink-2)}
+.mark{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
+
+/* البداية */
+.start{padding-block:36px 60px;display:grid;gap:22px}
+.start-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.start-hero{grid-template-columns:1fr}}
+.eyebrow{font:700 14px/1.4 var(--display);color:var(--coral);letter-spacing:.2px}
+.start h1{font-size:clamp(28px,5vw,40px);color:var(--ink);margin-top:6px}
+.lead{color:var(--ink-2);margin-top:10px;max-width:58ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.fact b{font-family:var(--display);color:var(--teal)}
+:root[data-theme="dark"] .fact b{color:#8CCBD8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fact b{color:#8CCBD8}}
+.login{padding:22px;display:grid;gap:14px}
+.login h2{font-size:21px}
+label{font:600 15px/1.4 var(--body)}
+.field{display:grid;gap:6px}
+input[type=text]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--paper);color:var(--ink);font:600 18px/1.2 var(--body);letter-spacing:1px;direction:ltr;text-align:center;text-transform:uppercase}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.track{position:relative}
+.track input{position:absolute;opacity:0;inset:0}
+.track span{display:grid;gap:2px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;text-align:center}
+.track span b{font:700 17px/1.3 var(--display)}
+.track span small{color:var(--ink-2);font-size:13px}
+.track input:checked+span{border-color:var(--teal);background:var(--tint);box-shadow:inset 0 0 0 1px var(--teal)}
+.track input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:var(--bad);font-size:15px;min-height:1.5em}
+.rules{padding:20px 22px}
+.rules h2{font-size:19px;margin-bottom:8px}
+.rules ol{margin:0;padding-inline-start:20px;display:grid;gap:4px;color:var(--ink-2);font-size:16px}
+.resume{padding:16px 20px;background:var(--gold-soft);border-color:transparent;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+
+/* الاختبار */
+.exam{padding-bottom:40px}
+.ebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.ebar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.sec-name{font:800 18px/1.2 var(--display)}
+.sec-sub{font-size:14px;color:var(--ink-2)}
+.timer{margin-inline-start:auto;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--tint);font:800 22px/1 var(--display)}
+.timer.warn{background:var(--warn-soft);color:var(--warn)}
+.timer.bad{background:var(--bad-soft);color:var(--bad)}
+.prog{height:6px;background:var(--tint);border-radius:9px;overflow:hidden;flex-basis:100%}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.qwrap{display:grid;grid-template-columns:1fr 250px;gap:18px;margin-top:18px;align-items:start}
+@media (max-width:820px){.qwrap{grid-template-columns:1fr}}
+.qcard{padding:22px;min-width:0}
+.ctx{background:var(--paper);border:1px solid var(--line);border-inline-start:5px solid var(--teal);border-radius:12px;padding:14px 16px;margin-bottom:16px;max-height:340px;overflow:auto}
+.ctx h3{font-size:16px;color:var(--teal);margin-bottom:4px}
+:root[data-theme="dark"] .ctx h3{color:#8CCBD8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ctx h3{color:#8CCBD8}}
+.ctx p{font-size:16px;line-height:1.9}.ctx p+p{margin-top:8px}
+.fig{background:#fff;border-radius:12px;padding:8px;text-align:center;margin-bottom:16px;border:1px solid var(--line)}
+.fig img{max-width:100%;height:auto}
+.tbl-wrap{overflow-x:auto;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+th{background:var(--teal);color:#fff;font:700 15px/1.4 var(--display)}
+.qnum{font:800 15px/1 var(--display);color:var(--coral)}
+.qtype{font-size:13px;color:var(--ink-2);margin-inline-start:8px}
+.stem{font:500 19px/1.9 var(--body);margin:8px 0 16px}
+.stem .pair{font:800 22px/1.6 var(--display);color:var(--teal);display:block;margin-top:4px}
+:root[data-theme="dark"] .stem .pair{color:#8CCBD8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stem .pair{color:#8CCBD8}}
+.stem u{text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:5px;font-weight:700}
+.cmpt{margin:0 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;min-height:56px;font-size:17px;line-height:1.5}
+.opt:hover{border-color:var(--teal-2)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font:800 16px/1 var(--display)}
+.opt[aria-checked="true"]{border-color:var(--teal);background:var(--tint);box-shadow:inset 0 0 0 1px var(--teal)}
+.opt[aria-checked="true"] .l{background:var(--teal);color:#fff}
+.qnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.qnav .sp{flex:1}
+.flagbtn[aria-pressed="true"]{border-color:var(--flag);color:var(--flag)}
+.side{padding:16px;position:sticky;top:90px}
+.side h3{font-size:16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cell{aspect-ratio:1;max-width:100%;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);font:700 14px/1 var(--display);cursor:pointer;position:relative;padding:0}
+.cell.ans{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell.cur{outline:3px solid var(--gold);outline-offset:1px}
+.cell.fl::after{content:"";position:absolute;top:3px;left:3px;width:7px;height:7px;border-radius:50%;background:var(--flag)}
+.legend{display:grid;gap:4px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block;border:1.5px solid var(--line)}
+.side .btn{width:100%;margin-top:14px}
+
+/* نافذة داخل الصفحة */
+.modal{position:fixed;inset:0;background:rgba(10,30,36,.55);display:grid;place-items:center;z-index:20;padding:16px}
+.dialog{max-width:440px;width:100%;padding:24px;display:grid;gap:14px}
+.dialog h2{font-size:22px}
+.dialog p{color:var(--ink-2)}
+.dialog .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* بين الأقسام */
+.between{padding-block:50px;text-align:center;display:grid;gap:16px;justify-items:center}
+.between .big{font:800 clamp(30px,6vw,44px)/1.2 var(--display)}
+.dots{display:flex;gap:8px}
+.dots i{width:42px;height:8px;border-radius:9px;background:var(--line)}
+.dots i.done{background:var(--teal)}
+
+/* النتيجة */
+.res{padding-block:26px 60px;display:grid;gap:18px}
+.res h2{font-size:22px}
+.res .h-sub{color:var(--ink-2);font-size:15px;margin-top:2px}
+.sum{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:22px;align-items:center}
+@media (max-width:700px){.sum{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.ring .in b{font:800 46px/1 var(--display)}
+.ring .in small{color:var(--ink-2);font-size:14px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi small{display:block;color:var(--ink-2);font-size:13px}
+.kpi b{font:800 24px/1.3 var(--display)}
+.panel{padding:20px 22px}
+.panel>header{margin-bottom:14px}
+.bars{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;font-size:15px}
+@media (max-width:520px){.brow{grid-template-columns:110px 1fr 62px}}
+.track-bar{height:14px;background:var(--tint);border-radius:9px;overflow:hidden}
+.track-bar i{display:block;height:100%;border-radius:9px}
+.g{background:var(--good)}.y{background:var(--warn)}.r{background:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:14px;border:1.5px solid}
+.chip b{font:800 14px/1 var(--display)}
+.chip.g{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+.chip.y{background:var(--warn-soft);border-color:var(--warn);color:var(--ink)}
+.chip.r{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qd{border-radius:12px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);min-height:92px}
+.qd h3{font-size:15px}
+.qd p{font-size:13px;color:var(--ink-2)}
+.qd ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
+.qd li{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.plan{counter-reset:p;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.plan li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.plan li::before{counter-increment:p;content:counter(p);width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:800 17px/1 var(--display)}
+.plan small{color:var(--ink-2);font-size:13px;display:block}
+.pg{font:700 14px/1.2 var(--display);color:var(--teal);white-space:nowrap}
+:root[data-theme="dark"] .pg{color:#8CCBD8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pg{color:#8CCBD8}}
+.note{font-size:14px;color:var(--ink-2)}
+.ins{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ins li{padding:10px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:15px}
+.ins li b{font-family:var(--display)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.filters button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rv{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--paper)}
+.rv+.rv{margin-top:10px}
+.rv .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.tag{border-radius:999px;padding:1px 10px;font:700 13px/1.6 var(--display)}
+.tag.ok{background:var(--good-soft);color:var(--good)}.tag.no{background:var(--bad-soft);color:var(--bad)}.tag.sk{background:var(--tint);color:var(--ink-2)}
+.rv .q{margin:6px 0;font-size:16px}
+.rv .a{font-size:15px}
+.rv .ex{font-size:15px;color:var(--ink-2);margin-top:6px;border-inline-start:3px solid var(--gold);padding-inline-start:10px}
+.hist svg{width:100%;height:160px}
+.foot{color:var(--ink-2);font-size:14px;text-align:center;padding-block:24px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="qudurat.html">
+      <span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#0F5C6E" stroke-width="2.4"/><path d="M13 4 L16 13 L13 22 L10 13 Z" fill="#E0613F"/><path d="M13 13 L16 13 L13 22 L10 13 Z" fill="#0F5C6E"/></svg></span>
+      <span><b>بوصلة القدرات</b><small>المحاكي الإلكتروني · ثقة</small></span>
+    </a>
+    <span id="who" class="num" style="font-size:14px;color:var(--hero-ink-2)"></span>
+  </div>
+</header>
+
+<!-- البداية -->
+<main id="s-start" class="wrap start">
+  <div id="resume" class="card resume" hidden>
+    <span>لديك اختبار لم يكتمل على هذا الجهاز. هل تريد أن تكمله من حيث توقفت؟</span>
+    <span style="display:flex;gap:8px"><button class="btn btn-teal" id="b-resume">أكمل الاختبار</button><button class="btn btn-ghost" id="b-discard">ابدأ من جديد</button></span>
+  </div>
+  <div class="start-hero">
+    <div>
+      <p class="eyebrow">بوصلة القدرات · الاختبار المحاكي</p>
+      <h1>جرّب يوم الاختبار قبل يومه</h1>
+      <p class="lead">اختبار كامل بطول اختبار القدرات ووقته، وبأوزان مهاراته الرسمية. وحين تسلّم، تعرف موقعك في كل مهارة من المهارات الأساسية الـ38، وماذا تذاكر غداً.</p>
+      <div class="facts">
+        <span class="fact"><b class="num">120</b> سؤالاً</span>
+        <span class="fact"><b class="num">5</b> أقسام</span>
+        <span class="fact"><b class="num">25</b> دقيقة لكل قسم</span>
+        <span class="fact">تشخيص فوري لكل مهارة</span>
+      </div>
+    </div>
+    <form id="login" class="card login" novalidate>
+      <h2>ادخل إلى الاختبار</h2>
+      <div class="field">
+        <label for="code">رمز الدخول</label>
+        <input id="code" type="text" autocomplete="off" spellcheck="false" placeholder="TQ-XXXXXX" aria-describedby="err">
+      </div>
+      <fieldset style="border:0;margin:0;padding:0;display:grid;gap:6px">
+        <legend style="font:600 15px/1.4 var(--body);padding:0;margin-bottom:6px">نسختك من الاختبار</legend>
+        <div class="tracks">
+          <label class="track"><input type="radio" name="track" id="t-sci" value="sci" checked><span><b>العلمية</b><small>لفظي 55% · كمي 45%</small></span></label>
+          <label class="track"><input type="radio" name="track" id="t-theo" value="theo"><span><b>النظرية</b><small>لفظي 75% · كمي 25%</small></span></label>
+        </div>
+      </fieldset>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-gold" id="b-start" type="submit">ابدأ الاختبار</button>
+      <p class="note">ليس عندك رمز؟ اطلبه من المدرب عبر واتساب: <span class="num">0531531267</span></p>
+    </form>
+  </div>
+  <section class="card rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">قبل أن تبدأ</h2>
+    <ol>
+      <li>اختر مكاناً هادئاً، وجهّز مسودة وقلماً، ولا تستعمل آلة حاسبة.</li>
+      <li>لكل قسم 25 دقيقة. حين ينتهي الوقت ينتقل الاختبار إلى القسم التالي تلقائياً.</li>
+      <li>تتنقل بحرية بين أسئلة القسم الواحد، لكنك لا ترجع إلى قسم أنهيته، كما في الاختبار الرقمي.</li>
+      <li>ضع علامة على السؤال الذي تريد الرجوع إليه داخل القسم.</li>
+      <li>تُحفظ إجاباتك على هذا الجهاز أولاً بأول، فإذا انقطع الاتصال تكمل من حيث توقفت.</li>
+    </ol>
+  </section>
+</main>
+
+<!-- الاختبار -->
+<div id="s-exam" class="exam" hidden>
+  <div class="ebar">
+    <div class="wrap">
+      <div><div class="sec-name" id="sec-name">القسم 1 من 5</div><div class="sec-sub" id="sec-sub"></div></div>
+      <div class="timer num" id="timer" role="timer" aria-live="off">25:00</div>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+  </div>
+  <div class="wrap qwrap">
+    <article class="card qcard" id="qcard" aria-live="polite"></article>
+    <aside class="card side" aria-label="أسئلة القسم">
+      <h3>أسئلة القسم</h3>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i style="background:var(--teal);border-color:var(--teal)"></i> أجبت عنه</span>
+        <span><i></i> لم تجب بعد</span>
+        <span><i style="border-radius:50%;background:var(--flag);border-color:var(--flag)"></i> عليه علامة</span>
+      </div>
+      <button class="btn btn-teal" id="b-endsec">إنهاء القسم</button>
+    </aside>
+  </div>
+</div>
+
+<!-- بين الأقسام -->
+<main id="s-between" class="wrap between" hidden>
+  <div class="dots" id="dots"></div>
+  <p class="big" id="bw-title">انتهى القسم 1</p>
+  <p class="lead" id="bw-sub" style="margin:0"></p>
+  <button class="btn btn-gold" id="b-next">ابدأ القسم التالي</button>
+</main>
+
+<!-- الإرسال -->
+<main id="s-send" class="wrap between" hidden>
+  <p class="big">نصحّح إجاباتك…</p>
+  <p class="lead" id="send-msg" style="margin:0">لحظات، ثم يظهر تشخيصك الكامل.</p>
+  <button class="btn btn-gold" id="b-retry" hidden>أعد الإرسال</button>
+</main>
+
+<!-- النتيجة -->
+<main id="s-res" class="wrap res" hidden></main>
+
+<div class="modal" id="modal" hidden>
+  <div class="card dialog" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <h2 id="m-title"></h2>
+    <p id="m-body"></p>
+    <div class="row"><button class="btn btn-gold" id="m-yes"></button><button class="btn btn-ghost" id="m-no">ارجع إلى الأسئلة</button></div>
+  </div>
+</div>
+
+<footer class="foot">ثقة للخدمات التعليمية والتقنية · د. جبريل يحيى العبدلي · الأسئلة من تأليف المؤلف بأوزان المهارات الرسمية، والدرجة مؤشر على المستوى لا تنبؤ بالدرجة الرسمية.</footer>
+
+<script>
+/* رابط تطبيق Apps Script بعد نشره */
+const API = '';
+const SEC_TIME = 25 * 60;
+const L4 = ['أ', 'ب', 'ج', 'د'];
+const CMPO = ['القيمة الأولى أكبر', 'القيمة الثانية أكبر', 'القيمتان متساويتان', 'المعطيات غير كافية'];
+const KIND = { RC: 'استيعاب المقروء', AN: 'التناظر اللفظي', CE: 'الخطأ السياقي', SC: 'إكمال الجمل', AR: 'الحساب', GE: 'الهندسة', DA: 'تحليل البيانات', AL: 'الجبر' };
+const VERBAL = ['RC', 'AN', 'CE', 'SC'];
+const WEIGHT = { sci: { RC: 21, AN: 17, CE: 10, SC: 7, AR: 23, GE: 10, DA: 8, AL: 4 }, theo: { RC: 25, AN: 21, CE: 16, SC: 13, AR: 13, GE: 8, DA: 4, AL: 0 } };
+const SKILLS = [{"c": "ل-1", "name": "الفكرة الرئيسة والعنوان", "st": 1, "pri": 3, "page": 25}, {"c": "ل-2", "name": "التفاصيل الصريحة", "st": 1, "pri": 3, "page": 26}, {"c": "ل-3", "name": "الاستنتاج", "st": 1, "pri": 3, "page": 27}, {"c": "ل-4", "name": "معنى الكلمة والعبارة في السياق", "st": 1, "pri": 2, "page": 28}, {"c": "ل-5", "name": "مرجع الضمير واسم الإشارة", "st": 1, "pri": 2, "page": 29}, {"c": "ل-6", "name": "العلاقة بين الجمل والفقرات", "st": 1, "pri": 2, "page": 30}, {"c": "ل-7", "name": "الحكم على العبارات", "st": 1, "pri": 2, "page": 32}, {"c": "ل-8", "name": "تسمية العلاقة بجملة رابطة", "st": 2, "pri": 3, "page": 39}, {"c": "ل-9", "name": "أنماط العلاقات الكبرى", "st": 2, "pri": 3, "page": 40}, {"c": "ل-10", "name": "اتجاه العلاقة", "st": 2, "pri": 2, "page": 42}, {"c": "ل-11", "name": "دقة العلاقة: الدرجة والنوع", "st": 2, "pri": 2, "page": 43}, {"c": "ل-12", "name": "تحديد المعنى العام للجملة", "st": 3, "pri": 2, "page": 49}, {"c": "ل-13", "name": "كشف الكلمة المناقضة", "st": 3, "pri": 2, "page": 50}, {"c": "ل-14", "name": "أدوات الربط ودلالتها", "st": 4, "pri": 2, "page": 55}, {"c": "ل-15", "name": "توقّع الكلمة من السياق", "st": 4, "pri": 2, "page": 57}, {"c": "ل-16", "name": "اتساق الفراغين", "st": 4, "pri": 1, "page": 58}, {"c": "ل-17", "name": "الرابط الأدق", "st": 5, "pri": 1, "page": 63}, {"c": "ك-1", "name": "الكسور والأعداد العشرية", "st": 6, "pri": 3, "page": 71}, {"c": "ك-2", "name": "النسبة المئوية", "st": 6, "pri": 3, "page": 73}, {"c": "ك-3", "name": "النسبة والتناسب والتوزيع", "st": 6, "pri": 3, "page": 74}, {"c": "ك-4", "name": "المتوسط الحسابي", "st": 6, "pri": 2, "page": 75}, {"c": "ك-5", "name": "الأنماط والمتتابعات", "st": 6, "pri": 2, "page": 76}, {"c": "ك-6", "name": "السرعة والزمن والعمل المشترك", "st": 6, "pri": 2, "page": 77}, {"c": "ك-7", "name": "خصائص الأعداد والقوى", "st": 6, "pri": 2, "page": 78}, {"c": "ك-8", "name": "التحويل بين الوحدات والعملات", "st": 6, "pri": 1, "page": 80}, {"c": "ك-9", "name": "الاحتمال", "st": 6, "pri": 1, "page": 82}, {"c": "ك-10", "name": "التقدير والحساب الذهني", "st": 6, "pri": 2, "page": 83}, {"c": "ك-11", "name": "الزوايا", "st": 7, "pri": 2, "page": 90}, {"c": "ك-12", "name": "المثلث وفيثاغورس", "st": 7, "pri": 2, "page": 91}, {"c": "ك-13", "name": "المحيط والمساحة", "st": 7, "pri": 2, "page": 92}, {"c": "ك-14", "name": "الدائرة", "st": 7, "pri": 1, "page": 94}, {"c": "ك-15", "name": "المجسمات والنظام الإحداثي", "st": 7, "pri": 1, "page": 95}, {"c": "ك-16", "name": "قراءة الرسوم والجداول", "st": 8, "pri": 2, "page": 101}, {"c": "ك-17", "name": "الحساب من البيانات", "st": 8, "pri": 2, "page": 102}, {"c": "ك-18", "name": "الوسيط والمنوال والمدى", "st": 8, "pri": 1, "page": 103}, {"c": "ك-19", "name": "حل المعادلات والمتباينات", "st": 9, "pri": 2, "page": 109}, {"c": "ك-20", "name": "التبسيط والتعويض", "st": 9, "pri": 1, "page": 110}, {"c": "ك-21", "name": "استراتيجية المقارنة", "st": 10, "pri": 2, "page": 115}];
+const SKN = Object.fromEntries(SKILLS.map(s => [s.c, s]));
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const SKEY = 'thiqa-mock-run';
+let S = null;      // حالة الاختبار الجاري
+let tick = null;
+
+function show(id) { ['s-start', 's-exam', 's-between', 's-send', 's-res'].forEach(x => { $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
+async function api(body) {
+  if (!API) throw new Error('setup');
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  return r.json();
+}
+function save() { if (S) { S.saved = Date.now(); store.set(SKEY, S); } }
+
+/* ---------- البداية ---------- */
+(function init() {
+  const run = store.get(SKEY);
+  if (run && run.mock && !run.submitted) $('resume').hidden = false;
+  const last = store.get('thiqa-mock-last');
+  if (last && (!run || run.submitted)) {
+    const p = document.createElement('div');
+    p.className = 'card resume';
+    p.innerHTML = '<span>آخر نتيجة لك على هذا الجهاز: <b class="num">' + last.result.score + ' / 120</b></span><button class="btn btn-ghost" id="b-last">اعرض التشخيص</button>';
+    $('s-start').prepend(p);
+    $('b-last').onclick = () => { S = last; renderResult(); };
+  }
+})();
+$('b-resume').onclick = () => { S = store.get(SKEY); $('who').textContent = S.name || ''; if (S.phase === 'between') showBetween(); else if (S.phase === 'send') submit(); else startSection(false); };
+$('b-discard').onclick = () => { store.del(SKEY); $('resume').hidden = true; };
+$('login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const code = $('code').value.trim().toUpperCase(), track = document.querySelector('input[name=track]:checked').value;
+  $('err').textContent = '';
+  if (!code) { $('err').textContent = 'اكتب رمز الدخول الذي أعطاك إياه المدرب.'; $('code').focus(); return; }
+  $('b-start').disabled = true; $('b-start').textContent = 'نتحقق من الرمز…';
+  try {
+    const r = await api({ action: 'start', code, track });
+    if (!r.ok) { $('err').textContent = r.msg; return; }
+    S = { code, track, name: r.name, mock: r.mock, history: r.history || [], sec: 0, rem: Array(5).fill(SEC_TIME), cur: Array(5).fill(0),
+      ans: {}, phase: 'exam', startedAt: Date.now() };
+    r.mock.Q.forEach(q => { S.ans[q.n] = { a: -1, first: -1, ch: 0, t: 0, fl: false }; });
+    $('who').textContent = r.name || '';
+    save(); startSection(true);
+  } catch (err) {
+    $('err').textContent = err.message === 'setup' ? 'المحاكي قيد التجهيز. تواصل مع المدرب.' : 'تعذّر الاتصال. تأكد من الإنترنت ثم أعد المحاولة.';
+  } finally { $('b-start').disabled = false; $('b-start').textContent = 'ابدأ الاختبار'; }
+});
+
+/* ---------- القسم ---------- */
+const secQs = () => S.mock.Q.filter(q => q.sec === S.sec);
+function startSection(fresh) {
+  S.phase = 'exam'; save(); show('s-exam');
+  const qs = secQs();
+  $('sec-name').textContent = 'القسم ' + (S.sec + 1) + ' من 5';
+  $('sec-sub').textContent = 'الأسئلة ' + qs[0].n + '–' + qs[qs.length - 1].n;
+  renderGrid(); renderQ();
+  clearInterval(tick); let last = Date.now();
+  tick = setInterval(() => {
+    const now = Date.now(), d = Math.round((now - last) / 1000); if (d < 1) return; last = now;
+    S.rem[S.sec] = Math.max(0, S.rem[S.sec] - d);
+    const q = secQs()[S.cur[S.sec]]; if (q) S.ans[q.n].t += d;
+    paintTimer();
+    if (S.rem[S.sec] <= 0) { endSection(true); return; }
+    if (S.rem[S.sec] % 5 === 0) save();
+  }, 500);
+  paintTimer();
+}
+function paintTimer() {
+  const r = S.rem[S.sec], m = Math.floor(r / 60), s = r % 60, el = $('timer');
+  el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  el.className = 'timer num' + (r <= 60 ? ' bad' : r <= 300 ? ' warn' : '');
+  el.setAttribute('aria-label', 'الوقت الباقي ' + m + ' دقيقة');
+  const qs = secQs(), done = qs.filter(q => S.ans[q.n].a >= 0).length;
+  $('prog').style.width = (done / qs.length * 100) + '%';
+}
+function ctxHtml(q) {
+  const M = S.mock;
+  if (q.p) { const P = M.P[q.p]; return '<div class="ctx"><h3>' + esc(P.title) + '</h3>' + P.text.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>'; }
+  if (q.f) {
+    const F = M.F[q.f];
+    if (F.kind === 'img') return '<div class="fig"><img src="assets/mock/' + esc(F.file) + '" alt="الشكل المرافق للسؤال" width="' + F.w + '" height="' + F.h + '"></div>';
+    return '<div class="tbl-wrap">' + (F.cap ? '<p style="font-weight:700;margin-bottom:6px">' + esc(F.cap) + '</p>' : '') + '<table><thead><tr>' + F.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + F.rows.map(r => '<tr>' + r.map((c, i) => i ? '<td class="num">' + esc(c) + '</td>' : '<th scope="row">' + esc(c) + '</th>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
+  return '';
+}
+function stemHtml(q) {
+  if (q.cmp) return '<p class="stem">قارن بين القيمتين' + (q.note ? '، علماً بأن ' + esc(q.note) : '') + ':</p><div class="tbl-wrap cmpt"><table><thead><tr><th>القيمة الأولى</th><th>القيمة الثانية</th></tr></thead><tbody><tr><td>' + esc(q.cmp[0]) + '</td><td>' + esc(q.cmp[1]) + '</td></tr></tbody></table></div>';
+  if (q.k === 'AN') return '<p class="stem">اختر الزوج الذي تشبه العلاقة بين كلمتيه العلاقة بين: <span class="pair">' + esc(q.q) + '</span></p>';
+  if (q.k === 'CE') return '<p class="stem"><span class="note" style="display:block">اختر الكلمة التي لا يتفق معناها مع المعنى العام للجملة:</span>' + esc(q.q).replace(/\[\[(.+?)\]\]/g, '<u>$1</u>') + '</p>';
+  return '<p class="stem">' + esc(q.q) + '</p>';
+}
+function renderQ() {
+  const qs = secQs(), i = S.cur[S.sec], q = qs[i], A = S.ans[q.n];
+  $('qcard').innerHTML = ctxHtml(q) +
+    '<div><span class="qnum">سؤال <span class="num">' + q.n + '</span></span><span class="qtype">' + KIND[q.k] + '</span></div>' + stemHtml(q) +
+    '<div class="opts" role="radiogroup" aria-label="الخيارات">' + q.opts.map((o, j) => '<button class="opt" role="radio" aria-checked="' + (A.a === j) + '" data-j="' + j + '"><span class="l">' + L4[j] + '</span><span>' + esc(o) + '</span></button>').join('') + '</div>' +
+    '<div class="qnav"><button class="btn btn-ghost" id="b-prev"' + (i === 0 ? ' disabled' : '') + '>السابق</button>' +
+    '<button class="btn btn-ghost flagbtn" id="b-flag" aria-pressed="' + A.fl + '">' + (A.fl ? 'أزل العلامة' : 'ضع علامة للمراجعة') + '</button><span class="sp"></span>' +
+    (i < qs.length - 1 ? '<button class="btn btn-teal" id="b-nextq">التالي</button>' : '<button class="btn btn-gold" id="b-end2">إنهاء القسم</button>') + '</div>';
+  $('qcard').querySelectorAll('.opt').forEach(b => b.onclick = () => choose(+b.dataset.j));
+  $('b-prev').onclick = () => go(i - 1);
+  $('b-flag').onclick = () => { A.fl = !A.fl; save(); renderQ(); renderGrid(); };
+  if ($('b-nextq')) $('b-nextq').onclick = () => go(i + 1);
+  if ($('b-end2')) $('b-end2').onclick = askEnd;
+  renderGrid();
+}
+function choose(j) {
+  const q = secQs()[S.cur[S.sec]], A = S.ans[q.n];
+  if (A.first < 0) A.first = j; else if (A.a !== j) A.ch++;
+  A.a = j; save(); renderQ(); paintTimer();
+}
+function go(i) { const n = secQs().length; if (i < 0 || i >= n) return; S.cur[S.sec] = i; save(); renderQ(); $('qcard').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+function renderGrid() {
+  const qs = secQs();
+  $('grid').innerHTML = qs.map((q, i) => { const A = S.ans[q.n]; return '<button class="cell num' + (A.a >= 0 ? ' ans' : '') + (A.fl ? ' fl' : '') + (i === S.cur[S.sec] ? ' cur' : '') + '" data-i="' + i + '" aria-label="سؤال ' + q.n + (A.a >= 0 ? '، أجبت عنه' : '، لم تجب') + (A.fl ? '، عليه علامة' : '') + '">' + q.n + '</button>'; }).join('');
+  $('grid').querySelectorAll('.cell').forEach(b => b.onclick = () => go(+b.dataset.i));
+}
+function modal(title, body, yes, onYes) {
+  $('m-title').textContent = title; $('m-body').textContent = body; $('m-yes').textContent = yes; $('modal').hidden = false;
+  $('m-yes').onclick = () => { $('modal').hidden = true; onYes(); }; $('m-no').onclick = () => { $('modal').hidden = true; };
+  $('m-yes').focus();
+}
+function askEnd() {
+  const qs = secQs(), un = qs.filter(q => S.ans[q.n].a < 0).length, fl = qs.filter(q => S.ans[q.n].fl).length;
+  const body = (un ? 'بقي ' + un + ' سؤالاً بلا إجابة. ' : 'أجبت عن كل أسئلة القسم. ') + (fl ? 'وعلى ' + fl + ' سؤالاً علامة مراجعة. ' : '') + 'بعد الإنهاء لا تستطيع الرجوع إلى هذا القسم.';
+  modal('إنهاء القسم ' + (S.sec + 1) + '؟', body, 'نعم، أنهِ القسم', () => endSection(false));
+}
+$('b-endsec').onclick = askEnd;
+function endSection(timeout) {
+  clearInterval(tick);
+  S.timeout = S.timeout || []; S.timeout[S.sec] = !!timeout;
+  if (S.sec >= 4) { S.phase = 'send'; save(); submit(); return; }
+  S.sec++; S.phase = 'between'; save(); showBetween(timeout);
+}
+function showBetween(timeout) {
+  show('s-between');
+  $('dots').innerHTML = [0, 1, 2, 3, 4].map(i => '<i class="' + (i < S.sec ? 'done' : '') + '"></i>').join('');
+  $('bw-title').textContent = (timeout ? 'انتهى وقت القسم ' : 'انتهى القسم ') + S.sec;
+  $('bw-sub').textContent = 'القسم ' + (S.sec + 1) + ' من 5: أربعة وعشرون سؤالاً في 25 دقيقة. يبدأ المؤقت حين تضغط الزر.';
+  $('b-next').onclick = () => startSection(true);
+  $('b-next').focus();
+}
+
+/* ---------- التسليم ---------- */
+async function submit() {
+  show('s-send'); $('b-retry').hidden = true; $('send-msg').textContent = 'لحظات، ثم يظهر تشخيصك الكامل.';
+  const secs = S.rem.reduce((a, r) => a + (SEC_TIME - r), 0);
+  const answers = S.mock.Q.map(q => ({ n: q.n, a: S.ans[q.n].a, t: S.ans[q.n].t }));
+  try {
+    const r = await api({ action: 'submit', code: S.code, track: S.track, answers, seconds: secs });
+    if (!r.ok) { $('send-msg').textContent = r.msg; $('b-retry').hidden = false; return; }
+    S.result = r.result; S.history = r.history || S.history; S.submitted = true; S.phase = 'done'; S.finishedAt = Date.now();
+    save(); store.set('thiqa-mock-last', S); renderResult();
+  } catch (e) {
+    $('send-msg').textContent = 'تعذّر الإرسال. إجاباتك محفوظة على هذا الجهاز؛ تأكد من الإنترنت ثم أعد الإرسال.';
+    $('b-retry').hidden = false;
+  }
+}
+$('b-retry').onclick = submit;
+
+/* ---------- التحليل ---------- */
+function analyse() {
+  const key = Object.fromEntries(S.result.key.map(k => [k.n, k]));
+  const rows = S.mock.Q.map(q => { const A = S.ans[q.n], K = key[q.n]; return { q, A, K, ok: A.a === K.ans, skip: A.a < 0 }; });
+  const agg = (f) => { const o = {}; rows.forEach(r => { const k = f(r); if (k == null) return; o[k] = o[k] || { n: 0, ok: 0, t: 0 }; o[k].n++; if (r.ok) o[k].ok++; o[k].t += r.A.t; }); return o; };
+  const byKind = agg(r => r.K.k), bySkill = agg(r => r.K.sk), bySec = agg(r => r.q.sec);
+  const v = rows.filter(r => VERBAL.includes(r.K.k)), qn = rows.filter(r => !VERBAL.includes(r.K.k));
+  const pct = (a) => a.length ? Math.round(a.filter(r => r.ok).length / a.length * 100) : 0;
+  const changed = rows.filter(r => r.A.ch > 0 || (r.A.first >= 0 && r.A.first !== r.A.a));
+  const ch = { wr: changed.filter(r => r.A.first !== r.K.ans && r.ok).length, rw: changed.filter(r => r.A.first === r.K.ans && !r.ok).length, ww: changed.filter(r => r.A.first !== r.K.ans && !r.ok).length };
+  const slow = rows.filter(r => r.A.t > 90), fast = rows.filter(r => !r.skip && r.A.t < 15), flagged = rows.filter(r => r.A.fl);
+  const totalT = rows.reduce((a, r) => a + r.A.t, 0), answered = rows.filter(r => !r.skip);
+  return { rows, byKind, bySkill, bySec, verbal: pct(v), quant: pct(qn), vn: v.length, qnn: qn.length, ch, slow, fast, flagged, totalT, answered };
+}
+const light = (p) => p >= 80 ? 'g' : p >= 50 ? 'y' : 'r';
+const fmtT = (s) => { s = Math.round(s); const m = Math.floor(s / 60); return m ? m + ' د ' + (s % 60) + ' ث' : (s % 60) + ' ث'; };
+
+function renderResult() {
+  show('s-res'); clearInterval(tick);
+  const R = S.result, X = analyse(), W = WEIGHT[S.track];
+  const pct = Math.round(R.score / R.total * 100), C = 2 * Math.PI * 86;
+  const kinds = Object.keys(KIND).filter(k => X.byKind[k]);
+  const secMins = [0, 1, 2, 3, 4].map(i => Math.round((SEC_TIME - S.rem[i]) / 60));
+  const avgT = X.answered.length ? Math.round(X.totalT / X.answered.length) : 0;
+
+  // السرعة والدقة لكل نوع
+  const quad = { a: [], b: [], c: [], d: [] };
+  kinds.forEach(k => { const o = X.byKind[k], acc = o.ok / o.n * 100, t = o.t / o.n; const fastK = t <= 62; quad[acc >= 70 ? (fastK ? 'a' : 'c') : (fastK ? 'b' : 'd')].push(KIND[k]); });
+
+  // خطة العلاج: الأضعف أولاً بوزن النوع والأولوية
+  const plan = Object.entries(X.bySkill).map(([c, o]) => { const s = SKN[c] || { name: c, pri: 2 }; const acc = o.ok / o.n; const kind = X.rows.find(r => r.K.sk === c).K.k;
+    return { c, s, acc, o, score: (o.n - o.ok) * ((W[kind] || 1) + 5) * (1 + s.pri / 3) }; })
+    .filter(p => p.acc < 0.8).sort((a, b) => b.score - a.score).slice(0, 6);
+
+  // ملاحظات ذكية
+  const ins = [];
+  if (X.verbal - X.quant >= 15) ins.push('<b>اللفظي أقوى من الكمي</b> بفارق ' + (X.verbal - X.quant) + ' نقطة. وجّه أكثر وقتك هذا الأسبوع إلى المحطات الكمية.');
+  else if (X.quant - X.verbal >= 15) ins.push('<b>الكمي أقوى من اللفظي</b> بفارق ' + (X.quant - X.verbal) + ' نقطة. ابدأ بمهارات الاستيعاب والتناظر، فوزنها كبير.');
+  if (R.skipped >= 6) ins.push('<b>تركت ' + R.skipped + ' سؤالاً بلا إجابة.</b> لا عقوبة على الخطأ في اختبار القدرات، فلا تترك سؤالاً دون إجابة في آخر القسم.');
+  if (X.ch.rw > X.ch.wr) ins.push('<b>تغيير الإجابة أضرّك:</b> غيّرت ' + X.ch.rw + ' إجابة من صحيحة إلى خاطئة، و' + X.ch.wr + ' فقط من خاطئة إلى صحيحة. لا تغيّر إجابتك إلا بدليل واضح.');
+  else if (X.ch.wr > 0) ins.push('<b>المراجعة نفعتك:</b> صحّحت ' + X.ch.wr + ' إجابة بعد أن غيّرتها. استمر في قاعدة الجولتين.');
+  const fastAcc = X.fast.length ? Math.round(X.fast.filter(r => r.ok).length / X.fast.length * 100) : null;
+  if (X.fast.length >= 5 && fastAcc < 60) ins.push('<b>استعجال:</b> أجبت عن ' + X.fast.length + ' سؤالاً في أقل من 15 ثانية، وصحّ منها ' + fastAcc + '% فقط. اقرأ المطلوب في آخر السؤال قبل أن تختار.');
+  if (X.slow.length >= 6) ins.push('<b>أسئلة استهلكت وقتك:</b> ' + X.slow.length + ' سؤالاً أخذ كل منها أكثر من دقيقة ونصف. طبّق علامة التوقف عند 60 ثانية، وارجع إليها في الجولة الثانية.');
+  if (S.timeout && S.timeout.some(Boolean)) ins.push('<b>انتهى الوقت</b> قبل أن تنهي ' + S.timeout.filter(Boolean).length + ' قسماً. تدرّب على ميزانية الوقت: دقيقة لكل سؤال تقريباً.');
+  if (X.flagged.length) { const fa = Math.round(X.flagged.filter(r => r.ok).length / X.flagged.length * 100); ins.push('<b>الأسئلة التي وضعت عليها علامة:</b> ' + X.flagged.length + '، صحّ منها ' + fa + '%.'); }
+  if (!ins.length) ins.push('<b>أداء متوازن.</b> حافظ عليه بتدريبات «التحدي» في المحطات، وبالاختبار المحاكي الآخر.');
+
+  // تاريخ المحاولات
+  const hist = (S.history || []).concat([{ date: 'الآن', pct }]);
+  let histSvg = '';
+  if (hist.length > 1) {
+    const w = 600, h = 150, pad = 28, n = hist.length, xs = (i) => pad + i * (w - 2 * pad) / (n - 1), ys = (p) => h - pad - p / 100 * (h - 2 * pad);
+    histSvg = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="تطور نسبتك عبر المحاولات"><g fill="none" stroke="var(--line)">' + [0, 50, 100].map(p => '<line x1="' + pad + '" x2="' + (w - pad) + '" y1="' + ys(p) + '" y2="' + ys(p) + '"/>').join('') + '</g>' +
+      '<polyline fill="none" stroke="var(--teal)" stroke-width="3" points="' + hist.map((p, i) => xs(i) + ',' + ys(p.pct)).join(' ') + '"/>' +
+      hist.map((p, i) => '<circle cx="' + xs(i) + '" cy="' + ys(p.pct) + '" r="5" fill="var(--card)" stroke="var(--teal)" stroke-width="3"/><text x="' + xs(i) + '" y="' + (ys(p.pct) - 12) + '" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">' + p.pct + '%</text><text x="' + xs(i) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="12" fill="var(--ink-2)">' + esc(p.date) + '</text>').join('') + '</svg>';
+  }
+
+  const bar = (label, p, extra) => '<div class="brow"><span>' + label + '</span><span class="track-bar"><i class="' + light(p) + '" style="width:' + Math.max(p, 2) + '%"></i></span><span class="num" style="text-align:start">' + p + '%' + (extra || '') + '</span></div>';
+  const skillsHtml = SKILLS.filter(s => X.bySkill[s.c]).map(s => { const o = X.bySkill[s.c], p = Math.round(o.ok / o.n * 100);
+    return '<span class="chip ' + light(p) + '" title="' + esc(s.name) + '"><b>' + s.c + '</b>' + esc(s.name) + ' <span class="num">' + o.ok + '/' + o.n + '</span></span>'; }).join('');
+
+  const share = 'نتيجتي في الاختبار المحاكي (' + (S.track === 'sci' ? 'علمي' : 'نظري') + '): ' + R.score + '/120 (' + pct + '%) · اللفظي ' + X.verbal + '% · الكمي ' + X.quant + '%' + (plan.length ? ' · أبدأ بـ: ' + plan.slice(0, 3).map(p => p.c).join('، ') : '');
+
+  $('s-res').innerHTML =
+  '<section class="card sum" aria-labelledby="r-h">' +
+    '<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--tint)" stroke-width="18"/><circle cx="100" cy="100" r="86" fill="none" stroke="' + (pct >= 80 ? 'var(--good)' : pct >= 50 ? 'var(--gold)' : 'var(--bad)') + '" stroke-width="18" stroke-linecap="round" stroke-dasharray="' + (C * pct / 100) + ' ' + C + '"/></svg><div class="in"><b class="num">' + pct + '%</b><small><span class="num">' + R.score + '</span> من <span class="num">120</span></small></div></div>' +
+    '<div><p class="eyebrow">' + esc(S.mock.title) + (S.name ? ' · ' + esc(S.name) : '') + '</p><h2 id="r-h" style="font-size:26px;margin:4px 0 14px">تشخيصك الكامل</h2>' +
+    '<div class="kpis">' +
+      '<div class="kpi"><small>اللفظي</small><b class="num">' + X.verbal + '%</b></div>' +
+      '<div class="kpi"><small>الكمي</small><b class="num">' + X.quant + '%</b></div>' +
+      '<div class="kpi"><small>الوقت المستغرق</small><b>' + fmtT(X.totalT) + '</b></div>' +
+      '<div class="kpi"><small>متوسط السؤال</small><b>' + fmtT(avgT) + '</b></div>' +
+      '<div class="kpi"><small>بلا إجابة</small><b class="num">' + R.skipped + '</b></div>' +
+    '</div></div></section>' +
+
+  '<section class="card panel"><header><h2>ملاحظات على أدائك</h2><p class="h-sub">قراءة سريعة لما تقوله أرقامك.</p></header><ul class="ins">' + ins.map(t => '<li>' + t + '</li>').join('') + '</ul></section>' +
+
+  '<section class="card panel"><header><h2>خطتك للأيام القادمة</h2><p class="h-sub">أضعف مهاراتك مرتبة بأثرها في درجتك: ضعفك فيها مضروباً في وزنها في نسختك. ابدأ بالأولى.</p></header>' +
+    (plan.length ? '<ol class="plan">' + plan.map(p => '<li><span><b>' + p.c + ' ' + esc(p.s.name) + '</b><small>صحيحك <span class="num">' + p.o.ok + ' من ' + p.o.n + '</span> · المحطة <span class="num">' + p.s.st + '</span></small></span><span class="pg">الدليل ص <span class="num">' + (p.s.page || '—') + '</span></span></li>').join('') + '</ol>'
+      : '<p>لا مهارة أقل من 80%. أداء ممتاز؛ انتقل إلى الاختبار المحاكي الآخر.</p>') + '</section>' +
+
+  '<div class="two">' +
+    '<section class="card panel"><header><h2>أنواع الأسئلة</h2><p class="h-sub">نسبة صحيحك في كل نوع، ووزن النوع في نسختك.</p></header><div class="bars">' +
+      kinds.map(k => { const o = X.byKind[k]; return bar(KIND[k], Math.round(o.ok / o.n * 100), '<small class="note"> · ' + W[k] + '%</small>'); }).join('') + '</div></section>' +
+    '<section class="card panel"><header><h2>الوقت في كل قسم</h2><p class="h-sub">من 25 دقيقة لكل قسم.</p></header><div class="bars">' +
+      secMins.map((m, i) => { const o = X.bySec[i], p = Math.round(o.ok / o.n * 100); return '<div class="brow"><span>القسم <span class="num">' + (i + 1) + '</span> · <span class="num">' + p + '%</span></span><span class="track-bar"><i style="width:' + Math.min(100, m / 25 * 100) + '%;background:var(--teal)"></i></span><span class="num" style="text-align:start">' + m + ' د</span></div>'; }).join('') +
+    '</div></section>' +
+  '</div>' +
+
+  '<section class="card panel"><header><h2>المهارات الأساسية</h2><p class="h-sub">أخضر 80% فأكثر · أصفر من 50% إلى 79% · أحمر أقل من 50%.</p></header><div class="chips">' + skillsHtml + '</div></section>' +
+
+  '<div class="two">' +
+    '<section class="card panel"><header><h2>السرعة والدقة</h2><p class="h-sub">لكل نوع: هل أنت أسرع من دقيقة للسؤال؟ وهل دقتك 70% فأكثر؟</p></header><div class="quad">' +
+      [['a', 'سريع ودقيق', 'حافظ على إيقاعك.'], ['c', 'بطيء ودقيق', 'تعرف الطريقة، ودرّب السرعة.'], ['b', 'سريع وغير دقيق', 'تستعجل؛ أبطئ قليلاً.'], ['d', 'بطيء وغير دقيق', 'المهارة نفسها تحتاج تعلماً.']]
+        .map(([k, t, d]) => '<div class="qd"><h3>' + t + '</h3><p>' + d + '</p><ul>' + quad[k].map(x => '<li>' + x + '</li>').join('') + '</ul></div>').join('') + '</div></section>' +
+    '<section class="card panel"><header><h2>سلوكك أثناء الاختبار</h2></header><div class="kpis">' +
+      '<div class="kpi"><small>غيّرتها إلى الصحيحة</small><b class="num">' + X.ch.wr + '</b></div>' +
+      '<div class="kpi"><small>غيّرتها إلى الخاطئة</small><b class="num">' + X.ch.rw + '</b></div>' +
+      '<div class="kpi"><small>أكثر من دقيقة ونصف</small><b class="num">' + X.slow.length + '</b></div>' +
+      '<div class="kpi"><small>أقل من 15 ثانية</small><b class="num">' + X.fast.length + '</b></div>' +
+      '<div class="kpi"><small>عليها علامة</small><b class="num">' + X.flagged.length + '</b></div>' +
+    '</div></section>' +
+  '</div>' +
+
+  (histSvg ? '<section class="card panel hist"><header><h2>تطورك عبر المحاولات</h2><p class="h-sub">نسبتك في كل محاولة بهذا الرمز وهذه النسخة.</p></header>' + histSvg + '</section>' : '') +
+
+  '<section class="card panel"><header><h2>مراجعة الأسئلة</h2><p class="h-sub">إجابتك، والإجابة الصحيحة، ولماذا.</p></header>' +
+    '<div class="filters" role="group" aria-label="تصفية الأسئلة"><button data-f="wrong" aria-pressed="true">الخاطئة والمتروكة</button><button data-f="all" aria-pressed="false">الكل</button><button data-f="flag" aria-pressed="false">التي عليها علامة</button><button data-f="slow" aria-pressed="false">التي أخذت وقتاً طويلاً</button></div>' +
+    '<div id="rvlist"></div></section>' +
+
+  '<section class="card panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><p style="max-width:52ch">أرسل نتيجتك إلى المدرب ليراجع معك خطتك.</p><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/966531531267?text=' + encodeURIComponent(share) + '">أرسلها عبر واتساب</a><button class="btn btn-ghost" id="b-new">اختبار جديد</button></span></section>';
+
+  const renderRv = (f) => {
+    const list = X.rows.filter(r => f === 'all' || (f === 'wrong' && !r.ok) || (f === 'flag' && r.A.fl) || (f === 'slow' && r.A.t > 90));
+    $('rvlist').innerHTML = list.length ? list.map(r => { const q = r.q;
+      const stem = q.cmp ? 'قارن: ' + esc(q.cmp[0]) + ' / ' + esc(q.cmp[1]) : q.k === 'AN' ? esc(q.q) : esc(q.q).replace(/\[\[(.+?)\]\]/g, '<u>$1</u>');
+      return '<article class="rv"><div class="top"><b class="num">' + q.n + '</b><span class="tag ' + (r.skip ? 'sk">لم تجب' : r.ok ? 'ok">صحيحة' : 'no">خاطئة') + '</span><span>' + esc(r.K.sk) + ' ' + esc((SKN[r.K.sk] || {}).name || '') + '</span><span class="note">' + fmtT(r.A.t) + '</span></div>' +
+        (q.p ? '<p class="note">من «' + esc(S.mock.P[q.p].title) + '»</p>' : '') + '<p class="q">' + stem + '</p>' +
+        '<p class="a">' + (r.skip ? '' : 'إجابتك: <b>' + L4[r.A.a] + ') ' + esc(q.opts[r.A.a]) + '</b> · ') + 'الصحيحة: <b>' + L4[r.K.ans] + ') ' + esc(q.opts[r.K.ans]) + '</b></p><p class="ex">' + esc(r.K.ex) + '</p></article>'; }).join('')
+      : '<p class="note">لا أسئلة في هذا التصنيف.</p>';
+  };
+  document.querySelectorAll('.filters button').forEach(b => b.onclick = () => { document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderRv(b.dataset.f); });
+  renderRv('wrong');
+  $('b-new').onclick = () => { store.del(SKEY); location.reload(); };
+}
+</script>
+</body>
+</html>
