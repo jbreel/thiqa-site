@@ -66,6 +66,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .btn-solid:hover{background:var(--brand-700)}
 
 /* nav */
+.newbar{background:var(--surface-900);color:#F1EFE9;font-size:14px}
+.newbar .wrap{min-height:44px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding-block:6px}
+.newbar .nb-label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#E0B85C}
+.newbar .nb-label i{width:7px;height:7px;border-radius:50%;background:#E0B85C;box-shadow:0 0 0 0 rgba(224,184,92,.6);animation:nbPulse 2s infinite}
+.newbar a{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#F1EFE9;text-decoration:none;font-weight:600;transition:background .2s,border-color .2s}
+.newbar a:hover{background:rgba(224,184,92,.18);border-color:#E0B85C;color:#fff}
+.newbar svg{width:16px;height:16px;flex:none;stroke:#E0B85C;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes nbPulse{70%{box-shadow:0 0 0 7px rgba(224,184,92,0)}100%{box-shadow:0 0 0 0 rgba(224,184,92,0)}}
+@media (max-width:520px){.newbar{font-size:13px}.newbar .wrap{gap:8px}.newbar a{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.newbar .nb-label i{animation:none}}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface-100);border-bottom:1px solid var(--border-200)}
 .nav .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -424,6 +434,13 @@ footer .copy-line{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);pa
 @media (max-width:520px){.wa span{display:none}.wa{padding:14px}}
 </style>
 
+<div class="newbar" role="region" aria-label="جديد خدماتنا">
+  <div class="wrap">
+    <span class="nb-label"><i aria-hidden="true"></i>جديد خدماتنا</span>
+    <a href="qudurat.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>تدريب القدرات</a>
+    <a href="research.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>دعم الباحثين</a>
+  </div>
+</div>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="ثقة - الصفحة الرئيسية">
