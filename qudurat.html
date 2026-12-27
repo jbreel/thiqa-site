@@ -442,9 +442,9 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
   var WA='966531531267';
   function $(id){return document.getElementById(id);}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function save(name,phone,service,msg){
+  function save(name,phone,service,msg,report){
     if(!API)return;
-    var fd=new FormData();fd.append('kind','booking');fd.append('name',name);fd.append('phone',phone);fd.append('service',service);fd.append('msg',msg);
+    var fd=new FormData();fd.append('kind','booking');fd.append('name',name);fd.append('phone',phone);fd.append('service',service);fd.append('msg',msg);if(report)fd.append('report',report);
     try{fetch(API,{method:'POST',body:fd}).catch(function(){fetch(API,{method:'POST',body:fd,mode:'no-cors'}).catch(function(){});});}catch(e){}
   }
   function okPhone(p){return p.replace(/[^\d]/g,'').length>=9;}
@@ -578,8 +578,13 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
     var line='الكمي '+sc.q+'/'+tot.q+'، اللفظي '+sc.v+'/'+tot.v+(st.phys?'، الفيزياء '+sc.p+'/'+tot.p:'')+(wk?'، أضعف مهارة: '+wk:'');
     var txt='السلام عليكم، أنهيت الاختبار التشخيصي للقدرات في ثقة.\nالاسم: '+st.name+'\nالصف: '+st.grade+'\nالنتيجة: '+line+'\nالتوصية: '+svc+'\nأرغب بمعرفة الخطة المناسبة.';
     $('rWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
-    save(st.name,st.phone,'الاختبار التشخيصي - القدرات','الصف: '+st.grade+' | '+line+' | التوصية: '+svc);
     window.__thiqaReport={name:st.name,grade:st.grade,date:new Date(),sc:sc,tot:tot,sk:sk,weak:weakK,rt:rt,rp:rp,secs:secList(),SECS:SECS};
+    (function(n,p,m){
+      // نرسم صورة التقرير ونرسلها مع البيانات لتُحفظ في درايف؛ وإن تعذّر الرسم خلال 6 ثوانٍ نرسل البيانات وحدها
+      var sent=false;function go(img){if(sent)return;sent=true;save(n,p,'الاختبار التشخيصي - القدرات',m,img);}
+      setTimeout(function(){go('');},6000);
+      try{window.__thiqaDrawReport(window.__thiqaReport).then(function(cv){go(cv.toDataURL('image/jpeg',0.85));}).catch(function(){go('');});}catch(e){go('');}
+    })(st.name,st.phone,'الصف: '+st.grade+' | '+line+' | التوصية: '+svc);
     var r='';
     st.qs.forEach(function(q,i){
       var u=st.ans[i],ok=u===q.a;
