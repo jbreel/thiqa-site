@@ -608,7 +608,7 @@ function renderResult() {
 
   const when = new Date(S.finishedAt || Date.now()).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
   $('s-res').innerHTML =
-  '<div class="ph"><img src="assets/mock/logo.png" alt=""><span><b>تقرير الاختبار المحاكي</b>مهارات القدرات · ثقة للخدمات التعليمية</span><span class="m">' + (S.name ? 'الطالب: ' + esc(S.name) + '<br>' : '') + when + '</span></div>' +
+  '<div class="ph"><img src="assets/mock/logo.png" alt=""><span><b>تقرير الاختبار المحاكي</b>مهارات القدرات · ثقة للخدمات التعليمية والتقنية</span><span class="m">' + (S.name ? 'الطالب: ' + esc(S.name) + '<br>' : '') + when + '</span></div>' +
   '<section class="card sum" aria-labelledby="r-h">' +
     '<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--tint)" stroke-width="18"/><circle cx="100" cy="100" r="86" fill="none" stroke="' + (pct >= 80 ? 'var(--good)' : pct >= 50 ? 'var(--gold)' : 'var(--bad)') + '" stroke-width="18" stroke-linecap="round" stroke-dasharray="' + (C * pct / 100) + ' ' + C + '"/></svg><div class="in"><b class="num">' + pct + '%</b><small><span class="num">' + R.score + '</span> من <span class="num">120</span></small></div></div>' +
     '<div><p class="eyebrow">' + esc(S.mock.title) + (S.name ? ' · ' + esc(S.name) : '') + '</p><h2 id="r-h" style="font-size:26px;margin:4px 0 14px">تشخيصك الكامل</h2>' +
@@ -724,7 +724,7 @@ async function drawSummary(D) {
   x.fillStyle = C.bg; x.fillRect(0, 0, W, H); x.fillStyle = C.teal; x.fillRect(0, 0, W, 190);
   const im = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'assets/mock/logo.png'; });
   if (im) { box(P - 4, 31, 128, 128, 26, 'rgba(255,255,255,.9)'); x.drawImage(im, P, 35, 120, 120); }
-  T('تقرير الاختبار المحاكي', W - P, 78, '800 44px', '#fff'); T('مهارات القدرات · ثقة للخدمات التعليمية', W - P, 130, '500 27px', '#D6EEF2');
+  T('تقرير الاختبار المحاكي', W - P, 78, '800 44px', '#fff'); T('مهارات القدرات · ثقة للخدمات التعليمية والتقنية', W - P, 130, '500 27px', '#D6EEF2');
   let y = 236; T(D.name || D.title, W - P, y, '700 34px', C.ink); T((D.name ? D.title + '  ·  ' : '') + D.when, W - P, y + 42, '500 25px', C.sub);
   y = 310; box(P, y, W - 2 * P, 200, 28, C.card);
   T('الدرجة', W - P - 34, y + 44, '500 26px', C.sub); N(D.score + ' / 120', W - P - 34, y + 104, '800 62px', C.deep, 'right'); N(D.pct + '%', P + 34, y + 84, '800 76px', D.pct >= 80 ? '#2E8B57' : D.pct >= 50 ? '#C08E2E' : '#D0502F');
