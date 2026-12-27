@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
   var D=window.SKILLS_DATA||{skills:[]}, V=window.SKILL_VIDEOS||{};
   var L=['أ','ب','ج','د'];
   function $(id){return document.getElementById(id);}
-  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function esc(s){return String(s==null?'':s).replace(/(\d*)([√∛])(\([^()]*\)|\d+)/g,function(m){return '\u2066'+m+'\u2069';}).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function ce(s){return esc(s).replace(/\[\[(.+?)\]\]/g,'<u class="cw">$1</u>');}
   var store={get:function(k){try{return JSON.parse(localStorage.getItem('thiqaSk:'+k));}catch(e){return null;}},set:function(k,v){try{localStorage.setItem('thiqaSk:'+k,JSON.stringify(v));}catch(e){}}};
 
