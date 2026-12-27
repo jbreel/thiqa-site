@@ -171,6 +171,7 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
 .offer{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .offer .amt{border:0;padding:0}
 .offer .amt b{font-size:46px}
+u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-decoration-thickness:2px;text-underline-offset:6px;font-weight:700}
 .amt .ask{font-weight:700;color:var(--accent-text);text-decoration:underline;text-underline-offset:4px}
 .offer small{font-size:13.5px;color:var(--ink-2)}
 .credit{margin-top:18px;font-size:15px;color:var(--ink-2);border-inline-start:3px solid var(--gold);padding-inline-start:12px}
@@ -447,6 +448,12 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
     var fd=new FormData();fd.append('kind','booking');fd.append('name',name);fd.append('phone',phone);fd.append('service',service);fd.append('msg',msg);if(report)fd.append('report',report);
     try{fetch(API,{method:'POST',body:fd}).catch(function(){fetch(API,{method:'POST',body:fd,mode:'no-cors'}).catch(function(){});});}catch(e){}
   }
+  /* الخطأ السياقي: خط تحت الكلمات الأربع المرشحة داخل الجملة، كما في الاختبار الحقيقي */
+  function stemH(q){
+    var t=esc(q.t);if(q.k!=='الخطأ السياقي')return t;
+    q.o.slice().sort(function(a,b){return b.length-a.length;}).forEach(function(w){t=t.split(esc(w)).join('\u0001'+esc(w)+'\u0002');});
+    return t.replace(/\u0001/g,'<u class="cw">').replace(/\u0002/g,'</u>');
+  }
   function okPhone(p){return p.replace(/[^\d]/g,'').length>=9;}
 
   /* ===== بنك أسئلة الاختبار التشخيصي ===== */
@@ -526,7 +533,7 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
     var q=st.qs[st.cur],h='<div class="qtag">'+SECS[q.s]+' · السؤال <span class="num">'+(st.cur+1)+'</span> من <span class="num">'+st.qs.length+'</span></div>';
     if(q.h)h+='<div class="hint">'+esc(q.h)+'</div>';
     if(q.p)h+='<div class="passage">'+esc(q.p)+'</div>';
-    h+='<div class="stem" id="tStem">'+esc(q.t)+'</div><div class="opts" role="radiogroup" aria-labelledby="tStem">';
+    h+='<div class="stem" id="tStem">'+stemH(q)+'</div><div class="opts" role="radiogroup" aria-labelledby="tStem">';
     q.o.forEach(function(o,i){h+='<button type="button" class="opt" role="radio" data-i="'+i+'" aria-checked="'+(st.ans[st.cur]===i)+'"><span class="k">'+L[i]+'</span><span>'+esc(o)+'</span></button>';});
     $('tBox').innerHTML=h+'</div>';
     var d=st.ans.filter(function(a){return a!==null;}).length;
@@ -588,7 +595,7 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
     var r='';
     st.qs.forEach(function(q,i){
       var u=st.ans[i],ok=u===q.a;
-      r+='<div class="rev"><div><b class="num">'+(i+1)+'.</b> '+esc(q.t)+'</div><div class="'+(ok?'ok':'no')+'">'+(u===null?'لم تُجب':'إجابتك: '+L[u]+') '+esc(q.o[u])+(ok?' · صحيحة':' · خاطئة'))+'</div>'+(ok?'':'<div>الصحيح: '+L[q.a]+') '+esc(q.o[q.a])+'</div>')+'<div class="exp">'+esc(q.e)+'</div></div>';
+      r+='<div class="rev"><div><b class="num">'+(i+1)+'.</b> '+stemH(q)+'</div><div class="'+(ok?'ok':'no')+'">'+(u===null?'لم تُجب':'إجابتك: '+L[u]+') '+esc(q.o[u])+(ok?' · صحيحة':' · خاطئة'))+'</div>'+(ok?'':'<div>الصحيح: '+L[q.a]+') '+esc(q.o[q.a])+'</div>')+'<div class="exp">'+esc(q.e)+'</div></div>';
     });
     $('rRev').innerHTML=r;
     show('vResult');$('test').scrollIntoView({block:'start'});
