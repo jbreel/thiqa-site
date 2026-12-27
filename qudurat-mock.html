@@ -156,7 +156,8 @@ th{background:var(--teal);color:#fff;font:700 15px/1.4 var(--display)}
 .dots i.done{background:var(--teal)}
 
 /* النتيجة */
-.res{padding-block:26px 60px;display:grid;gap:18px}
+.res{padding-block:26px 60px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.res>*,.two>*,.sum>*{min-width:0}
 .res h2{font-size:22px}
 .res .h-sub{color:var(--ink-2);font-size:15px;margin-top:2px}
 .sum{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:22px;align-items:center}
@@ -215,6 +216,38 @@ th{background:var(--teal);color:#fff;font:700 15px/1.4 var(--display)}
 .rv .a{font-size:15px}
 .rv .ex{font-size:15px;color:var(--ink-2);margin-top:6px;border-inline-start:3px solid var(--gold);padding-inline-start:10px}
 .hist svg{width:100%;height:160px}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.sum>div:last-child{width:100%}.kpis{grid-template-columns:1fr 1fr}.brow{grid-template-columns:112px 1fr 74px}.rep .acts,.rep .acts .btn{width:100%}}
+.rep{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:18px 22px}
+.rep p{color:var(--ink-2);font-size:15px;max-width:46ch}
+.rep .acts{display:flex;flex-wrap:wrap;gap:10px}
+.rv .fig img{max-width:min(100%,300px);height:auto}
+.rv u.wr{color:var(--bad);font-weight:600;text-decoration-thickness:2px}
+.ph,.pf{display:none}
+@media print{
+  @page{size:A4;margin:12mm 12mm 14mm}
+  :root:root:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#14303A;--ink-2:#4A6570;--line:#D9D4C7;--tint:#E9F2F4;--paper:#fff;--teal:#0F5C6E;--gold:#D9A441;--gold-soft:#F7EAD0;
+    --good:#2E8B57;--good-soft:#E3F4EA;--warn:#B26A00;--warn-soft:#FFF3D6;--bad:#B8433B;--bad-soft:#FBE6E4;--coral:#C2502F}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11.5pt;line-height:1.7;background:#fff}
+  .bar,.foot,.noprint,.filters,#modal,#s-res>.rep{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #s-res{padding:0!important;gap:10px!important}
+  .ph{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--teal);padding-bottom:10px}
+  .ph img{width:52px;height:52px;border-radius:12px}
+  .ph b{font:800 17pt/1.3 var(--display);color:var(--teal);display:block}
+  .ph .m{margin-inline-start:auto;text-align:end;font-size:10.5pt;color:var(--ink-2)}
+  .pf{display:block;text-align:center;font-size:10pt;color:var(--ink-2);border-top:1px solid var(--line);padding-top:8px}
+  .card{border-radius:10px;box-shadow:none}
+  .panel{padding:12px 14px}.panel>header{margin-bottom:8px;break-after:avoid}
+  .sum{grid-template-columns:170px 1fr;text-align:start;justify-items:stretch;padding:12px 14px;break-inside:avoid}
+  .ring{max-width:160px}
+  .two{grid-template-columns:1fr 1fr;gap:10px}
+  .kpis{grid-template-columns:repeat(3,1fr)}.two .kpis{grid-template-columns:1fr 1fr}.brow{grid-template-columns:108px 1fr 74px;font-size:10.5pt}
+  .two>.panel,.hist,.plan li,.ins li,.rv,.chip,.kpi{break-inside:avoid}
+  .rv{padding:9px 12px}.rv .q,.rv .a,.rv .ex{font-size:11pt}
+  .pr-short .p-review{display:none!important}
+  a{text-decoration:none;color:inherit}
+}
 .foot{color:var(--ink-2);font-size:14px;text-align:center;padding-block:24px}
 </style>
 </head>
@@ -523,6 +556,9 @@ function analyse() {
 const light = (p) => p >= 80 ? 'g' : p >= 50 ? 'y' : 'r';
 const fmtT = (s) => { s = Math.round(s); const m = Math.floor(s / 60); return m ? m + ' د ' + (s % 60) + ' ث' : (s % 60) + ' ث'; };
 
+/* في الخطأ السياقي: الكلمات الأربع تحتها خط، والكلمة الخاطئة بالأحمر */
+function markCE(q, ans) { let i = 0; return esc(q.q).replace(/\[\[(.+?)\]\]/g, (_, w) => '<u' + (i++ === ans && q.k === 'CE' ? ' class="wr"' : '') + '>' + w + '</u>'); }
+
 function renderResult() {
   show('s-res'); clearInterval(tick);
   const R = S.result, X = analyse(), W = WEIGHT[S.track];
@@ -570,7 +606,9 @@ function renderResult() {
 
   const share = 'نتيجتي في الاختبار المحاكي (' + (S.track === 'sci' ? 'علمي' : 'نظري') + '): ' + R.score + '/120 (' + pct + '%) · اللفظي ' + X.verbal + '% · الكمي ' + X.quant + '%' + (plan.length ? ' · أبدأ بـ: ' + plan.slice(0, 3).map(p => p.c).join('، ') : '');
 
+  const when = new Date(S.finishedAt || Date.now()).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
   $('s-res').innerHTML =
+  '<div class="ph"><img src="assets/mock/logo.png" alt=""><span><b>تقرير الاختبار المحاكي</b>مهارات القدرات · ثقة للخدمات التعليمية</span><span class="m">' + (S.name ? 'الطالب: ' + esc(S.name) + '<br>' : '') + when + '</span></div>' +
   '<section class="card sum" aria-labelledby="r-h">' +
     '<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--tint)" stroke-width="18"/><circle cx="100" cy="100" r="86" fill="none" stroke="' + (pct >= 80 ? 'var(--good)' : pct >= 50 ? 'var(--gold)' : 'var(--bad)') + '" stroke-width="18" stroke-linecap="round" stroke-dasharray="' + (C * pct / 100) + ' ' + C + '"/></svg><div class="in"><b class="num">' + pct + '%</b><small><span class="num">' + R.score + '</span> من <span class="num">120</span></small></div></div>' +
     '<div><p class="eyebrow">' + esc(S.mock.title) + (S.name ? ' · ' + esc(S.name) : '') + '</p><h2 id="r-h" style="font-size:26px;margin:4px 0 14px">تشخيصك الكامل</h2>' +
@@ -582,10 +620,12 @@ function renderResult() {
       '<div class="kpi"><small>بلا إجابة</small><b class="num">' + R.skipped + '</b></div>' +
     '</div></div></section>' +
 
+  '<section class="card rep" aria-label="حفظ التقرير"><p><b>احتفظ بنتيجتك.</b> التقرير الكامل فيه ملاحظاتك وخطتك وشرح كل سؤال أخطأت فيه أو تركته. ومن نافذة الطباعة يمكنك اختيار «حفظ بتنسيق PDF».</p><span class="acts"><button class="btn btn-teal" id="b-pfull">اطبع التقرير الكامل</button><button class="btn btn-ghost" id="b-pshort">اطبع الملخص فقط</button><button class="btn btn-ghost" id="b-img">حمّل صورة الملخص</button><button class="btn btn-ghost" id="b-imgshare" hidden>أرسل الصورة لولي الأمر</button></span></section>' +
+
   '<section class="card panel"><header><h2>ملاحظات على أدائك</h2><p class="h-sub">قراءة سريعة لما تقوله أرقامك.</p></header><ul class="ins">' + ins.map(t => '<li>' + t + '</li>').join('') + '</ul></section>' +
 
   '<section class="card panel"><header><h2>خطتك للأيام القادمة</h2><p class="h-sub">مهاراتك القادمة مرتبة بأثرها في درجتك: ما فاتك فيها مضروباً في وزنها في نسختك. ابدأ بالأولى.</p></header>' +
-    (plan.length ? '<ol class="plan">' + plan.map(p => '<li><span><b>' + p.c + ' ' + esc(p.s.name) + '</b><small>صحيحك <span class="num">' + p.o.ok + ' من ' + p.o.n + '</span> · المحطة <span class="num">' + p.s.st + '</span></small></span><span class="pg">الدليل ص <span class="num">' + (p.s.page || '—') + '</span></span></li>').join('') + '</ol>'
+    (plan.length ? '<ol class="plan">' + plan.map(p => '<li><span><b>' + p.c + ' ' + esc(p.s.name) + '</b><small>صحيحك <span class="num">' + p.o.ok + '</span> من <span class="num">' + p.o.n + '</span> · المحطة <span class="num">' + p.s.st + '</span></small></span><span class="pg">الدليل ص <span class="num">' + (p.s.page || '—') + '</span></span></li>').join('') + '</ol>'
       : '<p>لا مهارة أقل من 80%. أداء ممتاز؛ انتقل إلى الاختبار المحاكي الآخر.</p>') + '</section>' +
 
   '<div class="two">' +
@@ -613,24 +653,85 @@ function renderResult() {
 
   (histSvg ? '<section class="card panel hist"><header><h2>تطورك عبر المحاولات</h2><p class="h-sub">نسبتك في كل محاولة بهذا الرمز وهذه النسخة.</p></header>' + histSvg + '</section>' : '') +
 
-  '<section class="card panel"><header><h2>مراجعة الأسئلة</h2><p class="h-sub">إجابتك، والإجابة الصحيحة، ولماذا.</p></header>' +
+  '<section class="card panel p-review"><header><h2>مراجعة الأسئلة</h2><p class="h-sub">إجابتك، والإجابة الصحيحة، ولماذا.</p></header>' +
     '<div class="filters" role="group" aria-label="تصفية الأسئلة"><button data-f="wrong" aria-pressed="true">الخاطئة والمتروكة</button><button data-f="all" aria-pressed="false">الكل</button><button data-f="flag" aria-pressed="false">التي عليها علامة</button><button data-f="slow" aria-pressed="false">التي أخذت وقتاً طويلاً</button></div>' +
     '<div id="rvlist"></div></section>' +
 
-  '<section class="card panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><p style="max-width:52ch">أرسل نتيجتك إلى المدرب ليراجع معك خطتك.</p><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/966531531267?text=' + encodeURIComponent(share) + '">أرسلها عبر واتساب</a><button class="btn btn-ghost" id="b-new">اختبار جديد</button></span></section>';
+  '<section class="card panel noprint" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><p style="max-width:52ch">أرسل نتيجتك إلى المدرب ليراجع معك خطتك.</p><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/966531531267?text=' + encodeURIComponent(share) + '">أرسلها عبر واتساب</a><button class="btn btn-ghost" id="b-new">اختبار جديد</button></span></section>' +
+  '<p class="pf">للتواصل مع المدرب على واتساب: <span class="num">0531531267</span> · <span class="num">jbreel.github.io/thiqa-site</span><br>الدرجة مؤشر على المستوى، وليست توقعاً للدرجة الرسمية.</p>';
 
   const renderRv = (f) => {
     const list = X.rows.filter(r => f === 'all' || (f === 'wrong' && !r.ok) || (f === 'flag' && r.A.fl) || (f === 'slow' && r.A.t > 90));
     $('rvlist').innerHTML = list.length ? list.map(r => { const q = r.q;
-      const stem = q.cmp ? 'قارن: ' + esc(q.cmp[0]) + ' / ' + esc(q.cmp[1]) : q.k === 'AN' ? esc(q.q) : esc(q.q).replace(/\[\[(.+?)\]\]/g, '<u>$1</u>');
-      return '<article class="rv"><div class="top"><b class="num">' + q.n + '</b><span class="tag ' + (r.skip ? 'sk">لم تجب' : r.ok ? 'ok">صحيحة' : 'no">خاطئة') + '</span><span>' + esc(r.K.sk) + ' ' + esc((SKN[r.K.sk] || {}).name || '') + '</span><span class="note">' + fmtT(r.A.t) + '</span></div>' +
-        (q.p ? '<p class="note">من «' + esc(S.mock.P[q.p].title) + '»</p>' : '') + '<p class="q">' + stem + '</p>' +
+      const stem = q.cmp ? 'قارن: ' + esc(q.cmp[0]) + ' / ' + esc(q.cmp[1]) : q.k === 'AN' ? esc(q.q) : markCE(q, r.K.ans);
+      return '<article class="rv"><div class="top"><b class="num">' + q.n + '</b><span class="tag ' + (r.skip ? 'sk">لم تجب' : r.ok ? 'ok">صحيحة' : 'no">خاطئة') + '</span><span>' + esc(r.K.sk) + ' ' + esc((SKN[r.K.sk] || {}).name || '') + ((SKN[r.K.sk] || {}).page ? ' · الدليل ص <span class="num">' + SKN[r.K.sk].page + '</span>' : '') + '</span><span class="note">' + fmtT(r.A.t) + '</span></div>' +
+        (q.p ? '<p class="note">من «' + esc(S.mock.P[q.p].title) + '»</p>' : '') + (q.f ? ctxHtml(q) : '') + '<p class="q">' + stem + (q.cmp && q.note ? ' <span class="note">(' + esc(q.note) + ')</span>' : '') + '</p>' +
         '<p class="a">' + (r.skip ? '' : 'إجابتك: <b>' + L4[r.A.a] + ') ' + esc(q.opts[r.A.a]) + '</b> · ') + 'الصحيحة: <b>' + L4[r.K.ans] + ') ' + esc(q.opts[r.K.ans]) + '</b></p><p class="ex">' + esc(r.K.ex) + '</p></article>'; }).join('')
       : '<p class="note">لا أسئلة في هذا التصنيف.</p>';
   };
   document.querySelectorAll('.filters button').forEach(b => b.onclick = () => { document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderRv(b.dataset.f); });
   renderRv('wrong');
+  /* الطباعة: يُطبع دائماً شرح الخاطئة والمتروكة، ثم يعود التصنيف الذي اختاره الطالب */
+  const doPrint = (short) => {
+    const cur = document.querySelector('.filters button[aria-pressed=true]');
+    renderRv('wrong'); document.body.classList.toggle('pr-short', short);
+    const t = document.title; document.title = 'تقرير الاختبار المحاكي' + (S.name ? ' - ' + S.name : '');
+    const back = () => { window.removeEventListener('afterprint', back); document.title = t; document.body.classList.remove('pr-short'); renderRv(cur ? cur.dataset.f : 'wrong'); };
+    window.addEventListener('afterprint', back);
+    Promise.all([...document.querySelectorAll('#s-res img')].map(i => i.complete ? 0 : new Promise(ok => { i.onload = i.onerror = ok; }))).then(() => window.print());
+  };
+  $('b-pfull').onclick = () => doPrint(false);
+  $('b-pshort').onclick = () => doPrint(true);
+  const sum = { name: S.name, title: S.mock.title, when, score: R.score, pct, verbal: X.verbal, quant: X.quant, skipped: R.skipped, avg: fmtT(avgT),
+    kinds: kinds.map(k => { const o = X.byKind[k]; return { t: KIND[k], ok: o.ok, n: o.n, p: Math.round(o.ok / o.n * 100) }; }),
+    plan: plan.slice(0, 5).map(p => ({ t: p.s.name, c: p.c, ok: p.o.ok, n: p.o.n, page: p.s.page })), ins: ins.slice(0, 3).map(t => t.replace(/<[^>]+>/g, '')) };
+  let blob = null; const fname = 'تقرير الاختبار المحاكي' + (S.name ? ' - ' + S.name.split(' ')[0] : '') + '.png';
+  $('b-img').onclick = async () => {
+    const b = $('b-img'), old = b.textContent; b.disabled = true; b.textContent = 'جارٍ تجهيز الصورة…';
+    try {
+      const cv = await drawSummary(sum); blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+      try { if (navigator.canShare && navigator.canShare({ files: [new File([blob], fname, { type: 'image/png' })] })) $('b-imgshare').hidden = false; } catch (e) {}
+      b.textContent = 'تم تحميل الصورة ✓';
+    } catch (e) { b.textContent = old; }
+    b.disabled = false;
+  };
+  $('b-imgshare').onclick = async () => { try { await navigator.share({ files: [new File([blob], fname, { type: 'image/png' })], title: 'تقرير الاختبار المحاكي' }); } catch (e) {} };
   $('b-new').onclick = () => { store.del(SKEY); location.reload(); };
+}
+
+/* ---------- صورة الملخص ---------- */
+async function drawSummary(D) {
+  try { await Promise.all(['800 40px Tajawal', '700 30px Tajawal', '500 28px Tajawal'].map(f => document.fonts.load(f, 'تقرير'))); } catch (e) {}
+  const C = { teal: '#0F5C6E', deep: '#0B4553', sun: '#FFC93C', coral: '#FF7A59', mint: '#2EC4A0', ink: '#14303A', sub: '#4A6570', line: '#E6DFD2', bg: '#FFF7E8', card: '#FFFFFF' };
+  const W = 1080, P = 60, F = 'Tajawal, "IBM Plex Sans Arabic", sans-serif', col = p => p >= 80 ? C.mint : p >= 50 ? C.sun : C.coral;
+  const cv = document.createElement('canvas'), x = cv.getContext('2d');
+  const wrap = (t, mw) => { const L = []; let c = ''; t.split(' ').forEach(w => { const n = c ? c + ' ' + w : w; if (c && x.measureText(n).width > mw) { L.push(c); c = w; } else c = n; }); if (c) L.push(c); return L; };
+  x.font = '500 27px ' + F; const ins = D.ins.map(t => wrap(t, W - 2 * P - 110)), insH = 92 + ins.reduce((a, l) => a + l.length * 40 + 14, 0);
+  const kH = 100 + D.kinds.length * 56, pH = D.plan.length ? 100 + D.plan.length * 62 : 0;
+  const H = 190 + 110 + 230 + 30 + kH + 30 + (pH ? pH + 30 : 0) + insH + 170;
+  cv.width = W; cv.height = H; x.direction = 'rtl'; x.textBaseline = 'middle';
+  const box = (px, y, w, h, r, f) => { x.beginPath(); x.roundRect ? x.roundRect(px, y, w, h, r) : x.rect(px, y, w, h); x.fillStyle = f; x.fill(); };
+  const T = (t, px, y, f, c, al) => { x.font = f + ' ' + F; x.fillStyle = c; x.textAlign = al || 'right'; x.fillText(t, px, y); };
+  const N = (t, px, y, f, c, al) => { x.direction = 'ltr'; T(t, px, y, f, c, al || 'left'); x.direction = 'rtl'; };
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, H); x.fillStyle = C.teal; x.fillRect(0, 0, W, 190);
+  const im = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'assets/mock/logo.png'; });
+  if (im) { box(P - 4, 31, 128, 128, 26, 'rgba(255,255,255,.9)'); x.drawImage(im, P, 35, 120, 120); }
+  T('تقرير الاختبار المحاكي', W - P, 78, '800 44px', '#fff'); T('مهارات القدرات · ثقة للخدمات التعليمية', W - P, 130, '500 27px', '#D6EEF2');
+  let y = 236; T(D.name || D.title, W - P, y, '700 34px', C.ink); T((D.name ? D.title + '  ·  ' : '') + D.when, W - P, y + 42, '500 25px', C.sub);
+  y = 310; box(P, y, W - 2 * P, 200, 28, C.card);
+  T('الدرجة', W - P - 34, y + 44, '500 26px', C.sub); N(D.score + ' / 120', W - P - 34, y + 104, '800 62px', C.deep, 'right'); N(D.pct + '%', P + 34, y + 84, '800 76px', D.pct >= 80 ? '#2E8B57' : D.pct >= 50 ? '#C08E2E' : '#D0502F');
+  T('اللفظي ' + D.verbal + '%   ·   الكمي ' + D.quant + '%   ·   بلا إجابة ' + D.skipped + '   ·   متوسط السؤال ' + D.avg, W - P - 34, y + 165, '700 25px', C.ink);
+  y += 230; box(P, y, W - 2 * P, kH, 28, C.card); T('أنواع الأسئلة', W - P - 34, y + 48, '800 32px', C.deep);
+  D.kinds.forEach((k, i) => { const yy = y + 108 + i * 56, bx = P + 210, bw = 400; T(k.t, W - P - 34, yy, '500 27px', C.ink); box(bx, yy - 8, bw, 16, 8, C.line); if (k.p) box(bx + bw - bw * k.p / 100, yy - 8, bw * k.p / 100, 16, 8, col(k.p)); N(k.ok + '/' + k.n, P + 34, yy, '700 26px', C.sub); N(k.p + '%', P + 185, yy, '700 26px', C.ink, 'right'); });
+  y += kH + 30;
+  if (pH) { box(P, y, W - 2 * P, pH, 28, C.card); T('مهاراتك القادمة: ابدأ بالأولى', W - P - 34, y + 48, '800 32px', C.deep);
+    D.plan.forEach((p, i) => { const yy = y + 112 + i * 62; x.beginPath(); x.arc(W - P - 56, yy, 21, 0, 7); x.fillStyle = C.teal; x.fill(); T(String(i + 1), W - P - 56, yy + 2, '800 24px', '#fff', 'center'); T(p.t, W - P - 96, yy, '700 27px', C.ink); T('صحيحك ' + p.ok + ' من ' + p.n + (p.page ? '  ·  الدليل ص ' + p.page : ''), P + 34, yy, '500 24px', C.sub, 'left'); });
+    y += pH + 30; }
+  box(P, y, W - 2 * P, insH, 28, C.deep); T('ملاحظات على أدائك', W - P - 34, y + 48, '800 32px', C.sun);
+  let yy = y + 102; ins.forEach(l => { x.beginPath(); x.arc(W - P - 44, yy, 6, 0, 7); x.fillStyle = C.sun; x.fill(); l.forEach(t => { T(t, W - P - 66, yy, '500 27px', '#fff'); yy += 40; }); yy += 14; });
+  y += insH + 50; T('افهم المهارة.. تفهم كل سؤال', W / 2, y, '800 33px', C.teal, 'center'); T('للتواصل على واتساب: 0531531267', W / 2, y + 46, '500 24px', C.sub, 'center');
+  return cv;
 }
 </script>
 </body>
