@@ -171,6 +171,7 @@ details.revw summary{cursor:pointer;font:700 17px var(--display);padding-block:6
 .offer{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .offer .amt{border:0;padding:0}
 .offer .amt b{font-size:46px}
+.cwx{color:#C62828;font-weight:700;white-space:nowrap}.cwx s{text-decoration-thickness:2px}.cwx b{color:var(--accent-text)}
 u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-decoration-thickness:2px;text-underline-offset:6px;font-weight:700}
 .amt .ask{font-weight:700;color:var(--accent-text);text-decoration:underline;text-underline-offset:4px}
 .offer small{font-size:13.5px;color:var(--ink-2)}
@@ -449,8 +450,13 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
     try{fetch(API,{method:'POST',body:fd}).catch(function(){fetch(API,{method:'POST',body:fd,mode:'no-cors'}).catch(function(){});});}catch(e){}
   }
   /* الخطأ السياقي: خط تحت الكلمات الأربع المرشحة داخل الجملة، كما في الاختبار الحقيقي */
-  function stemH(q){
+  function stemH(q,review){
     var t=esc(q.t);if(q.k!=='الخطأ السياقي')return t;
+    if(review){
+      /* في المراجعة: الكلمة الخطأ بالأحمر وبجانبها الصواب */
+      var bad=q.o[q.a],m=/الصواب\s*«([^»]+)»/.exec(q.e||''),fix=m?m[1]:'';
+      return t.split(esc(bad)).join('<span class="cwx"><s>'+esc(bad)+'</s>'+(fix?' ← <b>'+esc(fix)+'</b>':'')+'</span>');
+    }
     q.o.slice().sort(function(a,b){return b.length-a.length;}).forEach(function(w){t=t.split(esc(w)).join('\u0001'+esc(w)+'\u0002');});
     return t.replace(/\u0001/g,'<u class="cw">').replace(/\u0002/g,'</u>');
   }
@@ -595,7 +601,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
     var r='';
     st.qs.forEach(function(q,i){
       var u=st.ans[i],ok=u===q.a;
-      r+='<div class="rev"><div><b class="num">'+(i+1)+'.</b> '+stemH(q)+'</div><div class="'+(ok?'ok':'no')+'">'+(u===null?'لم تُجب':'إجابتك: '+L[u]+') '+esc(q.o[u])+(ok?' · صحيحة':' · خاطئة'))+'</div>'+(ok?'':'<div>الصحيح: '+L[q.a]+') '+esc(q.o[q.a])+'</div>')+'<div class="exp">'+esc(q.e)+'</div></div>';
+      r+='<div class="rev"><div><b class="num">'+(i+1)+'.</b> '+stemH(q,true)+'</div><div class="'+(ok?'ok':'no')+'">'+(u===null?'لم تُجب':'إجابتك: '+L[u]+') '+esc(q.o[u])+(ok?' · صحيحة':' · خاطئة'))+'</div>'+(ok?'':'<div>الصحيح: '+L[q.a]+') '+esc(q.o[q.a])+'</div>')+'<div class="exp">'+esc(q.e)+'</div></div>';
     });
     $('rRev').innerHTML=r;
     show('vResult');$('test').scrollIntoView({block:'start'});
