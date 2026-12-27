@@ -530,7 +530,7 @@ async function submit() {
   try {
     const r = await api({ action: 'submit', code: S.code, track: S.track, answers, seconds: secs });
     if (!r.ok) { $('send-msg').textContent = r.msg; $('b-retry').hidden = false; return; }
-    S.result = r.result; S.history = r.history || S.history; S.submitted = true; S.phase = 'done'; S.finishedAt = Date.now();
+    S.result = r.result; S.history = r.history || S.history; S.submitted = true; S.phase = 'done'; S.finishedAt = Date.now(); S.rid = r.rid || '';
     save(); store.set('thiqa-mock-last', S); renderResult();
   } catch (e) {
     $('send-msg').textContent = 'تعذّر الإرسال. إجاباتك محفوظة على هذا الجهاز؛ تأكد من الإنترنت ثم أعد الإرسال.';
@@ -620,7 +620,7 @@ function renderResult() {
       '<div class="kpi"><small>بلا إجابة</small><b class="num">' + R.skipped + '</b></div>' +
     '</div></div></section>' +
 
-  '<section class="card rep" aria-label="حفظ التقرير"><p><b>احتفظ بنتيجتك.</b> التقرير الكامل فيه ملاحظاتك وخطتك وشرح كل سؤال أخطأت فيه أو تركته. ومن نافذة الطباعة يمكنك اختيار «حفظ بتنسيق PDF».</p><span class="acts"><button class="btn btn-teal" id="b-pfull">اطبع التقرير الكامل</button><button class="btn btn-ghost" id="b-pshort">اطبع الملخص فقط</button><button class="btn btn-ghost" id="b-img">حمّل صورة الملخص</button><button class="btn btn-ghost" id="b-imgshare" hidden>أرسل الصورة لولي الأمر</button></span></section>' +
+  '<section class="card rep" aria-label="حفظ التقرير"><p><b>احتفظ بنتيجتك.</b> التقرير الكامل فيه ملاحظاتك وخطتك وشرح كل سؤال أخطأت فيه أو تركته. وتصل صورة الملخص إلى مدربك. ومن نافذة الطباعة يمكنك اختيار «حفظ بتنسيق PDF».</p><span class="acts"><button class="btn btn-teal" id="b-pfull">اطبع التقرير الكامل</button><button class="btn btn-ghost" id="b-pshort">اطبع الملخص فقط</button><button class="btn btn-ghost" id="b-img">حمّل صورة الملخص</button><button class="btn btn-ghost" id="b-imgshare" hidden>أرسل الصورة لولي الأمر</button></span></section>' +
 
   '<section class="card panel"><header><h2>ملاحظات على أدائك</h2><p class="h-sub">قراءة سريعة لما تقوله أرقامك.</p></header><ul class="ins">' + ins.map(t => '<li>' + t + '</li>').join('') + '</ul></section>' +
 
@@ -685,6 +685,13 @@ function renderResult() {
   const sum = { name: S.name, title: S.mock.title, when, score: R.score, pct, verbal: X.verbal, quant: X.quant, skipped: R.skipped, avg: fmtT(avgT),
     kinds: kinds.map(k => { const o = X.byKind[k]; return { t: KIND[k], ok: o.ok, n: o.n, p: Math.round(o.ok / o.n * 100) }; }),
     plan: plan.slice(0, 5).map(p => ({ t: p.s.name, c: p.c, ok: p.o.ok, n: p.o.n, page: p.s.page })), ins: ins.slice(0, 3).map(t => t.replace(/<[^>]+>/g, '')) };
+  /* نسخة من صورة الملخص للمدرب: مرة واحدة لكل نتيجة، ولا يتأثر الطالب إن تعذّر الإرسال */
+  if (S.rid && !S.reportSent) (async (run) => {
+    try {
+      const cv = await drawSummary(sum), r = await api({ action: 'report', code: run.code, track: run.track, rid: run.rid, image: cv.toDataURL('image/jpeg', 0.85).split(',')[1] });
+      if (r.ok) { run.reportSent = true; store.set('thiqa-mock-last', run); const c = store.get(SKEY); if (c && c.rid === run.rid) store.set(SKEY, run); }
+    } catch (e) {}
+  })(S);
   let blob = null; const fname = 'تقرير الاختبار المحاكي' + (S.name ? ' - ' + S.name.split(' ')[0] : '') + '.png';
   $('b-img').onclick = async () => {
     const b = $('b-img'), old = b.textContent; b.disabled = true; b.textContent = 'جارٍ تجهيز الصورة…';
