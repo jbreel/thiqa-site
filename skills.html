@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بنك مهارات القدرات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="38 مهارة في اختبار القدرات العامة: لكل مهارة شرح مختصر ومقطع وأسئلة تدريبية بتصحيح فوري. من دليل مهارات القدرات، ثقة للخدمات التعليمية.">
+<meta property="og:title" content="بنك مهارات القدرات">
+<meta property="og:description" content="افهم المهارة.. تفهم كل سؤال: شرح وأسئلة بتصحيح فوري لكل مهارة.">
+<meta name="theme-color" content="#0B4553">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* التخطيط: واجهة داكنة بعنوان البنك، ثم قائمة المهارات في قسمين؛ وصفحة المهارة: ملخص، ومقطع، وأسئلة بتصحيح فوري */
+:root{
+  color-scheme:light;
+  --teal:#0F5C6E;--teal-2:#1F7F93;--mist:#CFE3E8;
+  --gold:#D9A441;--gold-2:#C08E2E;--gold-soft:#F3E4C0;
+  --bg:#F6F3EC;--card:#FFFFFF;--ink:#14303A;--ink-2:#4A6570;--line:#E3DED2;
+  --tint:#E9F2F4;--accent-text:#0F5C6E;--wa:#1E8E5A;--good:#2E8B57;--good-soft:#E3F2E9;--bad:#B8433B;--bad-soft:#F8E4E2;
+  --hero:#0B4553;--hero-ink:#FFFFFF;--hero-ink-2:#CFE3E8;
+  --display:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --body:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E2229;--card:#16313A;--ink:#EEF4F5;--ink-2:#A9C0C7;--line:#27444E;--tint:#1B3A44;--accent-text:#8CCBD8;--mist:#24505C;
+  --gold-soft:#4A3C1C;--good:#5CC48A;--good-soft:#173B2A;--bad:#E57368;--bad-soft:#3E2120;--hero:#0A3A46;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E2229;--card:#16313A;--ink:#EEF4F5;--ink-2:#A9C0C7;--line:#27444E;--tint:#1B3A44;--accent-text:#8CCBD8;--mist:#24505C;
+  --gold-soft:#4A3C1C;--good:#5CC48A;--good-soft:#173B2A;--bad:#E57368;--bad-soft:#3E2120;--hero:#0A3A46;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--body)}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:12px;border:1.5px solid transparent;font:600 15.5px/1.3 var(--body);text-decoration:none;cursor:pointer}
+.btn-gold{background:var(--gold);color:#14303A}.btn-gold:hover{background:var(--gold-2)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{border-color:var(--line);background:var(--card);color:var(--ink)}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+.top{background:var(--hero);color:var(--hero-ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 var(--display)}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font:500 12px/1.4 var(--body);color:var(--hero-ink-2)}
+.nav .back{font-size:14px;color:var(--hero-ink-2);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.hero{padding-block:22px 44px}
+.tag{display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(217,164,65,.18);color:var(--gold);font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,44px);font-weight:800;margin-top:12px}
+.hero p{color:var(--hero-ink-2);max-width:36em;margin-top:8px}
+
+main{padding-block:28px 56px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:8px 0 14px}
+.sec-h h2{font-size:24px}
+.sec-h span{color:var(--ink-2);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:34px}
+.sk{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;min-width:0}
+.sk:hover{border-color:var(--teal-2)}
+.code{flex:none;display:inline-grid;place-items:center;min-width:52px;height:34px;padding:0 8px;border-radius:9px;background:var(--teal);color:#fff;font:800 15px/1 var(--display)}
+.code.q{background:var(--gold);color:#14303A}
+.sk b{display:block;font:700 15.5px/1.45 var(--display)}
+.sk small{color:var(--ink-2);font-size:13px}
+.sk .done{margin-inline-start:auto;flex:none;font-size:12.5px;font-weight:700;color:var(--good)}
+
+.crumb{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--ink-2);text-decoration:none;margin-bottom:14px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.head h2{font-size:clamp(24px,3.6vw,32px)}
+.one{font-size:17px;color:var(--ink-2);max-width:40em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;padding:4px 12px;border-radius:999px;background:var(--tint);color:var(--accent-text)}
+.cols{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:22px}
+.cols>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{font-size:18px;margin-bottom:10px}
+.steps{list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{display:flex;gap:10px;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--accent-text);font:800 14px/1 var(--display)}
+.trap{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bad-soft);font-size:15px}
+.trap b{color:var(--bad)}
+.video{display:flex;flex-direction:column;gap:10px}
+.video .ph{display:grid;place-items:center;aspect-ratio:9/12;max-width:100%;border-radius:14px;background:linear-gradient(160deg,var(--hero),var(--teal-2));color:#fff;text-align:center;padding:18px;font:700 16px/1.6 var(--display)}
+.video .ph span{display:block;font:500 13.5px/1.6 var(--body);color:var(--hero-ink-2);margin-top:6px}
+.inguide{font-size:14px;color:var(--ink-2)}
+
+.bank-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 14px}
+.bank-h h3{font-size:22px}
+.score{display:flex;align-items:center;gap:10px;font-weight:700}
+.bar{width:140px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.qs{display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.q .meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.q .psg{background:var(--tint);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:15.5px;white-space:pre-line}
+.q .stem{font:600 17px/1.9 var(--body);margin-bottom:10px}
+.q .pair{display:block;font:800 21px/1.6 var(--display);color:var(--accent-text)}
+.q .lead{display:block;font:500 14px/1.6 var(--body);color:var(--ink-2)}
+u.cw{text-decoration:underline;text-decoration-color:var(--gold-2);text-decoration-thickness:2px;text-underline-offset:6px;font-weight:700}
+.cmpt{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:16px}
+.cmpt th,.cmpt td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+.cmpt th{background:var(--tint);font-size:13.5px;color:var(--accent-text)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:start;width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 15.5px/1.5 var(--body);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal-2)}
+.opt .l{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--accent-text);font:800 14px/1 var(--display)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.ok .l{background:var(--good);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .l{background:var(--bad);color:#fff}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--good-soft)}.fb.no{background:var(--bad-soft)}
+.fb b{font-family:var(--display)}
+.end{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta{margin-top:34px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:22px 24px}
+.cta p{color:var(--hero-ink-2);font-size:15px}
+.cta .acts{display:flex;flex-wrap:wrap;gap:10px}
+.nextprev{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-2);font-size:13.5px;text-align:center}
+@media (max-width:760px){.cols,.cta{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.video .ph{aspect-ratio:auto;min-height:160px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="./" aria-label="ثقة - الصفحة الرئيسية">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6 L54 14 V32 C54 45 44 54 32 59 C20 54 10 45 10 32 V14 Z" fill="#1F7F93"/><path d="M21 33 L29 41 L44 24" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>ثقة<small>للخدمات التعليمية والتقنية</small></span>
+      </a>
+      <a class="back" href="qudurat.html">تدريب القدرات</a>
+    </nav>
+    <div class="hero">
+      <span class="tag">من دليل مهارات القدرات</span>
+      <h1>بنك المهارات: افهم المهارة.. تفهم كل سؤال</h1>
+      <p id="heroSub">38 مهارة يقوم عليها اختبار القدرات. لكل مهارة ملخص سريع، ومقطع شرح، وأسئلة تدريبية تصحَّح فوراً مع الشرح.</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="vHome">
+    <div class="sec-h"><h2>المهارات اللفظية</h2><span id="cntV"></span></div>
+    <div class="grid" id="gridV"></div>
+    <div class="sec-h"><h2>المهارات الكمية</h2><span id="cntQ"></span></div>
+    <div class="grid" id="gridQ"></div>
+  </section>
+
+  <section id="vSkill" hidden>
+    <a class="crumb" href="#">→ كل المهارات</a>
+    <div class="head"><span class="code" id="sCode"></span><h2 id="sName"></h2></div>
+    <p class="one" id="sOne"></p>
+    <div class="chips" id="sSig"></div>
+    <div class="cols">
+      <div class="card">
+        <h3>خطوات المهارة</h3>
+        <ol class="steps" id="sSteps"></ol>
+        <div class="trap"><b>احذر الفخ: </b><span id="sTrap"></span></div>
+      </div>
+      <div class="card video">
+        <h3>شاهد الشرح</h3>
+        <div id="sVideo"></div>
+        <p class="inguide" id="sPage"></p>
+      </div>
+    </div>
+
+    <div class="bank-h">
+      <h3>تدرّب على المهارة</h3>
+      <div class="score"><span id="sScore" class="num">0 / 0</span><div class="bar"><i id="sBar"></i></div></div>
+    </div>
+    <div class="qs" id="sQs"></div>
+    <div class="end" id="sEnd" hidden>
+      <p id="sEndTxt"></p>
+      <button class="btn btn-ghost" type="button" id="sAgain">أعد التدريب</button>
+    </div>
+
+    <div class="nextprev"><a class="btn btn-ghost" id="sPrev" href="#">المهارة السابقة</a><a class="btn btn-teal" id="sNext" href="#">المهارة التالية</a></div>
+
+    <div class="cta">
+      <div><h3>تعرف مستواك في كل المهارات؟</h3><p>الاختبار التشخيصي المجاني يحدد مهارتك القادمة في 35 دقيقة، ويعطيك تقريراً ترسله لولي أمرك.</p></div>
+      <div class="acts"><a class="btn btn-gold" href="qudurat.html#test">ابدأ الاختبار التشخيصي</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/966531531267">اسأل على واتساب</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>ثقة للخدمات التعليمية والتقنية · د. جبريل العبدلي · <span class="num">0531531267</span></footer>
+
+<script src="skills-data.js"></script>
+<script src="skills-videos.js"></script>
+<script>
+(function(){
+  var D=window.SKILLS_DATA||{skills:[]}, V=window.SKILL_VIDEOS||{};
+  var L=['أ','ب','ج','د'];
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function ce(s){return esc(s).replace(/\[\[(.+?)\]\]/g,'<u class="cw">$1</u>');}
+  var store={get:function(k){try{return JSON.parse(localStorage.getItem('thiqaSk:'+k));}catch(e){return null;}},set:function(k,v){try{localStorage.setItem('thiqaSk:'+k,JSON.stringify(v));}catch(e){}}};
+
+  /* القائمة */
+  function card(s){
+    var best=store.get(s.id), n=s.items.length;
+    return '<a class="sk" href="#'+s.id+'"><span class="code'+(s.sec==='q'?' q':'')+'">'+esc(s.c)+'</span><span><b>'+esc(s.name)+'</b><small><span class="num">'+n+'</span> سؤالاً'+(V[s.id]?' · مقطع شرح':'')+'</small></span>'+(best?'<span class="done">أفضل نتيجة <span class="num">'+best.ok+'/'+best.n+'</span></span>':'')+'</a>';
+  }
+  function home(){
+    var v=D.skills.filter(function(s){return s.sec==='v';}),q=D.skills.filter(function(s){return s.sec==='q';});
+    $('gridV').innerHTML=v.map(card).join('');$('gridQ').innerHTML=q.map(card).join('');
+    $('cntV').textContent=v.length+' مهارة';$('cntQ').textContent=q.length+' مهارة';
+    $('vHome').hidden=false;$('vSkill').hidden=true;document.title='بنك مهارات القدرات';
+  }
+
+  /* صفحة المهارة */
+  var cur=null,state=[];
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function prep(it){
+    var idx=[0,1,2,3].slice(0,it.o.length);
+    if(!it.fixed)shuffle(idx);
+    return {it:it,order:idx,ans:idx.indexOf(it.a),pick:null};
+  }
+  function qHtml(st,i){
+    var it=st.it,h='<article class="q" id="q'+i+'"><div class="meta"><span>سؤال <span class="num">'+(i+1)+'</span></span><span>'+esc(it.src)+'</span></div>';
+    if(it.p)h+='<div class="psg">'+esc(it.p)+'</div>';
+    if(it.cmp){h+='<p class="stem"><span class="lead">قارن بين القيمتين'+(it.note?'، علماً بأن '+esc(it.note):'')+':</span></p><table class="cmpt"><thead><tr><th>القيمة الأولى</th><th>القيمة الثانية</th></tr></thead><tbody><tr><td>'+esc(it.cmp[0])+'</td><td>'+esc(it.cmp[1])+'</td></tr></tbody></table>';}
+    else if(it.ce)h+='<p class="stem"><span class="lead">اختر الكلمة التي لا يتفق معناها مع المعنى العام للجملة:</span>'+ce(it.q)+'</p>';
+    else if(it.an)h+='<p class="stem"><span class="lead">اختر الزوج الذي تشبه العلاقة بين كلمتيه العلاقة بين:</span><span class="pair">'+esc(it.q)+'</span></p>';
+    else h+='<p class="stem">'+esc(it.q)+'</p>';
+    h+='<div class="opts" role="group" aria-label="خيارات السؤال '+(i+1)+'">';
+    st.order.forEach(function(oi,k){h+='<button class="opt" type="button" data-q="'+i+'" data-k="'+k+'"><span class="l">'+L[k]+'</span><span>'+esc(it.o[oi])+'</span></button>';});
+    return h+'</div><div class="fb" hidden></div></article>';
+  }
+  function score(){
+    var done=state.filter(function(s){return s.pick!==null;}),ok=done.filter(function(s){return s.pick===s.ans;}).length;
+    $('sScore').textContent=ok+' / '+state.length;$('sBar').style.width=(state.length?ok/state.length*100:0)+'%';
+    if(done.length===state.length){
+      var best=store.get(cur.id);if(!best||ok>best.ok)store.set(cur.id,{ok:ok,n:state.length});
+      var r=ok/state.length;
+      $('sEndTxt').textContent=(r>=0.8?'ممتاز! أتقنت هذه المهارة: ':r>=0.5?'جيد، وتحتاج مراجعة قصيرة: ':'هذه مهارتك القادمة. راجع الخطوات وأعد التدريب: ')+ok+' من '+state.length+'.';
+      $('sEnd').hidden=false;
+    }
+  }
+  function skill(s){
+    cur=s;state=s.items.map(prep);
+    $('sCode').textContent=s.c;$('sCode').className='code'+(s.sec==='q'?' q':'');
+    $('sName').textContent=s.name;$('sOne').textContent=s.one;
+    $('sSig').innerHTML=(s.sig||[]).map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join('');
+    $('sSteps').innerHTML=(s.steps||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+    $('sTrap').textContent=s.trap||'';
+    $('sVideo').innerHTML=V[s.id]?'<a class="btn btn-teal" target="_blank" rel="noopener" href="'+esc(V[s.id])+'">شاهد مقطع المهارة على تيك توك</a>':'<div class="ph">مقطع شرح هذه المهارة قريباً<span>تابع قناة ثقة على تيك توك، وسيظهر المقطع هنا حين يُنشر.</span></div>';
+    $('sPage').textContent=s.page?'شرح المهارة كاملاً في الدليل: صفحة '+s.page:'';
+    $('sQs').innerHTML=state.map(qHtml).join('');$('sEnd').hidden=true;score();
+    var i=D.skills.indexOf(s),p=D.skills[i-1],n=D.skills[i+1];
+    $('sPrev').hidden=!p;if(p)$('sPrev').href='#'+p.id;$('sNext').hidden=!n;if(n)$('sNext').href='#'+n.id;
+    $('vHome').hidden=true;$('vSkill').hidden=false;document.title=s.c+' '+s.name+' · بنك مهارات القدرات';
+    window.scrollTo(0,0);
+  }
+  $('sQs').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    var i=+b.getAttribute('data-q'),k=+b.getAttribute('data-k'),st=state[i];if(st.pick!==null)return;
+    st.pick=k;var box=$('q'+i),btns=box.querySelectorAll('.opt');
+    btns.forEach(function(x,j){x.disabled=true;if(j===st.ans)x.classList.add('ok');else if(j===k)x.classList.add('no');});
+    var fb=box.querySelector('.fb'),ok=k===st.ans;fb.className='fb '+(ok?'ok':'no');
+    fb.innerHTML='<b>'+(ok?'إجابة صحيحة. ':'الإجابة الصحيحة: '+L[st.ans]+'. ')+'</b>'+esc(st.it.ex||'');fb.hidden=false;score();
+  });
+  $('sAgain').addEventListener('click',function(){if(cur)skill(cur);});
+
+  function route(){
+    var id=decodeURIComponent(location.hash.slice(1)),s=D.skills.filter(function(x){return x.id===id;})[0];
+    if(s)skill(s);else home();
+  }
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
