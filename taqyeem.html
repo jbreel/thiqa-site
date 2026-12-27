@@ -111,7 +111,7 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:18px}
 
 <main class="wrap">
 <form class="col" id="f" novalidate>
-  <fieldset class="box" id="whatBox"><legend>ماذا تقيّم؟</legend><div class="pick" id="what"></div></fieldset>
+  <fieldset class="box" id="whatBox"><legend>ما الذي استفدت منه؟</legend><div class="pick" id="what"></div><label class="f" for="tp" id="tpBox" hidden><span id="tpL"></span><input id="tp" maxlength="60"></label></fieldset>
   <fieldset class="box"><legend>ما تقييمك العام؟</legend><div class="stars" id="stars"></div><p class="word" id="word" aria-live="polite"></p></fieldset>
   <section class="box" id="critBox"><h2>قيّم التفاصيل</h2><div id="crit"></div></section>
   <section class="box">
@@ -135,7 +135,8 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:18px}
 <section class="col" id="thanks" hidden><div class="box done">
   <h2 tabindex="-1" id="th">شكراً لك، وصل تقييمك</h2>
   <p id="thp">سنقرؤه ونستفيد منه في اللقاءات القادمة.</p>
-  <a class="btn btn-teal" href="skills.html">تدرّب في بنك المهارات</a>
+  <button class="btn btn-teal" id="more" type="button">قيّم شيئاً آخر</button>
+  <a class="btn btn-ghost" href="skills.html">تدرّب في بنك المهارات</a>
 </div></section>
 <section class="col" id="fail" hidden><div class="box done">
   <h2>لم يصل التقييم</h2><p>يبدو أن الاتصال انقطع. إجاباتك محفوظة في هذه الصفحة.</p>
@@ -147,18 +148,20 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:18px}
 
 <script>
 (function(){
-  /* الرابط: taqyeem.html?w=warsha&t=التناظر  (w: نوع الخدمة، t: الموضوع) */
+  /* الرابط: taqyeem.html?w=warsha&t=التناظر  اختياري: الرابط دون إضافات يكفي، والمستفيد يختار بنفسه */
   var API='https://script.google.com/macros/s/AKfycbzN-ls75nkyTJyAJpfqkNJ9twKtJhPPCWc4qgU7UXvIxx-SK9y1pcRUCUpyW91idFPy/exec';
   var W={
     warsha:{n:'الورشة',c:['وضوح الشرح','فائدة الأسئلة التي حللناها','مناسبة المدة والسرعة','تجاوب المدرب مع الأسئلة']},
     dawra:{n:'الدورة',c:['وضوح الشرح','فائدة التدريبات والواجبات','تنظيم اللقاءات ومواعيدها','المتابعة بين اللقاءات']},
     dalil:{n:'دليل مهارات القدرات',c:['وضوح الشرح','فائدة التدريبات','سهولة الوصول إلى ما أريد','التصميم والقراءة']},
     muhaki:{n:'الاختبار المحاكي',c:['قرب الأسئلة من الاختبار الحقيقي','وضوح الأسئلة','فائدة التقرير بعد الاختبار','سهولة الاستخدام']},
-    hissa:{n:'الحصص الفردية',c:['وضوح الشرح','التركيز على نقاط ضعفي','الالتزام بالموعد','فائدة الواجبات']}
+    hissa:{n:'الحصص الفردية',c:['وضوح الشرح','التركيز على نقاط ضعفي','الالتزام بالموعد','فائدة الواجبات']},
+    khidma:{n:'خدمة أخرى',c:['جودة العمل','الالتزام بالموعد','سهولة التواصل','مناسبة السعر']}
   };
+  var TOPIC={warsha:'موضوع الورشة',khidma:'ما الخدمة؟'};
   var WORDS=['','ضعيف','مقبول','جيد','جيد جداً','ممتاز'];
   function $(i){return document.getElementById(i);}
-  var q=new URLSearchParams(location.search), topic=(q.get('t')||'').trim().slice(0,60), pre=W[q.get('w')]?q.get('w'):'';
+  var q=new URLSearchParams(location.search), pre=W[q.get('w')]?q.get('w'):'';
   $('what').innerHTML=Object.keys(W).map(function(k){return '<label><input type="radio" name="w" value="'+k+'"'+(k===pre?' checked':'')+'>'+W[k].n+'</label>';}).join('');
   $('stars').innerHTML=[1,2,3,4,5].map(function(i){return '<label><input type="radio" name="st" value="'+i+'" aria-label="'+i+' من 5، '+WORDS[i]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>';}).join('');
   $('rec').innerHTML=['نعم','ربما','لا'].map(function(x){return '<label><input type="radio" name="rec" value="'+x+'">'+x+'</label>';}).join('');
@@ -166,9 +169,10 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:18px}
   function crit(){
     var k=val('w');$('critBox').hidden=!k;
     $('crit').innerHTML=k?W[k].c.map(function(c,i){return '<div class="row" role="radiogroup" aria-label="'+c+'"><p>'+c+'</p><div class="sc">'+[1,2,3,4,5].map(function(n){return '<label><input type="radio" name="c'+i+'" value="'+n+'">'+n+'</label>';}).join('')+'</div>'+(i?'':'<div class="ends"><span>ضعيف</span><span>ممتاز</span></div>')+'</div>';}).join(''):'';
-    $('ttl').textContent=k?'قيّم '+W[k].n+(topic&&k===pre?': '+topic:''):'قيّم تجربتك معنا';
+    $('tpBox').hidden=!TOPIC[k];$('tpL').textContent=TOPIC[k]||'';
   }
-  if(pre)$('whatBox').hidden=true;
+  if(q.get('t'))$('tp').value=q.get('t').trim().slice(0,60);
+  function topicOf(k){return TOPIC[k]?$('tp').value.trim():'';}
   crit();
   $('what').addEventListener('change',crit);
   $('stars').addEventListener('change',function(){var v=+val('st');[].forEach.call($('stars').children,function(l,i){l.classList.toggle('on',i<v);});$('word').textContent=WORDS[v];});
@@ -179,7 +183,7 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:18px}
   }
   var evalSent=false,quoteSent=false;
   function collect(){
-    var k=val('w'),name=$('nm').value.trim(),lab=W[k].n+(topic&&k===pre?': '+topic:'');
+    var k=val('w'),topic=topicOf(k),name=$('nm').value.trim(),lab=W[k].n+(topic?': '+topic:'');
     var cs=W[k].c.map(function(c,i){return [c,val('c'+i)];});
     var o={k:k,lab:lab,st:val('st'),cs:cs,rec:val('rec'),liked:$('liked').value.trim(),improve:$('improve').value.trim(),name:name,ph:$('ph').value.trim(),pub:$('pub').checked};
     o.msg=['التقييم العام: '+o.st+' من 5'].concat(cs.filter(function(c){return c[1];}).map(function(c){return c[0]+': '+c[1]+' من 5';}),o.rec?['ينصح بها: '+o.rec]:[],o.liked?['استفاد: '+o.liked.slice(0,330)]:[],o.improve?['يقترح: '+o.improve.slice(0,330)]:[],['النشر: '+(o.pub?'موافق':'غير موافق')]).join('\n');
@@ -189,10 +193,10 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:18px}
     var o=collect();$('send').disabled=true;$('send').textContent='جارٍ الإرسال...';
     /* 1) التقييم الكامل: للمدرب فقط   2) الرأي المسموح بنشره: ورقة «الآراء» وينتظر الاعتماد */
     var a=evalSent?Promise.resolve():post({kind:'booking',name:o.name||'بلا اسم',phone:o.ph,service:'تقييم - '+o.lab,msg:o.msg,
-      'eval':JSON.stringify({product:W[o.k].n,topic:o.k===pre?topic:'',stars:+o.st,scores:o.cs,rec:o.rec,liked:o.liked,improve:o.improve,pub:o.pub})}).then(function(){evalSent=true;});
+      'eval':JSON.stringify({product:W[o.k].n,topic:topicOf(o.k),stars:+o.st,scores:o.cs,rec:o.rec,liked:o.liked,improve:o.improve,pub:o.pub})}).then(function(){evalSent=true;});
     a.then(function(){
       if(!o.pub||quoteSent)return;
-      return post({kind:'review',name:o.name,role:'القدرات · '+o.lab,stars:o.st,text:o.liked,phone:o.ph}).then(function(){quoteSent=true;});
+      return post({kind:'review',name:o.name,role:(o.k==='khidma'?'':'القدرات · ')+(o.k==='khidma'?topicOf(o.k):o.lab),stars:o.st,text:o.liked,phone:o.ph}).then(function(){quoteSent=true;});
     }).then(function(){
       $('f').hidden=true;$('fail').hidden=true;$('thanks').hidden=false;
       if(o.pub)$('thp').textContent='سنقرؤه ونستفيد منه. وقد يظهر رأيك في الموقع بعد مراجعته.';
@@ -205,13 +209,19 @@ footer{text-align:center;color:var(--ink-2);font-size:14px;padding:18px}
   $('f').addEventListener('submit',function(e){
     e.preventDefault();
     if($('site').value)return;
-    if(!val('w'))return say('اختر ما تريد تقييمه.',$('whatBox'));
+    if(!val('w'))return say('اختر ما استفدت منه.',$('whatBox'));
+    if(val('w')==='khidma'&&!$('tp').value.trim())return say('اكتب اسم الخدمة.',$('tpBox'));
     if(!val('st'))return say('اختر تقييمك العام بالنجوم.',$('stars'));
     if($('pub').checked&&!$('liked').value.trim())return say('اكتب ما استفدته، لأنه الجزء الذي سيُنشر.',$('liked'));
     if($('pub').checked&&!$('nm').value.trim())return say('اكتب اسمك الأول، لأنه سيظهر مع رأيك.',$('nm'));
     say('');send();
   });
   $('f').addEventListener('input',function(){$('err').hidden=true;});
+  $('more').addEventListener('click',function(){
+    var n=$('nm').value,p=$('ph').value;$('f').reset();$('tp').value='';[].forEach.call(document.querySelectorAll('#what input'),function(i){i.checked=false;});
+    $('nm').value=n;$('ph').value=p;evalSent=quoteSent=false;$('word').textContent='';[].forEach.call($('stars').children,function(l){l.classList.remove('on');});
+    crit();$('thanks').hidden=true;$('f').hidden=false;scrollTo(0,0);
+  });
   $('again').addEventListener('click',send);
 })();
 </script>
