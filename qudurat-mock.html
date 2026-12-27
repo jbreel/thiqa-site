@@ -584,7 +584,7 @@ function renderResult() {
 
   '<section class="card panel"><header><h2>ملاحظات على أدائك</h2><p class="h-sub">قراءة سريعة لما تقوله أرقامك.</p></header><ul class="ins">' + ins.map(t => '<li>' + t + '</li>').join('') + '</ul></section>' +
 
-  '<section class="card panel"><header><h2>خطتك للأيام القادمة</h2><p class="h-sub">أضعف مهاراتك مرتبة بأثرها في درجتك: ضعفك فيها مضروباً في وزنها في نسختك. ابدأ بالأولى.</p></header>' +
+  '<section class="card panel"><header><h2>خطتك للأيام القادمة</h2><p class="h-sub">مهاراتك القادمة مرتبة بأثرها في درجتك: ما فاتك فيها مضروباً في وزنها في نسختك. ابدأ بالأولى.</p></header>' +
     (plan.length ? '<ol class="plan">' + plan.map(p => '<li><span><b>' + p.c + ' ' + esc(p.s.name) + '</b><small>صحيحك <span class="num">' + p.o.ok + ' من ' + p.o.n + '</span> · المحطة <span class="num">' + p.s.st + '</span></small></span><span class="pg">الدليل ص <span class="num">' + (p.s.page || '—') + '</span></span></li>').join('') + '</ol>'
       : '<p>لا مهارة أقل من 80%. أداء ممتاز؛ انتقل إلى الاختبار المحاكي الآخر.</p>') + '</section>' +
 

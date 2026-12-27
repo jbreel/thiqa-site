@@ -145,7 +145,8 @@ a{color:inherit}
 .skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .skill{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--ink)}
 .skill.low{box-shadow:inset 0 0 0 1.5px var(--bad)}
-.skill.weak{background:var(--bad);color:#fff}
+.skill.weak{background:var(--gold);color:#14303A;font-weight:700}
+.skill.weak::before{content:'مهارتك القادمة: ';font-weight:800}
 .rec{background:var(--gold-soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .rec b{font-family:var(--display);font-size:19px}
 .rev{border-top:1px solid var(--line);padding-block:12px;display:flex;flex-direction:column;gap:2px;font-size:15px}
@@ -270,7 +271,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
 
 <section class="sec" id="test">
   <div class="wrap">
-    <div class="head"><span class="k">مجاني</span><h2>الاختبار التشخيصي</h2><p>ثلاثون سؤالاً في الكمي واللفظي، تعرف بعدها مستواك في كل قسم وأضعف مهاراتك وما الذي تحتاجه قبل الاختبار.</p></div>
+    <div class="head"><span class="k">مجاني</span><h2>الاختبار التشخيصي</h2><p>ثلاثون سؤالاً في الكمي واللفظي، تعرف بعدها مستواك في كل قسم ومهارتك القادمة وما الذي تحتاجه قبل الاختبار.</p></div>
     <div class="test">
 
       <div class="panel" id="vStart">
@@ -585,10 +586,10 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
     $('rSecs').innerHTML=h;
     var rt,rp,svc,wk=weakK||'',wr=sk[weakK]?sk[weakK].n/sk[weakK].of:1;
     if(qd/all>=0.8){rt='مستواك قوي: ركّز على السرعة'+(wr<1?' وعلى '+wk:'');rp='ورشة مهارة'+(wr<1?' في '+wk:'')+'، ومعها اختبار محاكٍ كامل بالتوقيت الحقيقي.';svc='ورشة مهارة';}
-    else if(qd/all>=0.5){rt='مستواك متوسط، وأضعف مهاراتك '+wk;rp='جلسة تشخيص نحلل فيها أخطاءك ونكتب لك خطة مذاكرة تبدأ بـ'+wk+'. وإن سجّلت في الباقة خلال 14 يوماً نخصم ما دفعته.';svc='جلسة تشخيص';}
+    else if(qd/all>=0.5){rt='مستواك متوسط، ومهارتك القادمة '+wk;rp='جلسة تشخيص نحلل فيها أخطاءك ونكتب لك خطة مذاكرة تبدأ بـ'+wk+'. وإن سجّلت في الباقة خلال 14 يوماً نخصم ما دفعته.';svc='جلسة تشخيص';}
     else{rt='تحتاج تأسيساً منظّماً';rp='باقة القدرات المباشرة: 20 ساعة على 6 أسابيع تبدأ من الأساسيات في الكمي واللفظي.';svc='باقة القدرات المباشرة';}
     $('rRecT').textContent=rt;$('rRecP').textContent=rp;
-    var line='الكمي '+sc.q+'/'+tot.q+'، اللفظي '+sc.v+'/'+tot.v+(st.phys?'، الفيزياء '+sc.p+'/'+tot.p:'')+(wk?'، أضعف مهارة: '+wk:'');
+    var line='الكمي '+sc.q+'/'+tot.q+'، اللفظي '+sc.v+'/'+tot.v+(st.phys?'، الفيزياء '+sc.p+'/'+tot.p:'')+(wk?'، مهارتك القادمة: '+wk:'');
     var txt='السلام عليكم، أنهيت الاختبار التشخيصي للقدرات في ثقة.\nالاسم: '+st.name+'\nالصف: '+st.grade+'\nالنتيجة: '+line+'\nالتوصية: '+svc+'\nأرغب بمعرفة الخطة المناسبة.';
     $('rWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
     window.__thiqaReport={name:st.name,grade:st.grade,date:new Date(),sc:sc,tot:tot,sk:sk,weak:weakK,rt:rt,rp:rp,secs:secList(),SECS:SECS};
@@ -680,7 +681,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
       rr(P+36,y+82,W-2*P-72,14,7,C.line,x);var bw=(W-2*P-72)*(t?n/t:0);if(bw>0)rr(W-P-36-bw,y+82,bw,14,7,l.c,x);
       list.forEach(function(it,i){var k=it[0],v=it[1],L2=lv(v.n,v.of),yy=y+140+i*58;
         x.beginPath();x.arc(W-P-48,yy,9,0,7);x.fillStyle=L2.c;x.fill();
-        x.textAlign='right';x.fillStyle=C.ink;x.font=(k===R.weak?'800':'500')+' 28px '+F;x.fillText(k+(k===R.weak?'  ← أضعف مهارة':''),W-P-72,yy);
+        x.textAlign='right';x.fillStyle=C.ink;x.font=(k===R.weak?'800':'500')+' 28px '+F;x.fillText(k+(k===R.weak?'  ← مهارتك القادمة':''),W-P-72,yy);
         x.textAlign='left';x.fillStyle=C.sub;x.font='700 26px '+F;x.fillText(L2.t,P+150,yy);
         x.direction='ltr';x.fillStyle=C.ink;x.fillText(v.n+'/'+v.of,P+36,yy);x.direction='rtl';});
       y+=h+30;
