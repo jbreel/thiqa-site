@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قيّم تجربتك مع ثقة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="قيّم الورشة أو الدورة أو الدليل في دقيقة واحدة. ثقة للخدمات التعليمية والتقنية.">
+<meta property="og:title" content="قيّم تجربتك مع ثقة">
+<meta property="og:description" content="دقيقة واحدة من وقتك تساعدنا على تحسين الشرح.">
+<meta name="theme-color" content="#0B4553">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* التخطيط: واجهة قصيرة، ثم نموذج من أربع بطاقات في عمود واحد، ثم رسالة شكر */
+:root{
+  color-scheme:light;
+  --teal:#0F5C6E;--teal-2:#1F7F93;--mist:#CFE3E8;
+  --gold:#D9A441;--gold-2:#C08E2E;--gold-soft:#F3E4C0;
+  --bg:#F6F3EC;--card:#FFFFFF;--ink:#14303A;--ink-2:#4A6570;--line:#E3DED2;
+  --tint:#E9F2F4;--accent-text:#0F5C6E;--wa:#1E8E5A;--good:#2E8B57;--good-soft:#E3F2E9;--bad:#B8433B;--bad-soft:#F8E4E2;
+  --hero:#0B4553;--hero-ink:#FFFFFF;--hero-ink-2:#CFE3E8;
+  --display:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --body:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E2229;--card:#16313A;--ink:#EEF4F5;--ink-2:#A9C0C7;--line:#27444E;--tint:#1B3A44;--accent-text:#8CCBD8;--mist:#24505C;
+  --gold-soft:#4A3C1C;--good:#5CC48A;--good-soft:#173B2A;--bad:#E57368;--bad-soft:#3E2120;--hero:#0A3A46;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E2229;--card:#16313A;--ink:#EEF4F5;--ink-2:#A9C0C7;--line:#27444E;--tint:#1B3A44;--accent-text:#8CCBD8;--mist:#24505C;
+  --gold-soft:#4A3C1C;--good:#5CC48A;--good-soft:#173B2A;--bad:#E57368;--bad-soft:#3E2120;--hero:#0A3A46;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--body)}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:12px;border:1.5px solid transparent;font:600 15.5px/1.3 var(--body);text-decoration:none;cursor:pointer}
+.btn-gold{background:var(--gold);color:#14303A}.btn-gold:hover{background:var(--gold-2)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{border-color:var(--line);background:var(--card);color:var(--ink)}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+.top{background:var(--hero);color:var(--hero-ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 var(--display)}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font:500 12px/1.4 var(--body);color:var(--hero-ink-2)}
+.nav .back{font-size:14px;color:var(--hero-ink-2);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.hero{padding-block:22px 44px}
+.tag{display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(217,164,65,.18);color:var(--gold);font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,44px);font-weight:800;margin-top:12px}
+.hero p{color:var(--hero-ink-2);max-width:36em;margin-top:8px}
+
+main{padding-block:26px 56px}
+.col{max-width:640px;margin:0 auto;display:grid;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;margin:0}
+.box h2,.box legend{font:700 19px/1.4 var(--display);padding:0;margin:0 0 12px}
+fieldset{min-inline-size:0}fieldset legend{float:right;width:100%}fieldset legend+*{clear:both}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:500}
+.pick input,.stars input,.sc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.pick label:has(:focus-visible),.stars label:has(:focus-visible),.sc label:has(:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.stars{display:flex;gap:4px;justify-content:center;direction:rtl}
+.stars label{position:relative;width:54px;height:54px;display:grid;place-items:center;color:var(--line);border-radius:10px}
+.stars svg{width:42px;height:42px;fill:currentColor}
+.stars label.on{color:var(--gold)}
+.word{text-align:center;min-height:28px;color:var(--ink-2);font-weight:600}
+.row{padding-block:12px;border-top:1px solid var(--line)}.row:first-of-type{border-top:0;padding-top:0}
+.row p{font-weight:500;margin-bottom:8px}
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sc label{position:relative;min-height:44px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:10px;font-weight:600}
+.sc label:has(:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.ends{display:flex;justify-content:space-between;color:var(--ink-2);font-size:13px;margin-top:4px}
+.f{display:block;font-weight:500;margin-top:14px}.f:first-of-type{margin-top:0}
+.f small{color:var(--ink-2);font-weight:400}
+.f input,.f textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--body)}
+.f textarea{min-height:92px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.two .f{margin-top:0}
+.ok{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;background:var(--tint);border-radius:12px}
+.ok input{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--teal)}
+.ok small{display:block;color:var(--ink-2)}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:10px 14px;font-weight:600}
+.done{text-align:center;display:grid;gap:12px;justify-items:center}.done h2{font-size:26px;margin:0}
+.send{width:100%;min-height:54px;font-size:17px}.send[disabled]{opacity:.6}
+.hp{position:absolute;inset-inline-start:-9999px}
+footer{text-align:center;color:var(--ink-2);font-size:14px;padding:18px}
+@media(max-width:420px){.two{grid-template-columns:1fr}.two .f+.f{margin-top:14px}.stars label{width:50px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="./" aria-label="ثقة - الصفحة الرئيسية">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6 L54 14 V32 C54 45 44 54 32 59 C20 54 10 45 10 32 V14 Z" fill="#1F7F93"/><path d="M21 33 L29 41 L44 24" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>ثقة<small>للخدمات التعليمية والتقنية</small></span>
+      </a>
+      <a class="back" href="qudurat.html">تدريب القدرات</a>
+    </nav>
+    <div class="hero">
+      <h1 id="ttl">قيّم تجربتك معنا</h1>
+      <p>دقيقة واحدة. رأيك الصريح يساعدنا على تحسين الشرح، حتى لو كان ملاحظة سلبية.</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+<form class="col" id="f" novalidate>
+  <fieldset class="box" id="whatBox"><legend>ماذا تقيّم؟</legend><div class="pick" id="what"></div></fieldset>
+  <fieldset class="box"><legend>ما تقييمك العام؟</legend><div class="stars" id="stars"></div><p class="word" id="word" aria-live="polite"></p></fieldset>
+  <section class="box" id="critBox"><h2>قيّم التفاصيل</h2><div id="crit"></div></section>
+  <section class="box">
+    <h2>كلمتان منك</h2>
+    <label class="f" for="liked">ما أكثر شيء استفدته؟<textarea id="liked" maxlength="600"></textarea></label>
+    <label class="f" for="improve">ما الذي نحسّنه؟ <small>(تصل إلى المدرب فقط ولا تُنشر)</small><textarea id="improve" maxlength="600"></textarea></label>
+    <fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-size:16px">هل تنصح زميلك بها؟</legend><div class="pick" id="rec"></div></fieldset>
+  </section>
+  <section class="box">
+    <h2>بياناتك <small style="font:400 14px var(--body);color:var(--ink-2)">(اختيارية)</small></h2>
+    <div class="two">
+      <label class="f" for="nm">الاسم الأول<input id="nm" maxlength="40" autocomplete="given-name"></label>
+      <label class="f" for="ph">الجوال<input id="ph" maxlength="15" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+    </div>
+    <label class="hp" aria-hidden="true">الموقع<input id="site" tabindex="-1" autocomplete="off"></label>
+    <label class="ok" for="pub"><input type="checkbox" id="pub"><span>أوافق على نشر ما استفدته مع اسمي الأول وتقييمي<small>لا يُنشر رقم الجوال ولا الملاحظات. إن كان عمرك أقل من 18 سنة، فاستأذن ولي أمرك أولاً.</small></span></label>
+  </section>
+  <p class="err" id="err" role="alert" hidden></p>
+  <button class="btn btn-gold send" id="send" type="submit">إرسال التقييم</button>
+</form>
+<section class="col" id="thanks" hidden><div class="box done">
+  <h2 tabindex="-1" id="th">شكراً لك، وصل تقييمك</h2>
+  <p id="thp">سنقرؤه ونستفيد منه في اللقاءات القادمة.</p>
+  <a class="btn btn-teal" href="skills.html">تدرّب في بنك المهارات</a>
+</div></section>
+<section class="col" id="fail" hidden><div class="box done">
+  <h2>لم يصل التقييم</h2><p>يبدو أن الاتصال انقطع. إجاباتك محفوظة في هذه الصفحة.</p>
+  <button class="btn btn-gold" id="again" type="button">حاول مرة أخرى</button>
+  <a class="btn btn-wa" id="wa" target="_blank" rel="noopener">أرسله عبر واتساب</a>
+</div></section>
+</main>
+<footer>ثقة للخدمات التعليمية والتقنية · د. جبريل العبدلي · <span class="num">0531531267</span></footer>
+
+<script>
+(function(){
+  /* الرابط: taqyeem.html?w=warsha&t=التناظر  (w: نوع الخدمة، t: الموضوع) */
+  var API='https://script.google.com/macros/s/AKfycbzN-ls75nkyTJyAJpfqkNJ9twKtJhPPCWc4qgU7UXvIxx-SK9y1pcRUCUpyW91idFPy/exec';
+  var W={
+    warsha:{n:'الورشة',c:['وضوح الشرح','فائدة الأسئلة التي حللناها','مناسبة المدة والسرعة','تجاوب المدرب مع الأسئلة']},
+    dawra:{n:'الدورة',c:['وضوح الشرح','فائدة التدريبات والواجبات','تنظيم اللقاءات ومواعيدها','المتابعة بين اللقاءات']},
+    dalil:{n:'دليل مهارات القدرات',c:['وضوح الشرح','فائدة التدريبات','سهولة الوصول إلى ما أريد','التصميم والقراءة']},
+    muhaki:{n:'الاختبار المحاكي',c:['قرب الأسئلة من الاختبار الحقيقي','وضوح الأسئلة','فائدة التقرير بعد الاختبار','سهولة الاستخدام']},
+    hissa:{n:'الحصص الفردية',c:['وضوح الشرح','التركيز على نقاط ضعفي','الالتزام بالموعد','فائدة الواجبات']}
+  };
+  var WORDS=['','ضعيف','مقبول','جيد','جيد جداً','ممتاز'];
+  function $(i){return document.getElementById(i);}
+  var q=new URLSearchParams(location.search), topic=(q.get('t')||'').trim().slice(0,60), pre=W[q.get('w')]?q.get('w'):'';
+  $('what').innerHTML=Object.keys(W).map(function(k){return '<label><input type="radio" name="w" value="'+k+'"'+(k===pre?' checked':'')+'>'+W[k].n+'</label>';}).join('');
+  $('stars').innerHTML=[1,2,3,4,5].map(function(i){return '<label><input type="radio" name="st" value="'+i+'" aria-label="'+i+' من 5، '+WORDS[i]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>';}).join('');
+  $('rec').innerHTML=['نعم','ربما','لا'].map(function(x){return '<label><input type="radio" name="rec" value="'+x+'">'+x+'</label>';}).join('');
+  function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
+  function crit(){
+    var k=val('w');$('critBox').hidden=!k;
+    $('crit').innerHTML=k?W[k].c.map(function(c,i){return '<div class="row" role="radiogroup" aria-label="'+c+'"><p>'+c+'</p><div class="sc">'+[1,2,3,4,5].map(function(n){return '<label><input type="radio" name="c'+i+'" value="'+n+'">'+n+'</label>';}).join('')+'</div>'+(i?'':'<div class="ends"><span>ضعيف</span><span>ممتاز</span></div>')+'</div>';}).join(''):'';
+    $('ttl').textContent=k?'قيّم '+W[k].n+(topic&&k===pre?': '+topic:''):'قيّم تجربتك معنا';
+  }
+  if(pre)$('whatBox').hidden=true;
+  crit();
+  $('what').addEventListener('change',crit);
+  $('stars').addEventListener('change',function(){var v=+val('st');[].forEach.call($('stars').children,function(l,i){l.classList.toggle('on',i<v);});$('word').textContent=WORDS[v];});
+  function say(t,el){$('err').textContent=t;$('err').hidden=!t;if(t&&el){el.scrollIntoView({block:'center'});var i=el.querySelector('input,textarea')||el;i.focus({preventScroll:true});}}
+  function post(o){
+    var fd=new FormData();Object.keys(o).forEach(function(k){fd.append(k,o[k]);});
+    return fetch(API,{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw new Error(j.error||'x');});
+  }
+  var evalSent=false,quoteSent=false;
+  function collect(){
+    var k=val('w'),name=$('nm').value.trim(),lab=W[k].n+(topic&&k===pre?': '+topic:'');
+    var cs=W[k].c.map(function(c,i){return [c,val('c'+i)];});
+    var o={k:k,lab:lab,st:val('st'),cs:cs,rec:val('rec'),liked:$('liked').value.trim(),improve:$('improve').value.trim(),name:name,ph:$('ph').value.trim(),pub:$('pub').checked};
+    o.msg=['التقييم العام: '+o.st+' من 5'].concat(cs.filter(function(c){return c[1];}).map(function(c){return c[0]+': '+c[1]+' من 5';}),o.rec?['ينصح بها: '+o.rec]:[],o.liked?['استفاد: '+o.liked.slice(0,330)]:[],o.improve?['يقترح: '+o.improve.slice(0,330)]:[],['النشر: '+(o.pub?'موافق':'غير موافق')]).join('\n');
+    return o;
+  }
+  function send(){
+    var o=collect();$('send').disabled=true;$('send').textContent='جارٍ الإرسال...';
+    /* 1) التقييم الكامل: للمدرب فقط   2) الرأي المسموح بنشره: ورقة «الآراء» وينتظر الاعتماد */
+    var a=evalSent?Promise.resolve():post({kind:'booking',name:o.name||'بلا اسم',phone:o.ph,service:'تقييم - '+o.lab,msg:o.msg,
+      'eval':JSON.stringify({product:W[o.k].n,topic:o.k===pre?topic:'',stars:+o.st,scores:o.cs,rec:o.rec,liked:o.liked,improve:o.improve,pub:o.pub})}).then(function(){evalSent=true;});
+    a.then(function(){
+      if(!o.pub||quoteSent)return;
+      return post({kind:'review',name:o.name,role:'القدرات · '+o.lab,stars:o.st,text:o.liked,phone:o.ph}).then(function(){quoteSent=true;});
+    }).then(function(){
+      $('f').hidden=true;$('fail').hidden=true;$('thanks').hidden=false;
+      if(o.pub)$('thp').textContent='سنقرؤه ونستفيد منه. وقد يظهر رأيك في الموقع بعد مراجعته.';
+      $('th').focus();scrollTo(0,0);
+    }).catch(function(){
+      $('wa').href='https://wa.me/966531531267?text='+encodeURIComponent('تقييم '+o.lab+'\n'+(o.name?'الاسم: '+o.name+'\n':'')+o.msg);
+      $('fail').hidden=false;$('fail').scrollIntoView({block:'center'});
+    }).then(function(){$('send').disabled=false;$('send').textContent='إرسال التقييم';});
+  }
+  $('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    if($('site').value)return;
+    if(!val('w'))return say('اختر ما تريد تقييمه.',$('whatBox'));
+    if(!val('st'))return say('اختر تقييمك العام بالنجوم.',$('stars'));
+    if($('pub').checked&&!$('liked').value.trim())return say('اكتب ما استفدته، لأنه الجزء الذي سيُنشر.',$('liked'));
+    if($('pub').checked&&!$('nm').value.trim())return say('اكتب اسمك الأول، لأنه سيظهر مع رأيك.',$('nm'));
+    say('');send();
+  });
+  $('f').addEventListener('input',function(){$('err').hidden=true;});
+  $('again').addEventListener('click',send);
+})();
+</script>
+</body>
+</html>
