@@ -294,7 +294,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
         </div>
         <p class="err" id="tErr" hidden>اكتب اسم الطالب ورقم جوال صحيحاً لنرسل لك النتيجة.</p>
         <div><button class="btn btn-gold" type="button" id="tStart">ابدأ الاختبار</button></div>
-        <p class="fine">الأسئلة من تأليف ثقة على نمط اختبارات قياس، وليست من أسئلة قياس. نحفظ اسمك ورقمك ونتيجتك لنتواصل معك بشأنها فقط.</p>
+        <p class="fine">الأسئلة من تأليفنا على نمط اختبارات قياس، وليست من أسئلة قياس. نحفظ اسمك ورقمك ونتيجتك لنتواصل معك بشأنها فقط.</p>
       </div>
 
       <div id="vQuiz" hidden style="display:flex;flex-direction:column;gap:18px">
@@ -330,7 +330,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
         <div class="spread" style="justify-content:flex-start">
           <button class="btn btn-teal" type="button" id="rRep">حمّل تقريرك (صورة)</button>
           <button class="btn btn-ghost" type="button" id="rShare" hidden>أرسل التقرير لولي الأمر</button>
-          <a class="btn btn-ghost" href="skills.html">تدرّب على مهارتك القادمة في بنك المهارات</a>
+          <a class="btn btn-ghost" id="rBank" href="skills.html">تدرّب على مهارتك القادمة في بنك المهارات</a>
         </div>
         <details class="revw"><summary>مراجعة إجاباتك مع الحلول</summary><div id="rRev"></div></details>
         <div><button class="btn btn-ghost" type="button" id="rAgain">أعد الاختبار</button></div>
@@ -463,29 +463,32 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
     q.o.slice().sort(function(a,b){return b.length-a.length;}).forEach(function(w){t=t.split(esc(w)).join('\u0001'+esc(w)+'\u0002');});
     return t.replace(/\u0001/g,'<u class="cw">').replace(/\u0002/g,'</u>');
   }
-  function okPhone(p){return p.replace(/[^\d]/g,'').length>=9;}
+  function digits(p){return p.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776;});}
+  function okPhone(p){return digits(p).replace(/[^\d]/g,'').length>=9;}
 
   /* ===== بنك أسئلة الاختبار التشخيصي ===== */
   var L=['أ','ب','ج','د'];
+  /* أول مهارة لكل فصل في بنك المهارات */
+  var BANKID={'استيعاب المقروء':'v1','التناظر اللفظي':'v8','الخطأ السياقي':'v12','إكمال الجمل':'v14','الارتباط والاختلاف':'v17','الحساب':'q1','الهندسة':'q11','تحليل البيانات':'q16','الجبر':'q19','المقارنة':'q21'};
   var CMP=['القيمة الأولى أكبر','القيمة الثانية أكبر','القيمتان متساويتان','المعطيات غير كافية'];
   var SECS={q:'الكمي',v:'اللفظي',p:'الفيزياء'};
   var H={an:'اختر الزوج الذي تربط بين كلمتيه علاقة مشابهة للعلاقة في الزوج المعطى.',co:'اختر الكلمتين المناسبتين للفراغين.',er:'اختر الكلمة التي لا يتفق معناها مع سياق الجملة.',od:'اختر الكلمة التي لا تنتمي إلى المجموعة.'};
   var BANK=[
-  {s:'q',k:'حساب',t:'إذا كان 30% من عدد يساوي 45، فما العدد؟',o:['120','135','150','165'],a:2,e:'0.3 × العدد = 45، فالعدد = 45 ÷ 0.3 = 150'},
-  {s:'q',k:'جبر',t:'إذا كان 3س + 7 = 25، فما قيمة 2س − 1؟',o:['9','11','12','13'],a:1,e:'3س = 18، إذن س = 6، و2س − 1 = 11'},
-  {s:'q',k:'حساب',t:'سيارة تقطع 240 كم في 3 ساعات. كم كيلومتراً تقطع في 5 ساعات بالسرعة نفسها؟',o:['400','380','360','420'],a:0,e:'السرعة = 240 ÷ 3 = 80 كم/س، والمسافة = 80 × 5 = 400 كم'},
+  {s:'q',k:'الحساب',t:'إذا كان 30% من عدد يساوي 45، فما العدد؟',o:['120','135','150','165'],a:2,e:'0.3 × العدد = 45، فالعدد = 45 ÷ 0.3 = 150'},
+  {s:'q',k:'الجبر',t:'إذا كان 3س + 7 = 25، فما قيمة 2س − 1؟',o:['9','11','12','13'],a:1,e:'3س = 18، إذن س = 6، و2س − 1 = 11'},
+  {s:'q',k:'الحساب',t:'سيارة تقطع 240 كم في 3 ساعات. كم كيلومتراً تقطع في 5 ساعات بالسرعة نفسها؟',o:['400','380','360','420'],a:0,e:'السرعة = 240 ÷ 3 = 80 كم/س، والمسافة = 80 × 5 = 400 كم'},
   {s:'q',k:'تحليل البيانات',t:'متوسط خمسة أعداد يساوي 12. إذا أضيف إليها عدد سادس صار المتوسط 13، فما العدد السادس؟',o:['13','16','20','18'],a:3,e:'مجموع الخمسة = 60، ومجموع الستة = 78، فالعدد السادس = 18'},
-  {s:'q',k:'هندسة',t:'مستطيل محيطه 36 سم وطوله ضعف عرضه. ما مساحته بالسنتيمتر المربع؟',o:['72','64','81','96'],a:0,e:'الطول + العرض = 18، فالعرض 6 والطول 12، والمساحة = 72'},
-  {s:'q',k:'جبر',t:'ما قيمة 2⁵ × 2³ ÷ 2⁶؟',o:['2','4','8','16'],a:1,e:'نجمع الأسس ونطرح: 5 + 3 − 6 = 2، والناتج 2² = 4'},
-  {s:'q',k:'مقارنة',t:'قارن بين القيمتين. القيمة الأولى: 0.25 × 80. القيمة الثانية: خُمس العدد 110.',o:CMP,a:1,e:'الأولى = 20، والثانية = 110 ÷ 5 = 22، فالثانية أكبر'},
-  {s:'q',k:'حساب',t:'قميص سعره 200 ريال، خُفّض سعره 25%، ثم خُفّض السعر الجديد 10%. ما سعره النهائي بالريال؟',o:['125','130','135','140'],a:2,e:'بعد خصم 25% يصبح 150، وبعد خصم 10% من 150 يصبح 135'},
-  {s:'q',k:'حساب',t:'ينجز عامل عملاً في 6 أيام، وينجزه عامل آخر في 3 أيام. في كم يوماً ينجزانه معاً؟',o:['يوم واحد','يوم ونصف','يومان','3 أيام'],a:2,e:'ينجزان في اليوم 1/6 + 1/3 = 1/2 العمل، فيحتاجان يومين'},
-  {s:'q',k:'هندسة',t:'مثلث قياسات زواياه بنسبة 2 : 3 : 4. ما قياس أكبر زواياه بالدرجات؟',o:['80','60','90','100'],a:0,e:'مجموع الأجزاء 9، وكل جزء = 180 ÷ 9 = 20، والكبرى = 4 × 20 = 80'},
+  {s:'q',k:'الهندسة',t:'مستطيل محيطه 36 سم وطوله ضعف عرضه. ما مساحته بالسنتيمتر المربع؟',o:['72','64','81','96'],a:0,e:'الطول + العرض = 18، فالعرض 6 والطول 12، والمساحة = 72'},
+  {s:'q',k:'الجبر',t:'ما قيمة 2⁵ × 2³ ÷ 2⁶؟',o:['2','4','8','16'],a:1,e:'نجمع الأسس ونطرح: 5 + 3 − 6 = 2، والناتج 2² = 4'},
+  {s:'q',k:'المقارنة',t:'قارن بين القيمتين. القيمة الأولى: 0.25 × 80. القيمة الثانية: خُمس العدد 110.',o:CMP,a:1,e:'الأولى = 20، والثانية = 110 ÷ 5 = 22، فالثانية أكبر'},
+  {s:'q',k:'الحساب',t:'قميص سعره 200 ريال، خُفّض سعره 25%، ثم خُفّض السعر الجديد 10%. ما سعره النهائي بالريال؟',o:['125','130','135','140'],a:2,e:'بعد خصم 25% يصبح 150، وبعد خصم 10% من 150 يصبح 135'},
+  {s:'q',k:'الحساب',t:'ينجز عامل عملاً في 6 أيام، وينجزه عامل آخر في 3 أيام. في كم يوماً ينجزانه معاً؟',o:['يوم واحد','يوم ونصف','يومان','3 أيام'],a:2,e:'ينجزان في اليوم 1/6 + 1/3 = 1/2 العمل، فيحتاجان يومين'},
+  {s:'q',k:'الهندسة',t:'مثلث قياسات زواياه بنسبة 2 : 3 : 4. ما قياس أكبر زواياه بالدرجات؟',o:['80','60','90','100'],a:0,e:'مجموع الأجزاء 9، وكل جزء = 180 ÷ 9 = 20، والكبرى = 4 × 20 = 80'},
   {s:'q',k:'تحليل البيانات',t:'كيس فيه 3 كرات حمراء و5 زرقاء و2 خضراء. سُحبت منه كرة عشوائياً. ما احتمال ألا تكون زرقاء؟',o:['1/5','3/10','1/2','7/10'],a:2,e:'الكرات غير الزرقاء 5 من 10، فالاحتمال 5/10 = 1/2'},
   {s:'q',k:'تحليل البيانات',t:'ما وسيط القيم: 7، 3، 9، 4، 12؟',o:['4','7','7.5','9'],a:1,e:'نرتّبها: 3، 4، 7، 9، 12، والقيمة الوسطى 7'},
-  {s:'q',k:'مقارنة',t:'قارن بين القيمتين. القيمة الأولى: 3² + 4². القيمة الثانية: (3 + 4)².',o:CMP,a:1,e:'الأولى = 9 + 16 = 25، والثانية = 7² = 49، فالثانية أكبر'},
-  {s:'q',k:'مقارنة',t:'س عدد صحيح موجب. قارن بين القيمتين. القيمة الأولى: س². القيمة الثانية: س.',o:CMP,a:3,e:'إذا كان س = 1 تساوت القيمتان، وإذا كان س أكبر من 1 فالأولى أكبر، فلا يمكن الحكم'},
-  {s:'q',k:'هندسة',t:'دائرة نصف قطرها 7 سم. ما محيطها بالسنتيمتر؟ (اعتبر ط = 22/7)',o:['22','44','88','154'],a:1,e:'المحيط = 2 × ط × نق = 2 × 22/7 × 7 = 44 سم'},
+  {s:'q',k:'المقارنة',t:'قارن بين القيمتين. القيمة الأولى: 3² + 4². القيمة الثانية: (3 + 4)².',o:CMP,a:1,e:'الأولى = 9 + 16 = 25، والثانية = 7² = 49، فالثانية أكبر'},
+  {s:'q',k:'المقارنة',t:'س عدد صحيح موجب. قارن بين القيمتين. القيمة الأولى: س². القيمة الثانية: س.',o:CMP,a:3,e:'إذا كان س = 1 تساوت القيمتان، وإذا كان س أكبر من 1 فالأولى أكبر، فلا يمكن الحكم'},
+  {s:'q',k:'الهندسة',t:'دائرة نصف قطرها 7 سم. ما محيطها بالسنتيمتر؟ (اعتبر ط = 22/7)',o:['22','44','88','154'],a:1,e:'المحيط = 2 × ط × نق = 2 × 22/7 × 7 = 44 سم'},
   {s:'v',h:H.an,k:'التناظر اللفظي',t:'قلم : كتابة',o:['سكين : قطع','كتاب : مكتبة','ورقة : شجرة','حبر : لون'],a:0,e:'العلاقة أداة ووظيفتها: القلم للكتابة والسكين للقطع'},
   {s:'v',h:H.an,k:'التناظر اللفظي',t:'جوع : طعام',o:['تعب : عمل','عطش : ماء','نوم : سرير','مرض : ألم'],a:1,e:'العلاقة حاجة وما يسدّها: الجوع يسدّه الطعام والعطش يسدّه الماء'},
   {s:'v',h:H.an,k:'التناظر اللفظي',t:'فصل : مدرسة',o:['شجرة : ثمرة','طبيب : مستشفى','غرفة : منزل','كتاب : قارئ'],a:2,e:'العلاقة جزء من كل: الفصل جزء من المدرسة والغرفة جزء من المنزل'},
@@ -494,11 +497,11 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
   {s:'v',h:H.co,k:'إكمال الجمل',t:'لا يكفي أن تملك ......؛ المهم أن ...... استخدامها.',o:['المعرفة – تُحسن','الفرصة – تؤجّل','الثروة – تتجنّب','الموهبة – تُهمل'],a:0,e:'امتلاك المعرفة لا يكفي دون إحسان استخدامها'},
   {s:'v',h:H.er,k:'الخطأ السياقي',t:'الصدق من أرذل الأخلاق التي ترفع قدر صاحبها بين الناس.',o:['الصدق','أرذل','ترفع','الناس'],a:1,e:'الجملة تمدح الصدق، فكلمة «أرذل» تناقض السياق، والصواب «أفضل»'},
   {s:'v',h:H.er,k:'الخطأ السياقي',t:'كلما زاد اطّلاع الإنسان ضاقت مداركه وتحسّن حكمه على الأمور.',o:['زاد','اطّلاع','ضاقت','الأمور'],a:2,e:'زيادة الاطّلاع توسّع المدارك، فالصواب «اتسعت»'},
-  {s:'v',h:H.od,k:'المفردة الشاذة',t:'أي الكلمات لا تنتمي إلى المجموعة؟',o:['نحاس','حديد','خشب','ذهب'],a:2,e:'الخشب ليس معدناً، والبقية معادن'},
+  {s:'v',h:H.od,k:'الارتباط والاختلاف',t:'أي الكلمات لا تنتمي إلى المجموعة؟',o:['نحاس','حديد','خشب','ذهب'],a:2,e:'الخشب ليس معدناً، والبقية معادن'},
   {s:'v',h:'اقرأ النص ثم أجب.',p:'يظن كثير من الطلاب أن طول ساعات المذاكرة هو مفتاح التفوق، غير أن توزيع المذاكرة على فترات قصيرة متباعدة، مع اختبار النفس بعد كل فترة، أنفع من جلسة واحدة طويلة.',k:'استيعاب المقروء',t:'ما الفكرة الرئيسة للنص؟',o:['كثرة ساعات المذاكرة تضمن التفوق','المذاكرة الموزّعة مع اختبار النفس أجدى من الجلسة الطويلة','الاختبارات سبب قلق الطلاب','الطلاب لا يحبون المذاكرة'],a:1,e:'النص يقارن بين طريقتين ويرجّح المذاكرة الموزّعة مع اختبار النفس'},
   {s:'v',h:H.an,k:'التناظر اللفظي',t:'طبيب : مريض',o:['مدرسة : فصل','دواء : صيدلية','معلم : طالب','كتاب : ورقة'],a:2,e:'العلاقة صاحب مهنة ومن يخدمه: الطبيب يعالج المريض والمعلم يعلّم الطالب'},
   {s:'v',h:H.er,k:'الخطأ السياقي',t:'أخفق الطالب في الاختبار لأنه ذاكر دروسه بانتظام واجتهاد.',o:['أخفق','ذاكر','بانتظام','اجتهاد'],a:0,e:'المذاكرة المنتظمة سبب للنجاح لا للإخفاق، فالصواب «نجح»'},
-  {s:'v',h:H.od,k:'المفردة الشاذة',t:'أي الكلمات لا تنتمي إلى المجموعة؟',o:['أسد','نمر','فهد','حصان'],a:3,e:'الحصان ليس من الحيوانات المفترسة، والبقية مفترسة'},
+  {s:'v',h:H.od,k:'الارتباط والاختلاف',t:'أي الكلمات لا تنتمي إلى المجموعة؟',o:['أسد','نمر','فهد','حصان'],a:3,e:'الحصان ليس من الحيوانات المفترسة، والبقية مفترسة'},
   {s:'v',k:'استيعاب المقروء',h:'اقرأ النص ثم أجب.',p:'تستهلك الزراعة النسبة الأكبر من المياه العذبة، ولذلك يرى الباحثون أن أنجع طرق ترشيد المياه تبدأ من تطوير أساليب الري، كالري بالتنقيط الذي يوصل الماء إلى جذور النبات مباشرة فيقلّل الهدر.',t:'حسب النص، من أين تبدأ أنجع طرق ترشيد المياه؟',o:['من المنازل','من المصانع','من تطوير أساليب الري','من تحلية مياه البحر'],a:2,e:'النص ينص على أن أنجع الطرق تبدأ من تطوير أساليب الري'},
   {s:'v',k:'استيعاب المقروء',h:'اقرأ النص ثم أجب.',p:'تستهلك الزراعة النسبة الأكبر من المياه العذبة، ولذلك يرى الباحثون أن أنجع طرق ترشيد المياه تبدأ من تطوير أساليب الري، كالري بالتنقيط الذي يوصل الماء إلى جذور النبات مباشرة فيقلّل الهدر.',t:'ما معنى كلمة «أنجع» في النص؟',o:['أسرع','أكثر فاعلية','أقل تكلفة','أحدث'],a:1,e:'أنجع: أكثر نجاحاً وفاعلية في تحقيق الهدف'},
   {s:'p',h:'اعتبر تسارع الجاذبية 10 م/ث² عند الحاجة.',t:'سيارة تبدأ حركتها من السكون وتتسارع بمعدل 4 م/ث² مدة 5 ثوانٍ. ما سرعتها النهائية بوحدة م/ث؟',o:['1.25','9','20','100'],a:2,e:'السرعة النهائية = 0 + 4 × 5 = 20 م/ث'},
@@ -520,7 +523,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
 
 
   $('tStart').addEventListener('click',function(){
-    var n=$('tName').value.trim(),ph=$('tPhone').value.trim();
+    var n=$('tName').value.trim(),ph=digits($('tPhone').value.trim());
     if(!n||!okPhone(ph)){$('tErr').hidden=false;return;}
     $('tErr').hidden=true;
     var phys=false;
@@ -532,11 +535,16 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
       c.o=idx.map(function(i){return q.o[i];});c.a=idx.indexOf(q.a);return c;
     });
     st={name:n,phone:ph,grade:$('tGrade').value,phys:phys,qs:qs,ans:qs.map(function(){return null;}),cur:0,left:(phys?45:35)*60,done:false};
-    $('tConfirm').hidden=true;show('vQuiz');draw();
-    clearInterval(tick);drawClock();
-    tick=setInterval(function(){st.left--;drawClock();if(st.left<=0)finish();},1000);
+    st.end=Date.now()+st.left*1000;run();
     $('test').scrollIntoView({block:'start'});
   });
+  /* الوقت يُحسب بالساعة الفعلية، فلا يتوقف إن أُغلقت الشاشة. والإجابات تُحفظ على الجهاز، فلا تضيع إن أُعيد فتح الصفحة */
+  var KEEP='thiqaDiag';
+  function keep(){try{localStorage.setItem(KEEP,JSON.stringify(st));}catch(e){}}
+  function drop(){try{localStorage.removeItem(KEEP);}catch(e){}}
+  function beat(){if(!st||st.done)return;st.left=Math.ceil((st.end-Date.now())/1000);drawClock();if(st.left<=0)finish();}
+  function run(){$('tConfirm').hidden=true;show('vQuiz');draw();clearInterval(tick);tick=setInterval(beat,1000);beat();}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)beat();});
   function drawClock(){var c=$('tClock');c.textContent=fmt(Math.max(0,st.left));c.classList.toggle('low',st.left<=300);}
   function draw(){
     var q=st.qs[st.cur],h='<div class="qtag">'+SECS[q.s]+' · السؤال <span class="num">'+(st.cur+1)+'</span> من <span class="num">'+st.qs.length+'</span></div>';
@@ -555,7 +563,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
       st.qs.forEach(function(q,i){if(q.s===s)nv+='<button type="button" class="cell'+(st.ans[i]!==null?' done':'')+(i===st.cur?' cur':'')+'" data-go="'+i+'" aria-label="السؤال '+(i+1)+'">'+(i+1)+'</button>';});
       nv+='</div></div>';
     });
-    $('tNav').innerHTML=nv;
+    $('tNav').innerHTML=nv;keep();
   }
   $('tBox').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;st.ans[st.cur]=+b.getAttribute('data-i');draw();});
   $('tNav').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;st.cur=+b.getAttribute('data-go');draw();$('tBox').scrollIntoView({block:'center'});});
@@ -563,7 +571,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
   $('tNext').addEventListener('click',function(){if(st.cur<st.qs.length-1){st.cur++;draw();}});
   $('tFinish').addEventListener('click',function(){
     var m=st.ans.filter(function(a){return a===null;}).length;
-    $('tConfirmText').textContent=m?'بقي '+m+' سؤالاً بلا إجابة. هل تريد إنهاء الاختبار؟':'أجبت عن كل الأسئلة. هل تريد إنهاء الاختبار؟';
+    $('tConfirmText').textContent=m?'بقي بلا إجابة: '+m+' من '+st.qs.length+'. هل تريد إنهاء الاختبار؟':'أجبت عن كل الأسئلة. هل تريد إنهاء الاختبار؟';
     $('tConfirm').hidden=false;$('tConfirm').scrollIntoView({block:'center'});
   });
   $('tNo').addEventListener('click',function(){$('tConfirm').hidden=true;});
@@ -571,14 +579,17 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
 
   function level(n,of){var r=n/of;return r>=0.8?{k:'good',t:'متمكن'}:r>=0.5?{k:'mid',t:'متوسط'}:{k:'low',t:'يحتاج تأسيساً'};}
   function finish(){
-    if(st.done)return;st.done=true;clearInterval(tick);
+    if(st.done)return;st.done=true;clearInterval(tick);drop();
     var sc={q:0,v:0,p:0},tot={q:0,v:0,p:0},sk={};
     st.qs.forEach(function(q,i){var ok=st.ans[i]===q.a;tot[q.s]++;if(ok)sc[q.s]++;
       var key=q.k||SECS[q.s];if(!sk[key])sk[key]={s:q.s,n:0,of:0};sk[key].of++;if(ok)sk[key].n++;});
     var qd=sc.q+sc.v,all=tot.q+tot.v,weakK=null;
     Object.keys(sk).forEach(function(k){var x=sk[k];if(x.s==='p')return;if(!weakK||x.n/x.of<sk[weakK].n/sk[weakK].of)weakK=k;});
+    if(weakK&&sk[weakK].n===sk[weakK].of)weakK=null;
+    $('rBank').href='skills.html'+(weakK&&BANKID[weakK]?'#'+BANKID[weakK]:'');
+    $('rBank').textContent=weakK?'تدرّب على مهارتك القادمة في بنك المهارات':'واصل التدريب في بنك المهارات';
     $('rHello').textContent='نتيجتك يا '+st.name.split(' ')[0];
-    $('rTotal').textContent=qd;$('rOf').textContent='من '+all+' في القدرات';
+    $('rTotal').textContent=qd;$('rOf').textContent='من '+all+' سؤالاً';
     var h='';
     secList().forEach(function(s){
       var n=sc[s],lv=level(n,tot[s]),chips='';
@@ -588,11 +599,11 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
     $('rSecs').innerHTML=h;
     var rt,rp,svc,wk=weakK||'',wr=sk[weakK]?sk[weakK].n/sk[weakK].of:1;
     if(qd/all>=0.8){rt='مستواك قوي: ركّز على السرعة'+(wr<1?' وعلى '+wk:'');rp='ورشة مهارة'+(wr<1?' في '+wk:'')+'، ومعها اختبار محاكٍ كامل بالتوقيت الحقيقي.';svc='ورشة مهارة';}
-    else if(qd/all>=0.5){rt='مستواك متوسط، ومهارتك القادمة '+wk;rp='جلسة تشخيص نحلل فيها أخطاءك ونكتب لك خطة مذاكرة تبدأ بـ'+wk+'. وإن سجّلت في الباقة خلال 14 يوماً نخصم ما دفعته.';svc='جلسة تشخيص';}
+    else if(qd/all>=0.5){rt='مستواك متوسط، ومهارتك القادمة '+wk;rp='جلسة تشخيص نحلل فيها أخطاءك ونكتب لك خطة مذاكرة تبدأ من '+wk+'. وإن سجّلت في الباقة خلال 14 يوماً نخصم ما دفعته.';svc='جلسة تشخيص';}
     else{rt='تحتاج تأسيساً منظّماً';rp='باقة القدرات المباشرة: 20 ساعة على 6 أسابيع تبدأ من الأساسيات في الكمي واللفظي.';svc='باقة القدرات المباشرة';}
     $('rRecT').textContent=rt;$('rRecP').textContent=rp;
     var line='الكمي '+sc.q+'/'+tot.q+'، اللفظي '+sc.v+'/'+tot.v+(st.phys?'، الفيزياء '+sc.p+'/'+tot.p:'')+(wk?'، مهارتك القادمة: '+wk:'');
-    var txt='السلام عليكم، أنهيت الاختبار التشخيصي للقدرات في ثقة.\nالاسم: '+st.name+'\nالصف: '+st.grade+'\nالنتيجة: '+line+'\nالتوصية: '+svc+'\nأرغب بمعرفة الخطة المناسبة.';
+    var txt='السلام عليكم، أنهيت الاختبار التشخيصي للقدرات في موقع ثقة للخدمات التعليمية والتقنية.\nالاسم: '+st.name+'\nالصف: '+st.grade+'\nالنتيجة: '+line+'\nالتوصية: '+svc+'\nأرغب بمعرفة الخطة المناسبة.';
     $('rWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
     window.__thiqaReport={name:st.name,grade:st.grade,date:new Date(),sc:sc,tot:tot,sk:sk,weak:weakK,rt:rt,rp:rp,secs:secList(),SECS:SECS};
     (function(n,p,m){
@@ -615,7 +626,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
   /* ===== نموذج التسجيل ===== */
   function updOrder(){
     var t=['السلام عليكم، أرغب بالتسجيل في تدريب القدرات.'];
-    var n=$('oName').value.trim(),p=$('oPhone').value.trim();
+    var n=$('oName').value.trim(),p=digits($('oPhone').value.trim());
     if(n)t.push('الاسم: '+n);
     if(p)t.push('الجوال: '+p);
     t.push('الخدمة: '+$('oSvc').value);
@@ -626,13 +637,14 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
   var of=$('oForm');
   of.addEventListener('input',updOrder);of.addEventListener('change',updOrder);of.addEventListener('submit',function(e){e.preventDefault();});
   $('oSend').addEventListener('click',function(e){
-    var n=$('oName').value.trim(),p=$('oPhone').value.trim();
+    var n=$('oName').value.trim(),p=digits($('oPhone').value.trim());
     if(!n||!okPhone(p)){e.preventDefault();$('oErr').hidden=false;return;}
     $('oErr').hidden=true;
     save(n,p,'القدرات - '+$('oSvc').value,'الصف: '+$('oGrade').value+' | موعد الاختبار: '+$('oWhen').value);
   });
   document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){$('oSvc').value=a.getAttribute('data-svc');updOrder();});});
   updOrder();
+  try{var old=JSON.parse(localStorage.getItem(KEEP));if(old&&!old.done&&old.qs&&old.qs.length===30&&old.end>Date.now()){st=old;$('tName').value=st.name;$('tPhone').value=st.phone;$('tGrade').value=st.grade;run();}else drop();}catch(e){}
 })();
 </script>
 <script>
@@ -668,7 +680,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
     // الدرجة الكلية
     var qd=R.sc.q+R.sc.v,all=R.tot.q+R.tot.v,pc=all?Math.round(qd/all*100):0,LVt=lv(qd,all);
     y=340;rr(P,y,W-2*P,150,28,C.paper,x);
-    x.textAlign='right';x.fillStyle=C.sub;x.font='500 26px '+F;x.fillText('الدرجة في القدرات',W-P-36,y+45);
+    x.textAlign='right';x.fillStyle=C.sub;x.font='500 26px '+F;x.fillText('نتيجة الاختبار التشخيصي',W-P-36,y+45);
     x.fillStyle=C.deep;x.font='800 64px '+F;x.direction='ltr';x.textAlign='right';x.fillText(qd+' / '+all,W-P-36,y+105);x.direction='rtl';
     x.textAlign='left';x.fillStyle=LVt.c;x.font='800 72px '+F;x.direction='ltr';x.fillText(pc+'%',P+36,y+70);x.direction='rtl';
     rr(P+36,y+108,200,0,0,'#0000',x);
@@ -713,7 +725,7 @@ u.cw{text-decoration:underline;text-decoration-color:var(--accent-text);text-dec
   });
   sh.addEventListener('click',async function(){
     try{if(!blob)await make();var file=new File([blob],fname,{type:'image/png'});
-      await navigator.share({files:[file],title:'تقرير الاختبار التشخيصي',text:'تقرير الاختبار التشخيصي للقدرات من ثقة'});}catch(e){}
+      await navigator.share({files:[file],title:'تقرير الاختبار التشخيصي',text:'تقرير الاختبار التشخيصي للقدرات من ثقة للخدمات التعليمية والتقنية'});}catch(e){}
   });
   window.__thiqaDrawReport=draw;
 })();
