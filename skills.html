@@ -205,7 +205,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
   /* القائمة */
   function card(s){
     var best=store.get(s.id), n=s.items.length;
-    return '<a class="sk" href="#'+s.id+'"><span class="code'+(s.sec==='q'?' q':'')+'">'+esc(s.c)+'</span><span><b>'+esc(s.name)+'</b><small><span class="num">'+n+'</span> سؤالاً'+(V[s.id]?' · مقطع شرح':'')+'</small></span>'+(best?'<span class="done">أفضل نتيجة <span class="num">'+best.ok+'/'+best.n+'</span></span>':'')+'</a>';
+    return '<a class="sk" href="#'+s.id+'"><span class="code'+(s.sec==='q'?' q':'')+'">'+esc(s.c)+'</span><span><b>'+esc(s.name)+'</b><small><span class="num">'+n+'</span> '+(n>10?'سؤالاً':'أسئلة')+(V[s.id]?' · مقطع شرح':'')+'</small></span>'+(best?'<span class="done">أفضل نتيجة <span class="num">'+best.ok+'/'+best.n+'</span></span>':'')+'</a>';
   }
   function home(){
     var v=D.skills.filter(function(s){return s.sec==='v';}),q=D.skills.filter(function(s){return s.sec==='q';});
