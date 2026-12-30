@@ -368,6 +368,10 @@ const API = 'https://script.google.com/macros/s/AKfycbyrqWG6nsVpMA0K9kmhWvWa_HE3
 const SEC_TIME = 25 * 60;
 const L4 = ['أ', 'ب', 'ج', 'د'];
 const CMPO = ['القيمة الأولى أكبر', 'القيمة الثانية أكبر', 'القيمتان متساويتان', 'المعطيات غير كافية'];
+/* نوع الخطأ خلف الخيار الذي اختاره الطالب (يصل من الخادم بعد التسليم) */
+const ERR = { 'ن': ['توقفت قبل آخر خطوة', 'قبل أن تختار، اسأل نفسك: هل هذا ما طلبه السؤال؟'], 'ق': ['قراءة متسرعة', 'حدّد المطلوب والوحدة والشرط قبل أن تبدأ الحل.'],
+  'م': ['خلط في القاعدة أو العلاقة', 'ارجع إلى صفحة المهارة في الدليل قبل أن تتدرب أكثر.'], 'ح': ['خطأ في الحساب', 'قدّر الناتج أولاً، ثم احسب وقارن.'], 'ظ': ['اختيار بلا دليل', 'حدّد الكلمة التي تثبت جوابك في النص أو الجملة.'] };
+const errOf = (r) => r.ok || r.skip || !r.K.et ? '' : (ERR[r.K.et[r.A.a]] ? r.K.et[r.A.a] : '');
 const KIND = { RC: 'استيعاب المقروء', AN: 'التناظر اللفظي', CE: 'الخطأ السياقي', SC: 'إكمال الجمل', AR: 'الحساب', GE: 'الهندسة', DA: 'تحليل البيانات', AL: 'الجبر' };
 const VERBAL = ['RC', 'AN', 'CE', 'SC'];
 const WEIGHT = { sci: { RC: 21, AN: 17, CE: 10, SC: 7, AR: 23, GE: 10, DA: 8, AL: 4 }, theo: { RC: 25, AN: 21, CE: 16, SC: 13, AR: 13, GE: 8, DA: 4, AL: 0 } };
@@ -571,6 +575,10 @@ function renderResult() {
   const quad = { a: [], b: [], c: [], d: [] };
   kinds.forEach(k => { const o = X.byKind[k], acc = o.ok / o.n * 100, t = o.t / o.n; const fastK = t <= 62; quad[acc >= 70 ? (fastK ? 'a' : 'c') : (fastK ? 'b' : 'd')].push(KIND[k]); });
 
+  // أنواع الأخطاء في كل قسم
+  const errs = [['الكمي', r => !VERBAL.includes(r.K.k)], ['اللفظي', r => VERBAL.includes(r.K.k)]].map(([t, f]) => { const c = {}; X.rows.filter(f).forEach(r => { const e = errOf(r); if (e) c[e] = (c[e] || 0) + 1; }); return { t, l: Object.entries(c).sort((a, b) => b[1] - a[1]) }; }).filter(g => g.l.length);
+  const errHtml = errs.length ? '<section class="card panel"><header><h2>لماذا أخطأت؟</h2><p class="h-sub">نستدل من الخيار الذي اخترته على الخطأ المرجّح وراءه.</p></header>' + errs.map(g => '<h3 style="margin:10px 0 4px">' + g.t + '</h3>' + g.l.map(([e, n]) => '<p style="margin:0 0 8px"><b>' + ERR[e][0] + ' <span class="num">(' + n + ')</span></b><br><span class="note">' + ERR[e][1] + '</span></p>').join('')).join('') + '</section>' : '';
+
   // خطة العلاج: الأضعف أولاً بوزن النوع والأولوية
   const plan = Object.entries(X.bySkill).map(([c, o]) => { const s = SKN[c] || { name: c, pri: 2 }; const acc = o.ok / o.n; const kind = X.rows.find(r => r.K.sk === c).K.k;
     return { c, s, acc, o, score: (o.n - o.ok) * ((W[kind] || 1) + 5) * (1 + s.pri / 3) }; })
@@ -636,7 +644,7 @@ function renderResult() {
     '</div></section>' +
   '</div>' +
 
-  '<section class="card panel"><header><h2>المهارات الأساسية</h2><p class="h-sub">أخضر 80% فأكثر · أصفر من 50% إلى 79% · أحمر أقل من 50%.</p></header><div class="chips">' + skillsHtml + '</div></section>' +
+  errHtml + '<section class="card panel"><header><h2>المهارات الأساسية</h2><p class="h-sub">أخضر 80% فأكثر · أصفر من 50% إلى 79% · أحمر أقل من 50%.</p></header><div class="chips">' + skillsHtml + '</div></section>' +
 
   '<div class="two">' +
     '<section class="card panel"><header><h2>السرعة والدقة</h2><p class="h-sub">لكل نوع: هل أنت أسرع من دقيقة للسؤال؟ وهل دقتك 70% فأكثر؟</p></header><div class="quad">' +
@@ -666,7 +674,7 @@ function renderResult() {
       const stem = q.cmp ? 'قارن: ' + esc(q.cmp[0]) + ' / ' + esc(q.cmp[1]) : q.k === 'AN' ? esc(q.q) : markCE(q, r.K.ans);
       return '<article class="rv"><div class="top"><b class="num">' + q.n + '</b><span class="tag ' + (r.skip ? 'sk">لم تجب' : r.ok ? 'ok">صحيحة' : 'no">خاطئة') + '</span><span>' + esc(r.K.sk) + ' ' + esc((SKN[r.K.sk] || {}).name || '') + ((SKN[r.K.sk] || {}).page ? ' · الدليل ص <span class="num">' + SKN[r.K.sk].page + '</span>' : '') + '</span><span class="note">' + fmtT(r.A.t) + '</span></div>' +
         (q.p ? '<p class="note">من «' + esc(S.mock.P[q.p].title) + '»</p>' : '') + (q.f ? ctxHtml(q) : '') + '<p class="q">' + stem + (q.cmp && q.note ? ' <span class="note">(' + esc(q.note) + ')</span>' : '') + '</p>' +
-        '<p class="a">' + (r.skip ? '' : 'إجابتك: <b>' + L4[r.A.a] + ') ' + esc(q.opts[r.A.a]) + '</b> · ') + 'الصحيحة: <b>' + L4[r.K.ans] + ') ' + esc(q.opts[r.K.ans]) + '</b></p><p class="ex">' + esc(r.K.ex) + '</p></article>'; }).join('')
+        '<p class="a">' + (r.skip ? '' : 'إجابتك: <b>' + L4[r.A.a] + ') ' + esc(q.opts[r.A.a]) + '</b> · ') + 'الصحيحة: <b>' + L4[r.K.ans] + ') ' + esc(q.opts[r.K.ans]) + '</b></p>' + (errOf(r) ? '<p class="note">الخطأ المرجّح: ' + ERR[errOf(r)][0] + '</p>' : '') + '<p class="ex">' + esc(r.K.ex) + '</p></article>'; }).join('')
       : '<p class="note">لا أسئلة في هذا التصنيف.</p>';
   };
   document.querySelectorAll('.filters button').forEach(b => b.onclick = () => { document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderRv(b.dataset.f); });
