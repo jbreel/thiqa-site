@@ -124,6 +124,16 @@ u.cw{text-decoration:underline;text-decoration-color:var(--gold-2);text-decorati
 .lvl[aria-pressed="true"] small{color:#fff}
 .lvl.pass:not([aria-pressed="true"]) small{color:var(--good);font-weight:700}
 .lvl-d{font-size:14.5px;color:var(--ink-2);margin-bottom:14px}
+.mix{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin-block:26px;padding:18px 20px;background:var(--card);border:1.5px solid var(--teal-2);border-radius:16px}
+.mix>div{flex:1 1 260px;min-width:0}
+.mix h2{font-size:21px}.mix p{color:var(--ink-2);font-size:15px;margin-top:4px}
+.mix .due{color:var(--ink);font-weight:700}
+.mset{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 18px}
+.mset .lvls{margin:0;flex:1 1 280px;max-width:420px}.mset .lvl{min-height:46px}
+.mset label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.mset input{width:20px;height:20px;accent-color:var(--teal)}
+.fb .from{display:block;margin-top:8px}
+.mend{margin-top:22px}.mend p{margin-bottom:12px}.mend .grid{margin-block:4px 16px}
 .end{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cta{margin-top:34px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:22px 24px}
 .cta p{color:var(--hero-ink-2);font-size:15px}
@@ -154,10 +164,28 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
 
 <main class="wrap">
   <section id="vHome">
+    <div class="mix"><div><h2>مراجعة مختلطة</h2><p id="mixDue"></p></div><a class="btn btn-gold" href="#mix">ابدأ 10 أسئلة</a></div>
     <div class="sec-h"><h2>المهارات اللفظية</h2><span id="cntV"></span></div>
     <div class="grid" id="gridV"></div>
     <div class="sec-h"><h2>المهارات الكمية</h2><span id="cntQ"></span></div>
     <div class="grid" id="gridQ"></div>
+  </section>
+
+  <section id="vMix" hidden>
+    <a class="crumb" href="#">→ كل المهارات</a>
+    <div class="head"><h2>مراجعة مختلطة</h2></div>
+    <p class="one">10 أسئلة من 10 مهارات، ولا نخبرك باسم المهارة إلا بعد أن تجيب، كما في الاختبار الحقيقي. والمهارة التي تخطئ فيها تعود إليك في اليوم التالي، والتي تتقنها تعود بعد مدة أطول.</p>
+    <div class="mset">
+      <div class="lvls" id="mSec" role="group" aria-label="قسم الأسئلة"></div>
+      <label><input type="checkbox" id="mTheo"> أنا في المسار النظري</label>
+    </div>
+    <div class="bank-h"><h3>أسئلة الجولة</h3><div class="score"><span id="mScore" class="num">0 / 10</span><div class="bar"><i id="mBar"></i></div></div></div>
+    <div class="qs" id="mQs"></div>
+    <div class="mend" id="mEnd" hidden>
+      <p id="mEndTxt"></p>
+      <div class="grid" id="mWeak"></div>
+      <button class="btn btn-gold" type="button" id="mAgain">جولة جديدة</button>
+    </div>
   </section>
 
   <section id="vSkill" hidden>
@@ -219,6 +247,19 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
   function best(s,l){var b=store.get(s.id+':'+l);return b&&b.n?b:null;}
   function passed(s,l){var b=best(s,l);return !!b&&b.ok>=need(b.n);}
 
+  /* جدول المراجعة: لكل مهارة خانة b وموعد d (رقم اليوم). الخطأ يعيدها غداً، والصواب يباعد موعدها */
+  var GAP=[1,3,7,16,30];
+  function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);}
+  function plan(){return store.get('plan')||{};}
+  function note(id,ok){
+    var P=plan(),x=P[id],t=today();
+    if(!ok)P[id]={b:0,d:t+1};
+    else if(!x||x.d<=t){var b=Math.min(x?x.b+1:1,GAP.length-1);P[id]={b:b,d:t+GAP[b]};}
+    store.set('plan',P);
+  }
+  function dueList(){var P=plan(),t=today();return D.skills.filter(function(s){return P[s.id]&&P[s.id].d<=t;});}
+  function nSk(n){return n===1?'مهارة واحدة':n===2?'مهارتان':n+(n<=10?' مهارات':' مهارة');}
+
   /* القائمة */
   function card(s){
     var n=s.items.length, got=[1,2,3].filter(function(l){return passed(s,l);}).length;
@@ -228,7 +269,9 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
     var v=D.skills.filter(function(s){return s.sec==='v';}),q=D.skills.filter(function(s){return s.sec==='q';});
     $('gridV').innerHTML=v.map(card).join('');$('gridQ').innerHTML=q.map(card).join('');
     $('cntV').textContent=v.length+' مهارة';$('cntQ').textContent=q.length+' مهارة';
-    $('vHome').hidden=false;$('vSkill').hidden=true;document.title='بنك مهارات القدرات';
+    var du=dueList().length;
+    $('mixDue').className=du?'due':'';$('mixDue').textContent=du?'حان موعد مراجعة '+(du===2?'مهارتين':nSk(du))+'. ابدأ بها قبل أن تنساها.':'أسئلة من مهارات مختلفة، وعليك أن تكتشف نوع السؤال بنفسك كما في الاختبار.';
+    $('vHome').hidden=false;$('vSkill').hidden=true;$('vMix').hidden=true;document.title='بنك مهارات القدرات';
   }
 
   /* صفحة المهارة */
@@ -240,7 +283,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
     return {it:it,order:idx,ans:idx.indexOf(it.a),pick:null};
   }
   function qHtml(st,i,no){
-    var it=st.it,h='<article class="q" id="q'+i+'"><div class="meta"><span>سؤال <span class="num">'+no+'</span></span><span>'+esc(it.src)+'</span></div>';
+    var it=st.it,h='<article class="q" id="q'+i+'"><div class="meta"><span>سؤال <span class="num">'+no+'</span></span><span>'+(st.sk?'':esc(it.src))+'</span></div>';
     if(it.p)h+='<div class="psg">'+esc(it.p)+'</div>';
     if(it.cmp){h+='<p class="stem"><span class="lead">قارن بين القيمتين'+(it.note?'، علماً بأن '+esc(it.note):'')+':</span></p><table class="cmpt"><thead><tr><th>القيمة الأولى</th><th>القيمة الثانية</th></tr></thead><tbody><tr><td>'+esc(it.cmp[0])+'</td><td>'+esc(it.cmp[1])+'</td></tr></tbody></table>';}
     else if(it.ce)h+='<p class="stem"><span class="lead">اختر الكلمة التي لا يتفق معناها مع المعنى العام للجملة:</span>'+ce(it.q)+'</p>';
@@ -263,7 +306,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
     $('sScore').textContent=ok+' / '+n;$('sBar').style.width=(n?ok/n*100:0)+'%';
     var end=n>0&&done.length===n;$('sEnd').hidden=!end;if(!end)return;
     var b=best(cur,lvl);if(!b||b.n!==n||ok>b.ok)store.set(cur.id+':'+lvl,{ok:ok,n:n});
-    var good=ok>=need(n),t;
+    var good=ok>=need(n),t;if(!good&&lvl<3)note(cur.id,false);
     if(good)t=lvl===1?'أحسنت، فهمت المهارة. انتقل إلى التطبيق.':lvl===2?'ممتاز، أنت بمستوى أسئلة الاختبار. جرّب التحدي.':'رائع! أتقنت أصعب أسئلة هذه المهارة.';
     else if(lvl>1&&ok<n/2)t='هذا المستوى أصعب من مستواك الآن. ارجع إلى «'+LV[lvl-1][0]+'» وأتقنه أولاً، ثم عد إلى هنا.';
     else t=lvl===1?'الفهم نفسه يحتاج مراجعة. اقرأ خطوات المهارة'+(cur.page?' وشرحها في الدليل صفحة '+cur.page:'')+'، ثم أعد هذا المستوى.':lvl===2?'فهمت الفكرة وينقصك التدريب. راجع شرح ما أخطأت فيه، ثم أعد هذا المستوى.':'مستواك جيد، وهذه أصعب الأسئلة. راجع شرح ما أخطأت فيه، ثم أعد المحاولة.';
@@ -280,7 +323,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
     var st=state[i],box=$('q'+i),ok=st.pick===st.ans;
     box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===st.ans)x.classList.add('ok');else if(j===st.pick)x.classList.add('no');});
     var fb=box.querySelector('.fb');fb.className='fb '+(ok?'ok':'no');
-    fb.innerHTML='<b>'+(ok?'إجابة صحيحة. ':'الإجابة الصحيحة: '+L[st.ans]+'. ')+'</b>'+esc(st.it.ex||'');fb.hidden=false;
+    fb.innerHTML='<b>'+(ok?'إجابة صحيحة. ':'الإجابة الصحيحة: '+L[st.ans]+'. ')+'</b>'+esc(st.it.ex||'')+(st.sk?'<span class="from" data-id="'+st.sk.id+'">المهارة: '+esc(st.sk.c+' '+st.sk.name)+'</span>':'');fb.hidden=false;
   }
   function go(l){lvl=l;show();$('sLvls').scrollIntoView({block:'start'});}
   function skill(s){
@@ -295,7 +338,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
     show();
     var i=D.skills.indexOf(s),p=D.skills[i-1],n=D.skills[i+1];
     $('sPrev').hidden=!p;if(p)$('sPrev').href='#'+p.id;$('sNext').hidden=!n;if(n)$('sNext').href='#'+n.id;
-    $('vHome').hidden=true;$('vSkill').hidden=false;document.title=s.c+' '+s.name+' · بنك مهارات القدرات';
+    $('mQs').innerHTML='';$('vHome').hidden=true;$('vMix').hidden=true;$('vSkill').hidden=false;document.title=s.c+' '+s.name+' · بنك مهارات القدرات';
     window.scrollTo(0,0);
   }
   $('sQs').addEventListener('click',function(e){
@@ -307,7 +350,48 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
   $('sUp').addEventListener('click',function(){if(lvl<3)go(lvl+1);});
   $('sAgain').addEventListener('click',function(){state=state.map(function(st){return st.it.lv===lvl?prep(st.it):st;});go(lvl);});
 
+  /* المراجعة المختلطة */
+  var mo=store.get('mixopt')||{sec:'a',theo:false},SEC=[['a','الكل'],['v','اللفظي'],['q','الكمي']];
+  function pickQ(s){
+    var x=plan()[s.id],b=x?x.b:-1,want=b<1?[1,2]:b<3?[2]:[3,2],seen=store.get('seen')||[];
+    var key=function(i){return s.id+':'+i;},all=s.items.map(function(_,i){return i;});
+    var fresh=all.filter(function(i){return seen.indexOf(key(i))<0;});
+    if(!fresh.length){seen=seen.filter(function(k){return k.indexOf(s.id+':')!==0;});fresh=all;}
+    var good=fresh.filter(function(i){return want.indexOf(s.items[i].lv)>=0;}),l=good.length?good:fresh,i=l[Math.floor(Math.random()*l.length)];
+    seen.push(key(i));store.set('seen',seen);
+    var st=prep(s.items[i]);st.sk=s;return st;
+  }
+  function mix(){
+    var P=plan(),t=today();
+    var pool=D.skills.filter(function(s){return (mo.sec==='a'||s.sec===mo.sec)&&!(mo.theo&&s.sci);}).map(function(s){
+      var x=P[s.id],rnd=Math.pow(Math.random(),1/(s.pri||1));
+      return {s:s,k:x?(x.d<=t?[0,x.d]:[2,x.d]):[1,-rnd],r:Math.random()};
+    });
+    pool.sort(function(a,b){return a.k[0]-b.k[0]||a.k[1]-b.k[1]||a.r-b.r;});
+    state=shuffle(pool.slice(0,10).map(function(x){return x.s;})).map(pickQ);cur=null;
+    $('mSec').innerHTML=SEC.map(function(x){return '<button type="button" class="lvl" data-s="'+x[0]+'" aria-pressed="'+(x[0]===mo.sec)+'">'+x[1]+'</button>';}).join('');
+    $('mTheo').checked=mo.theo;$('sQs').innerHTML='';
+    $('mQs').innerHTML=state.map(function(st,i){return qHtml(st,i,i+1);}).join('');mixScore();
+    $('vHome').hidden=true;$('vSkill').hidden=true;$('vMix').hidden=false;document.title='مراجعة مختلطة · بنك مهارات القدرات';
+  }
+  function mixScore(){
+    var done=state.filter(function(s){return s.pick!==null;}),ok=done.filter(function(s){return s.pick===s.ans;}).length,n=state.length,bad=done.filter(function(s){return s.pick!==s.ans;});
+    $('mScore').textContent=ok+' / '+n;$('mBar').style.width=(n?ok/n*100:0)+'%';
+    var end=n>0&&done.length===n;$('mEnd').hidden=!end;if(!end)return;
+    $('mEndTxt').textContent='نتيجتك '+ok+' من '+n+'. '+(bad.length?(bad.length===1?'أخطأت في مهارة واحدة، وستعود إليك غداً. راجع خطواتها الآن:':'ستعود إليك غداً '+(bad.length===2?'المهارتان اللتان أخطأت فيهما':'المهارات التي أخطأت فيها')+'. راجع خطواتها الآن:'):'ممتاز! عرفت نوع كل سؤال وحللته. ستعود إليك هذه المهارات بعد أيام لتثبيتها.');
+    $('mWeak').innerHTML=bad.map(function(s){return card(s.sk);}).join('');
+  }
+  $('mQs').addEventListener('click',function(e){
+    var b=e.target.closest('.opt');if(!b)return;
+    var i=+b.getAttribute('data-q'),st=state[i];if(st.pick!==null)return;
+    st.pick=+b.getAttribute('data-k');mark(i);note(st.sk.id,st.pick===st.ans);mixScore();
+  });
+  $('mSec').addEventListener('click',function(e){var b=e.target.closest('.lvl');if(b){mo.sec=b.getAttribute('data-s');store.set('mixopt',mo);mix();}});
+  $('mTheo').addEventListener('change',function(){mo.theo=this.checked;store.set('mixopt',mo);mix();});
+  $('mAgain').addEventListener('click',function(){mix();window.scrollTo(0,0);});
+
   function route(){
+    if(location.hash==='#mix'){mix();window.scrollTo(0,0);return;}
     var id=decodeURIComponent(location.hash.slice(1)),s=D.skills.filter(function(x){return x.id===id;})[0];
     if(s)skill(s);else home();
   }
