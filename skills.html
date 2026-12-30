@@ -116,6 +116,14 @@ u.cw{text-decoration:underline;text-decoration-color:var(--gold-2);text-decorati
 .fb{margin-top:10px;padding:10px 14px;border-radius:12px;font-size:15px}
 .fb.ok{background:var(--good-soft)}.fb.no{background:var(--bad-soft)}
 .fb b{font-family:var(--display)}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.lvl{min-width:0;min-height:58px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;text-align:center;font:700 16px/1.4 var(--display)}
+.lvl small{display:block;font:500 12.5px/1.5 var(--body);color:var(--ink-2)}
+.lvl:hover{border-color:var(--teal-2)}
+.lvl[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.lvl[aria-pressed="true"] small{color:#fff}
+.lvl.pass:not([aria-pressed="true"]) small{color:var(--good);font-weight:700}
+.lvl-d{font-size:14.5px;color:var(--ink-2);margin-bottom:14px}
 .end{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cta{margin-top:34px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:22px 24px}
 .cta p{color:var(--hero-ink-2);font-size:15px}
@@ -139,7 +147,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
     <div class="hero">
       <span class="tag">من دليل مهارات القدرات</span>
       <h1>بنك المهارات: افهم المهارة.. تفهم كل سؤال</h1>
-      <p id="heroSub">38 مهارة يقوم عليها اختبار القدرات. لكل مهارة ملخص سريع، وخطوات واضحة، وأسئلة تدريبية تصحَّح فوراً مع الشرح.</p>
+      <p id="heroSub">38 مهارة يقوم عليها اختبار القدرات. لكل مهارة ملخص سريع، وخطوات واضحة، وأسئلة متدرجة من الأساس إلى التحدي، تصحَّح فوراً مع الشرح.</p>
     </div>
   </div>
 </div>
@@ -174,10 +182,13 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
       <h3>تدرّب على المهارة</h3>
       <div class="score"><span id="sScore" class="num">0 / 0</span><div class="bar"><i id="sBar"></i></div></div>
     </div>
+    <div class="lvls" id="sLvls" role="group" aria-label="مستوى الأسئلة"></div>
+    <p class="lvl-d" id="sLvlD"></p>
     <div class="qs" id="sQs"></div>
     <div class="end" id="sEnd" hidden>
       <p id="sEndTxt"></p>
-      <button class="btn btn-ghost" type="button" id="sAgain">أعد التدريب</button>
+      <button class="btn btn-gold" type="button" id="sUp" hidden></button>
+      <button class="btn btn-ghost" type="button" id="sAgain">أعد هذا المستوى</button>
     </div>
 
     <div class="nextprev"><a class="btn btn-ghost" id="sPrev" href="#">المهارة السابقة</a><a class="btn btn-teal" id="sNext" href="#">المهارة التالية</a></div>
@@ -202,10 +213,16 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
   function ce(s){return esc(s).replace(/\[\[(.+?)\]\]/g,'<u class="cw">$1</u>');}
   var store={get:function(k){try{return JSON.parse(localStorage.getItem('thiqaSk:'+k));}catch(e){return null;}},set:function(k,v){try{localStorage.setItem('thiqaSk:'+k,JSON.stringify(v));}catch(e){}}};
 
+  /* المستويات: 1 أساس، 2 تطبيق، 3 تحدٍّ. يُجتاز المستوى بنحو 70% من أسئلته */
+  var LV={1:['أساس','خطوة واحدة مباشرة: تتأكد أنك فهمت المهارة.'],2:['تطبيق','بمستوى أسئلة الاختبار المعتادة، وفيها الفخ المشهور.'],3:['تحدٍّ','أسئلة مركبة أو معكوسة أو فروقها دقيقة.']};
+  function need(n){return Math.round(n*0.7);}
+  function best(s,l){var b=store.get(s.id+':'+l);return b&&b.n?b:null;}
+  function passed(s,l){var b=best(s,l);return !!b&&b.ok>=need(b.n);}
+
   /* القائمة */
   function card(s){
-    var best=store.get(s.id), n=s.items.length;
-    return '<a class="sk" href="#'+s.id+'"><span class="code'+(s.sec==='q'?' q':'')+'">'+esc(s.c)+'</span><span><b>'+esc(s.name)+'</b><small><span class="num">'+n+'</span> '+(n>10?'سؤالاً':'أسئلة')+(V[s.id]?' · مقطع شرح':'')+'</small></span>'+(best?'<span class="done">أفضل نتيجة <span class="num">'+best.ok+'/'+best.n+'</span></span>':'')+'</a>';
+    var n=s.items.length, got=[1,2,3].filter(function(l){return passed(s,l);}).length;
+    return '<a class="sk" href="#'+s.id+'"><span class="code'+(s.sec==='q'?' q':'')+'">'+esc(s.c)+'</span><span><b>'+esc(s.name)+'</b><small><span class="num">'+n+'</span> '+(n>10?'سؤالاً':'أسئلة')+(V[s.id]?' · مقطع شرح':'')+'</small></span>'+(got?'<span class="done">'+(got===3?'أتقنتها':'أتقنت <span class="num">'+got+'</span> من <span class="num">3</span>')+'</span>':'')+'</a>';
   }
   function home(){
     var v=D.skills.filter(function(s){return s.sec==='v';}),q=D.skills.filter(function(s){return s.sec==='q';});
@@ -215,36 +232,59 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
   }
 
   /* صفحة المهارة */
-  var cur=null,state=[];
+  var cur=null,state=[],lvl=1;
   function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function prep(it){
     var idx=[0,1,2,3].slice(0,it.o.length);
     if(!it.fixed)shuffle(idx);
     return {it:it,order:idx,ans:idx.indexOf(it.a),pick:null};
   }
-  function qHtml(st,i){
-    var it=st.it,h='<article class="q" id="q'+i+'"><div class="meta"><span>سؤال <span class="num">'+(i+1)+'</span></span><span>'+esc(it.src)+'</span></div>';
+  function qHtml(st,i,no){
+    var it=st.it,h='<article class="q" id="q'+i+'"><div class="meta"><span>سؤال <span class="num">'+no+'</span></span><span>'+esc(it.src)+'</span></div>';
     if(it.p)h+='<div class="psg">'+esc(it.p)+'</div>';
     if(it.cmp){h+='<p class="stem"><span class="lead">قارن بين القيمتين'+(it.note?'، علماً بأن '+esc(it.note):'')+':</span></p><table class="cmpt"><thead><tr><th>القيمة الأولى</th><th>القيمة الثانية</th></tr></thead><tbody><tr><td>'+esc(it.cmp[0])+'</td><td>'+esc(it.cmp[1])+'</td></tr></tbody></table>';}
     else if(it.ce)h+='<p class="stem"><span class="lead">اختر الكلمة التي لا يتفق معناها مع المعنى العام للجملة:</span>'+ce(it.q)+'</p>';
     else if(it.an)h+='<p class="stem"><span class="lead">اختر الزوج الذي تشبه العلاقة بين كلمتيه العلاقة بين:</span><span class="pair">'+esc(it.q)+'</span></p>';
     else h+='<p class="stem">'+esc(it.q)+'</p>';
-    h+='<div class="opts" role="group" aria-label="خيارات السؤال '+(i+1)+'">';
+    h+='<div class="opts" role="group" aria-label="خيارات السؤال '+no+'">';
     st.order.forEach(function(oi,k){h+='<button class="opt" type="button" data-q="'+i+'" data-k="'+k+'"><span class="l">'+L[k]+'</span><span>'+esc(it.o[oi])+'</span></button>';});
     return h+'</div><div class="fb" hidden></div></article>';
   }
-  function score(){
-    var done=state.filter(function(s){return s.pick!==null;}),ok=done.filter(function(s){return s.pick===s.ans;}).length;
-    $('sScore').textContent=ok+' / '+state.length;$('sBar').style.width=(state.length?ok/state.length*100:0)+'%';
-    if(done.length===state.length){
-      var best=store.get(cur.id);if(!best||ok>best.ok)store.set(cur.id,{ok:ok,n:state.length});
-      var r=ok/state.length;
-      $('sEndTxt').textContent=(r>=0.8?'ممتاز! أتقنت هذه المهارة: ':r>=0.5?'جيد، وتحتاج مراجعة قصيرة: ':'هذه مهارتك القادمة. راجع الخطوات وأعد التدريب: ')+ok+' من '+state.length+'.';
-      $('sEnd').hidden=false;
-    }
+  function inLvl(){return state.filter(function(x){return x.it.lv===lvl;});}
+  function tabs(){
+    $('sLvls').innerHTML=[1,2,3].map(function(l){
+      var b=best(cur,l),n=cur.items.filter(function(x){return x.lv===l;}).length;
+      return '<button type="button" class="lvl'+(passed(cur,l)?' pass':'')+'" data-l="'+l+'" aria-pressed="'+(l===lvl)+'">'+LV[l][0]+'<small>'+(b?'أفضل نتيجة <span class="num">'+b.ok+'/'+b.n+'</span>':'<span class="num">'+n+'</span> '+(n>10?'سؤالاً':'أسئلة'))+'</small></button>';
+    }).join('');
+    $('sLvlD').textContent=LV[lvl][1];
   }
+  function score(){
+    var S=inLvl(),done=S.filter(function(s){return s.pick!==null;}),ok=done.filter(function(s){return s.pick===s.ans;}).length,n=S.length;
+    $('sScore').textContent=ok+' / '+n;$('sBar').style.width=(n?ok/n*100:0)+'%';
+    var end=n>0&&done.length===n;$('sEnd').hidden=!end;if(!end)return;
+    var b=best(cur,lvl);if(!b||b.n!==n||ok>b.ok)store.set(cur.id+':'+lvl,{ok:ok,n:n});
+    var good=ok>=need(n),t;
+    if(good)t=lvl===1?'أحسنت، فهمت المهارة. انتقل إلى التطبيق.':lvl===2?'ممتاز، أنت بمستوى أسئلة الاختبار. جرّب التحدي.':'رائع! أتقنت أصعب أسئلة هذه المهارة.';
+    else if(lvl>1&&ok<n/2)t='هذا المستوى أصعب من مستواك الآن. ارجع إلى «'+LV[lvl-1][0]+'» وأتقنه أولاً، ثم عد إلى هنا.';
+    else t=lvl===1?'الفهم نفسه يحتاج مراجعة. اقرأ خطوات المهارة'+(cur.page?' وشرحها في الدليل صفحة '+cur.page:'')+'، ثم أعد هذا المستوى.':lvl===2?'فهمت الفكرة وينقصك التدريب. راجع شرح ما أخطأت فيه، ثم أعد هذا المستوى.':'مستواك جيد، وهذه أصعب الأسئلة. راجع شرح ما أخطأت فيه، ثم أعد المحاولة.';
+    $('sEndTxt').textContent='نتيجتك '+ok+' من '+n+'. '+t;
+    $('sUp').hidden=!(good&&lvl<3);if(lvl<3)$('sUp').textContent='انتقل إلى مستوى «'+LV[lvl+1][0]+'»';
+    tabs();
+  }
+  function show(){
+    var no=0;$('sQs').innerHTML=state.map(function(st,i){return st.it.lv===lvl?qHtml(st,i,++no):'';}).join('');
+    state.forEach(function(st,i){if(st.it.lv===lvl&&st.pick!==null)mark(i);});
+    tabs();score();
+  }
+  function mark(i){
+    var st=state[i],box=$('q'+i),ok=st.pick===st.ans;
+    box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===st.ans)x.classList.add('ok');else if(j===st.pick)x.classList.add('no');});
+    var fb=box.querySelector('.fb');fb.className='fb '+(ok?'ok':'no');
+    fb.innerHTML='<b>'+(ok?'إجابة صحيحة. ':'الإجابة الصحيحة: '+L[st.ans]+'. ')+'</b>'+esc(st.it.ex||'');fb.hidden=false;
+  }
+  function go(l){lvl=l;show();$('sLvls').scrollIntoView({block:'start'});}
   function skill(s){
-    cur=s;state=s.items.map(prep);
+    cur=s;state=s.items.map(prep);lvl=passed(s,1)?(passed(s,2)?3:2):1;
     $('sCode').textContent=s.c;$('sCode').className='code'+(s.sec==='q'?' q':'');
     $('sName').textContent=s.name;$('sOne').textContent=s.one;
     $('sSig').innerHTML=(s.sig||[]).map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join('');
@@ -252,7 +292,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
     $('sTrap').textContent=s.trap||'';
     $('sVideo').innerHTML=V[s.id]?'<a class="btn btn-teal" target="_blank" rel="noopener" href="'+esc(V[s.id])+'">شاهد مقطع المهارة على تيك توك</a>':'<div class="ph">مقطع شرح هذه المهارة قريباً<span>تابع قناة ثقة على تيك توك، وسيظهر المقطع هنا حين يُنشر.</span></div>';
     $('sPage').textContent=s.page?'شرح المهارة كاملاً في الدليل: صفحة '+s.page:'';
-    $('sQs').innerHTML=state.map(qHtml).join('');$('sEnd').hidden=true;score();
+    show();
     var i=D.skills.indexOf(s),p=D.skills[i-1],n=D.skills[i+1];
     $('sPrev').hidden=!p;if(p)$('sPrev').href='#'+p.id;$('sNext').hidden=!n;if(n)$('sNext').href='#'+n.id;
     $('vHome').hidden=true;$('vSkill').hidden=false;document.title=s.c+' '+s.name+' · بنك مهارات القدرات';
@@ -261,12 +301,11 @@ footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--ink-
   $('sQs').addEventListener('click',function(e){
     var b=e.target.closest('.opt');if(!b)return;
     var i=+b.getAttribute('data-q'),k=+b.getAttribute('data-k'),st=state[i];if(st.pick!==null)return;
-    st.pick=k;var box=$('q'+i),btns=box.querySelectorAll('.opt');
-    btns.forEach(function(x,j){x.disabled=true;if(j===st.ans)x.classList.add('ok');else if(j===k)x.classList.add('no');});
-    var fb=box.querySelector('.fb'),ok=k===st.ans;fb.className='fb '+(ok?'ok':'no');
-    fb.innerHTML='<b>'+(ok?'إجابة صحيحة. ':'الإجابة الصحيحة: '+L[st.ans]+'. ')+'</b>'+esc(st.it.ex||'');fb.hidden=false;score();
+    st.pick=k;mark(i);score();
   });
-  $('sAgain').addEventListener('click',function(){if(cur)skill(cur);});
+  $('sLvls').addEventListener('click',function(e){var b=e.target.closest('.lvl');if(b){lvl=+b.getAttribute('data-l');show();}});
+  $('sUp').addEventListener('click',function(){if(lvl<3)go(lvl+1);});
+  $('sAgain').addEventListener('click',function(){state=state.map(function(st){return st.it.lv===lvl?prep(st.it):st;});go(lvl);});
 
   function route(){
     var id=decodeURIComponent(location.hash.slice(1)),s=D.skills.filter(function(x){return x.id===id;})[0];
