@@ -249,6 +249,7 @@ th{background:var(--teal);color:#fff;font:700 15px/1.4 var(--display)}
   a{text-decoration:none;color:inherit}
 }
 .foot{color:var(--ink-2);font-size:14px;text-align:center;padding-block:24px}
+.chip.few{background:#E3EEFB;color:#1F5FA8;border-color:#B9D3EF}a.chip{text-decoration:none}
 </style>
 </head>
 <body>
@@ -610,7 +611,7 @@ function renderResult() {
 
   const bar = (label, p, extra) => '<div class="brow"><span>' + label + '</span><span class="track-bar"><i class="' + light(p) + '" style="width:' + Math.max(p, 2) + '%"></i></span><span class="num" style="text-align:start">' + p + '%' + (extra || '') + '</span></div>';
   const skillsHtml = SKILLS.filter(s => X.bySkill[s.c]).map(s => { const o = X.bySkill[s.c], p = Math.round(o.ok / o.n * 100);
-    return '<span class="chip ' + light(p) + '" title="' + esc(s.name) + '"><b>' + s.c + '</b>' + esc(s.name) + ' <span class="num">' + o.ok + '/' + o.n + '</span></span>'; }).join('');
+    return '<a class="chip ' + (o.n < 5 ? 'few' : light(p)) + '" href="skills.html#' + s.c.replace('ل-', 'v').replace('ك-', 'q') + '" title="' + esc(s.name) + '"><b>' + s.c + '</b>' + esc(s.name) + ' <span class="num">' + o.ok + '/' + o.n + '</span></a>'; }).join('');
 
   const share = 'نتيجتي في الاختبار المحاكي (' + (S.track === 'sci' ? 'علمي' : 'نظري') + '): ' + R.score + '/120 (' + pct + '%) · اللفظي ' + X.verbal + '% · الكمي ' + X.quant + '%' + (plan.length ? ' · أبدأ بـ: ' + plan.slice(0, 3).map(p => p.c).join('، ') : '');
 
@@ -644,7 +645,7 @@ function renderResult() {
     '</div></section>' +
   '</div>' +
 
-  errHtml + '<section class="card panel"><header><h2>المهارات الأساسية</h2><p class="h-sub">أخضر 80% فأكثر · أصفر من 50% إلى 79% · أحمر أقل من 50%.</p></header><div class="chips">' + skillsHtml + '</div></section>' +
+  errHtml + '<section class="card panel"><header><h2>المهارات الأساسية</h2><p class="h-sub">أخضر 80% فأكثر · أصفر من 50% إلى 79% · أحمر أقل من 50%. والأزرق نتيجة أولية، لأن أسئلتها هنا أقل من 5: اضغط على المهارة وأكمل إلى 5 أسئلة جديدة في البنك قبل أن تحكم.</p></header><div class="chips">' + skillsHtml + '</div></section>' +
 
   '<div class="two">' +
     '<section class="card panel"><header><h2>السرعة والدقة</h2><p class="h-sub">لكل نوع: هل أنت أسرع من دقيقة للسؤال؟ وهل دقتك 70% فأكثر؟</p></header><div class="quad">' +
